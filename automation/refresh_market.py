@@ -906,6 +906,118 @@ def validate_dataset_consistency(prepared, endpoints):
     print("Dataset consistency: PASS")
 
 
+def validate_market_freshness(existing, lookup):
+    from app.history_calculations import normalize_timestamp
+    from datetime import datetime, timezone, timedelta
+
+    now = datetime.now(timezone.utc)
+    previous = {
+        company_identity(str(row.get("company", ""))): row
+        for row in existing
+    }
+
+    rejected = []
+
+    for key, source in lookup.items():
+        incoming = normalize_timestamp(source.get("retrieved_at"))
+
+        if incoming is None:
+            rejected.append((key, "Invalid retrieval timestamp"))
+            continue
+
+        if incoming > now + timedelta(minutes=2):
+            rejected.append((key, "Future retrieval timestamp"))
+            continue
+
+        if now - incoming > timedelta(hours=3):
+            rejected.append((key, "Expired retrieval timestamp"))
+            continue
+
+        old = previous.get(key, {})
+        old_time = normalize_timestamp(old.get("gmp_retrieved_at"))
+
+        if old_time is not None and incoming <= old_time:
+            rejected.append((key, "Older or repeated retrieval"))
+
+    if rejected:
+        for company, reason in rejected:
+            print("FRESHNESS REJECTED:", company, "|", reason)
+
+        raise RuntimeError(
+            "Freshness validation failed; previous dataset preserved"
+        )
+
+    print("Market retrieval timestamps checked:", len(lookup))
+    print("Expired retrievals: 0")
+    print("Future retrievals: 0")
+    print("Older or repeated retrievals: 0")
+    print("Market freshness validation: PASS")
+
+
+def validate_provider_observations(existing, lookup):
+
+    from app.market_calculations import classify_gmp_freshness
+    from app.history_calculations import normalize_timestamp
+
+    checked = 0
+    rejected = []
+
+    for row in existing:
+
+        key = company_identity(str(row.get("company", "")))
+        source = lookup.get(key)
+
+        if source is None:
+            continue
+
+        if not valid("value", source.get("value")):
+            continue
+
+        old = classify_gmp_freshness(
+            row.get("gmp_as_of"),
+            row.get("gmp_retrieved_at")
+        )
+
+        new = classify_gmp_freshness(
+            source.get("as_of"),
+            source.get("retrieved_at")
+        )
+
+        old_time = normalize_timestamp(old["gmp_reported_at"])
+        new_time = normalize_timestamp(new["gmp_reported_at"])
+
+        checked += 1
+
+        if new["gmp_freshness"] in (
+            "unknown", "invalid_future", "stale"
+        ):
+            rejected.append((key, new["gmp_freshness"]))
+            continue
+
+        if old_time is not None and new_time is not None:
+            if new_time < old_time:
+                rejected.append((key, "Older provider observation"))
+
+            elif new_time == old_time:
+                if row.get("gmp_value") != source.get("value"):
+                    rejected.append(
+                        (key, "Conflicting value at same timestamp")
+                    )
+
+    print("Provider observations checked:", checked)
+    print("Rejected provider observations:", len(rejected))
+
+    for company, reason in rejected:
+        print("PROVIDER REJECTED:", company, "|", reason)
+
+    if rejected:
+        raise RuntimeError(
+            "Provider observation validation failed"
+        )
+
+    print("Provider overwrite protection: PASS")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -943,6 +1055,9 @@ def main():
     updated = 0
     unchanged = 0
     unmatched = 0
+
+    validate_market_freshness(existing, lookup)
+    validate_provider_observations(existing, lookup)
 
     for row in existing:
         key = company_identity(str(row.get("company", "")))
@@ -995,6 +1110,29 @@ def main():
     synchronize(existing)
 
     candidates = discover_new_ipos(existing, lookup)
+
+    from app.market_calculations import classify_gmp_freshness
+
+    for candidate in candidates:
+
+        freshness = classify_gmp_freshness(
+            candidate.get("gmp_as_of"),
+            candidate.get("gmp_retrieved_at")
+        )
+
+        if freshness["gmp_freshness"] in (
+            "unknown", "invalid_future", "stale"
+        ):
+            raise RuntimeError(
+                "New IPO freshness rejected: "
+                + candidate["company"]
+            )
+
+        candidate.update(freshness)
+
+    print("New IPO freshness checked:", len(candidates))
+    print("New IPO freshness protection: PASS")
+
     endpoints, generated = register_new_companies(candidates)
     initialize_new_histories(
         candidates, lookup, endpoints, generated
@@ -1126,6 +1264,53 @@ def main():
     print("Existing analysis files prepared:", analysis_count)
     print("Dashboard staging: PASS")
     print("Company analysis staging: PASS")
+
+    from app.market_calculations import classify_gmp_freshness
+    from collections import Counter
+
+    freshness_counts = Counter()
+
+    for row in existing + candidates:
+
+        freshness = classify_gmp_freshness(
+            row.get("gmp_as_of"),
+            row.get("gmp_retrieved_at")
+        )
+
+        row.update(freshness)
+
+        freshness_counts[freshness["gmp_freshness"]] += 1
+
+    for row in dashboard["ipos"]:
+
+        row.update(
+            classify_gmp_freshness(
+                row.get("gmp_as_of"),
+                row.get("gmp_retrieved_at")
+            )
+        )
+
+    for target, payload in prepared.items():
+
+        if target.endswith("-analysis.json"):
+
+            payload.update(
+                classify_gmp_freshness(
+                    payload.get("gmp_as_of"),
+                    payload.get("gmp_retrieved_at")
+                )
+            )
+
+    print("GMP freshness indicators: INTEGRATED")
+
+    for status in (
+        "recent", "delayed", "stale",
+        "unknown", "invalid_future"
+    ):
+        print("GMP", status + ":", freshness_counts[status])
+
+    if freshness_counts["invalid_future"]:
+        raise RuntimeError("Invalid provider timestamps detected")
 
     prepared["/data/ipos.json"] = existing + candidates
     prepared["/data/manifest.json"] = manifest

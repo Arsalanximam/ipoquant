@@ -33,6 +33,41 @@ jobs:
           cache: pip
           cache-dependency-path: automation/requirements.txt
 
+      - name: Enforce publishing policy
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          policy = json.loads(
+              Path("automation/publishing_policy.json").read_text()
+          )
+
+          required = {
+              "persistent_storage_enabled": False,
+              "public_publishing_enabled": False,
+              "require_dataset_validation": True,
+              "require_freshness_validation": True,
+              "allow_paid_services": False
+          }
+
+          for key, expected in required.items():
+              if policy.get(key) is not expected:
+                  raise RuntimeError(
+                      f"Unsafe policy setting: {key}"
+                  )
+
+          if policy.get("production_branch") != "main":
+              raise RuntimeError("Invalid production branch")
+
+          if policy.get("storage_branch") != "market-state":
+              raise RuntimeError("Invalid storage branch")
+
+          print("Publishing policy enforcement: PASS")
+          print("Permanent storage: LOCKED")
+          print("Public publishing: LOCKED")
+          PY
+
       - name: Install dependencies
         run: pip install -r automation/requirements.txt
 

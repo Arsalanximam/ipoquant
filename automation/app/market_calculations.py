@@ -128,3 +128,77 @@ def is_closing_soon(
         return False
 
     return 0 <= (closing - today).days <= window_days
+
+
+def classify_gmp_freshness(reported, retrieved):
+
+    from datetime import datetime, timezone, timedelta
+    from zoneinfo import ZoneInfo
+
+    result = {
+        "gmp_reported_at": None,
+        "gmp_age_minutes": None,
+        "gmp_freshness": "unknown",
+        "gmp_timezone_assumed": "Asia/Kolkata"
+    }
+
+    if not reported or not retrieved:
+        return result
+
+    try:
+        observed = datetime.fromisoformat(
+            str(retrieved).replace("Z", "+00:00")
+        )
+
+        if observed.tzinfo is None:
+            return result
+
+        ist = ZoneInfo("Asia/Kolkata")
+        observed = observed.astimezone(ist)
+
+        candidates = []
+
+        for year in (observed.year, observed.year - 1):
+            try:
+                parsed = datetime.strptime(
+                    f"{year} {reported.strip()}",
+                    "%Y %d-%b %H:%M"
+                ).replace(tzinfo=ist)
+
+                candidates.append(parsed)
+            except ValueError:
+                continue
+
+        if not candidates:
+            return result
+
+        reported_at = min(
+            candidates,
+            key=lambda dt: abs(
+                (observed - dt).total_seconds()
+            )
+        )
+
+        age = (
+            observed - reported_at
+        ).total_seconds() / 60
+
+        result["gmp_reported_at"] = (
+            reported_at.astimezone(timezone.utc).isoformat()
+        )
+
+        result["gmp_age_minutes"] = round(age, 2)
+
+        if age < -2:
+            result["gmp_freshness"] = "invalid_future"
+        elif age <= 180:
+            result["gmp_freshness"] = "recent"
+        elif age <= 1440:
+            result["gmp_freshness"] = "delayed"
+        else:
+            result["gmp_freshness"] = "stale"
+
+    except (ValueError, TypeError, AttributeError):
+        pass
+
+    return result

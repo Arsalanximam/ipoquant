@@ -1,0 +1,12 @@
+{
+  "persistent_storage_enabled": false,
+  "public_publishing_enabled": false,
+  "provider_storage_permission_verified": false,
+  "provider_redistribution_permission_verified": false,
+  "require_dataset_validation": true,
+  "require_freshness_validation": true,
+  "allow_paid_services": false,
+  "refresh_interval_hours": 2,
+  "production_branch": "main",
+  "storage_branch": "market-state"
+}
