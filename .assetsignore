@@ -9,3 +9,7 @@ wrangler.jsonc
 *.pem
 *.key
 *.log
+
+automation/
+
+.github/
