@@ -19,6 +19,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout persistent market state
+        uses: actions/checkout@v4
+        with:
+          ref: market-state
+          path: market-state
+          persist-credentials: false
+
       - name: Configure Python
         uses: actions/setup-python@v5
         with:
@@ -34,4 +41,6 @@ jobs:
 
       - name: Validate market refresh
         working-directory: automation
+        env:
+          IPOQUANT_DATA_DIR: ${{ github.workspace }}/market-state/data
         run: python -u refresh_market.py --stage

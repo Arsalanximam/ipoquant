@@ -17,7 +17,17 @@ from app.market_calculations import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+import os
+
+DATA = Path(
+    os.environ.get(
+        "IPOQUANT_DATA_DIR",
+        str(ROOT / "data")
+    )
+).resolve()
+
+if not (DATA / "manifest.json").is_file():
+    raise RuntimeError("Market state manifest missing")
 
 FIELDS = {
     "value": "gmp_value",
