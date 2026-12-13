@@ -9,3 +9,9 @@
 
 /index.html
   Cache-Control: no-cache
+
+/static/css/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/static/js/*
+  Cache-Control: public, max-age=3600, must-revalidate
