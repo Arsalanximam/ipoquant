@@ -13,11 +13,13 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Checkout persistent market state
         uses: actions/checkout@v4
@@ -46,6 +48,8 @@ jobs:
           required = {
               "persistent_storage_enabled": False,
               "public_publishing_enabled": False,
+              "provider_storage_permission_verified": False,
+              "provider_redistribution_permission_verified": False,
               "require_dataset_validation": True,
               "require_freshness_validation": True,
               "allow_paid_services": False
@@ -106,6 +110,35 @@ jobs:
           git add -- data/
 
           git diff --cached --check
+
+          python - <<'PY'
+          import subprocess
+
+          raw = subprocess.check_output([
+              "git", "diff", "--cached",
+              "--name-only", "-z"
+          ])
+
+          paths = [
+              p.decode("utf-8")
+              for p in raw.split(b"\x00")
+              if p
+          ]
+
+          invalid = [
+              p for p in paths
+              if not p.startswith("data/")
+              or not p.endswith(".json")
+          ]
+
+          if invalid:
+              raise RuntimeError(
+                  f"Unexpected staged files: {invalid}"
+              )
+
+          print("Data-only change validation: PASS")
+          print("Staged data files:", len(paths))
+          PY
 
           git diff --cached --name-only
 
