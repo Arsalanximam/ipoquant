@@ -1,0 +1,68 @@
+
+#iqPublicStatus {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 24px;
+    background: #101318;
+    color: #e8eaf0;
+    border-bottom: 1px solid #30343c;
+    font-family: inherit;
+}
+
+#iqPublicStatus .iq-status-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+}
+
+#iqPublicStatus .iq-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c8a96b;
+}
+
+#iqPublicStatus .iq-status-mode {
+    color: #a9aeb8;
+    font-size: 11px;
+}
+
+#iqPublicStatus .iq-status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+#iqPublicStatus .iq-status-grid small {
+    display: block;
+    color: #a9aeb8;
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+#iqPublicStatus .iq-status-grid strong {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#iqPublicStatus .iq-status-note {
+    font-size: 10px;
+    color: #a9aeb8;
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    #iqPublicStatus {
+        padding: 10px 12px;
+    }
+
+    #iqPublicStatus .iq-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
