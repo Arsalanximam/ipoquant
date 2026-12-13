@@ -1,0 +1,40 @@
+{
+  "budget": {
+    "currency": "INR",
+    "maximum_monthly_cost": 0,
+    "paid_services_allowed": false
+  },
+  "providers": [
+    {
+      "name": "Open Government Data India",
+      "url": "https://data.gov.in/",
+      "license": "GODL India",
+      "status": "candidate",
+      "enabled": false
+    },
+    {
+      "name": "SEBI",
+      "url": "https://www.sebi.gov.in/",
+      "status": "reference",
+      "enabled": false
+    },
+    {
+      "name": "InvestorGain",
+      "status": "permission_unverified",
+      "enabled": false
+    },
+    {
+      "name": "NSE",
+      "status": "permission_unverified",
+      "enabled": false
+    },
+    {
+      "name": "IPOWatch",
+      "status": "permission_unverified",
+      "enabled": false
+    }
+  ],
+  "missing_data_policy": "unavailable",
+  "fabricated_market_data_allowed": false,
+  "require_source_attribution": true
+}

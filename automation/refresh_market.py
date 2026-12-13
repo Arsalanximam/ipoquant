@@ -1018,7 +1018,43 @@ def validate_provider_observations(existing, lookup):
     print("Provider overwrite protection: PASS")
 
 
+def enforce_data_source_policy():
+
+    registry_path = Path(__file__).resolve().parent / "data_sources.json"
+
+    registry = json.loads(
+        registry_path.read_text(encoding="utf-8")
+    )
+
+    budget = registry["budget"]
+
+    if budget["maximum_monthly_cost"] != 0:
+        raise RuntimeError("Non-zero budget rejected")
+
+    if budget["paid_services_allowed"] is not False:
+        raise RuntimeError("Paid services rejected")
+
+    providers = {
+        row["name"]: row
+        for row in registry["providers"]
+    }
+
+    provider = providers.get("InvestorGain", {})
+
+    if (
+        provider.get("enabled") is not True
+        or provider.get("status") != "approved"
+    ):
+        print("Market refresh paused: provider not approved")
+        print("Existing dataset preserved")
+        print("Additional API requests: NONE")
+        raise SystemExit(0)
+
+    print("Data-source policy: PASS")
+
+
 def main():
+    enforce_data_source_policy()
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--stage", action="store_true")

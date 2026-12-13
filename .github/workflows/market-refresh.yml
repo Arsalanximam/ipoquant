@@ -72,13 +72,51 @@ jobs:
           print("Public publishing: LOCKED")
           PY
 
+      - name: Check approved data sources
+        id: source_policy
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          registry = json.loads(
+              Path("automation/data_sources.json").read_text()
+          )
+
+          assert registry["budget"]["maximum_monthly_cost"] == 0
+          assert registry["budget"]["paid_services_allowed"] is False
+
+          approved = any(
+              p["name"] == "InvestorGain"
+              and p.get("enabled") is True
+              and p.get("status") == "approved"
+              for p in registry["providers"]
+          )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print(
+                  "approved=" + str(approved).lower(),
+                  file=f
+              )
+
+          if approved:
+              print("Approved provider available")
+          else:
+              print("Refresh paused: no approved provider")
+              print("Existing website preserved")
+          PY
+
       - name: Install dependencies
+        if: steps.source_policy.outputs.approved == 'true'
         run: pip install -r automation/requirements.txt
 
       - name: Install Chromium
+        if: steps.source_policy.outputs.approved == 'true'
         run: python -m playwright install --with-deps chromium
 
       - name: Validate market refresh
+        if: steps.source_policy.outputs.approved == 'true'
         id: market_refresh
         working-directory: automation
         env:
@@ -86,6 +124,7 @@ jobs:
         run: python -u refresh_market.py --stage
 
       - name: Verify persistent output
+        if: steps.source_policy.outputs.approved == 'true'
         env:
           STAGE_DIR: ${{ steps.market_refresh.outputs.stage_dir }}
         run: |
@@ -95,6 +134,7 @@ jobs:
           echo "Persistent dataset output: PASS"
 
       - name: Prepare persistent state
+        if: steps.source_policy.outputs.approved == 'true'
         env:
           STAGE_DIR: ${{ steps.market_refresh.outputs.stage_dir }}
         run: |
