@@ -1,0 +1,11 @@
+.git
+.git/**
+.gitignore
+wrangler.jsonc
+.assetsignore
+.env*
+*.db
+*.sqlite*
+*.pem
+*.key
+*.log
