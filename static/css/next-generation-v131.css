@@ -1,0 +1,287 @@
+
+/* IPO QUANT - NEXT GENERATION */
+
+body[data-iq-workspace] {
+    --iq-accent: #d9bb83;
+    --iq-background: #090b10;
+    --iq-panel: #11151d;
+    --iq-line: rgba(180,190,210,.12);
+    --iq-text: #eef0f5;
+    --iq-secondary: #939baa;
+
+    background: var(--iq-background);
+    color: var(--iq-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+body[data-iq-workspace="analytics"] {
+    --iq-accent: #78b9e8;
+}
+
+body[data-iq-workspace="comparison"] {
+    --iq-accent: #b5a1eb;
+}
+
+body[data-iq-workspace="historical"] {
+    --iq-accent: #79c9ad;
+}
+
+body[data-iq-workspace="research"] {
+    --iq-accent: #d9bb83;
+}
+
+body[data-iq-workspace="calendar"] {
+    --iq-accent: #9aaff0;
+}
+
+/* Remove oversized introductory copy.
+   Existing search and result controls remain. */
+
+body[data-iq-workspace] .hero > h1,
+body[data-iq-workspace] .hero > .eyebrow,
+body[data-iq-workspace] .hero > p {
+    display: none !important;
+}
+
+body[data-iq-workspace] .hero {
+    padding: 0 !important;
+    margin: 0 0 22px !important;
+    background: transparent !important;
+    border: 0 !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Workspace heading */
+
+#iqWorkspaceHeading {
+    position: relative;
+    padding: 24px 0 20px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+#iqWorkspaceHeading .iq-page-kicker {
+    color: var(--iq-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .19em;
+    margin-bottom: 12px;
+}
+
+#iqWorkspaceHeading h1 {
+    color: var(--iq-text);
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    margin: 0 0 9px;
+}
+
+#iqWorkspaceHeading p {
+    color: var(--iq-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+body[data-iq-workspace="market"] #iqWorkspaceHeading {
+    padding-top: 15px;
+    padding-bottom: 8px;
+}
+
+body[data-iq-workspace="market"] #iqWorkspaceHeading h1 {
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+/* Existing navigation redesigned */
+
+#iv7MainNavigation button svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+#iv7MainNavigation button {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    color: var(--iq-secondary) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-weight: 500 !important;
+    transition: background .2s, color .2s;
+}
+
+#iv7MainNavigation button:hover {
+    background: rgba(255,255,255,.045) !important;
+    color: var(--iq-text) !important;
+}
+
+#iv7MainNavigation button.iv7-nav-active {
+    background: rgba(180,190,210,.075) !important;
+    color: var(--iq-accent) !important;
+    border-color: var(--iq-line) !important;
+}
+
+/* Desktop application shell */
+
+@media (min-width: 1100px) {
+
+    body[data-iq-workspace] .wrap {
+        box-sizing: border-box;
+        width: calc(100% - 244px) !important;
+        max-width: none !important;
+        margin: 0 0 0 244px !important;
+        padding: 24px 30px !important;
+    }
+
+    #iv7MainNavigation {
+        position: fixed !important;
+        inset: 0 auto 0 0 !important;
+        width: 244px !important;
+        box-sizing: border-box;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 7px !important;
+        padding: 24px 15px !important;
+        margin: 0 !important;
+        background: #10131a !important;
+        border: 0 !important;
+        border-right: 1px solid var(--iq-line) !important;
+        border-radius: 0 !important;
+        overflow-y: auto !important;
+        z-index: 100;
+    }
+
+    #iv7MainNavigation::before {
+        content: "IQ / IPO QUANT";
+        display: block;
+        padding: 10px 12px 35px;
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -.04em;
+        color: #d9bb83;
+    }
+
+    #iv7MainNavigation button {
+        width: 100% !important;
+        min-height: 48px;
+        justify-content: flex-start !important;
+        padding: 12px !important;
+        text-align: left !important;
+        font-size: 12px !important;
+        white-space: normal !important;
+    }
+}
+
+/* Main content surfaces */
+
+body[data-iq-workspace] :is(
+    .card,
+    .hist-panel,
+    .weekly-gmp,
+    .subscription-intel,
+    .analysis-hero,
+    .decision-panel
+) {
+    border: 1px solid var(--iq-line);
+    border-radius: 14px;
+    background-color: var(--iq-panel);
+    box-shadow: 0 10px 32px rgba(0,0,0,.12);
+}
+
+body[data-iq-workspace] table {
+    font-variant-numeric: tabular-nums;
+}
+
+body[data-iq-workspace] .current-gmp-table thead th {
+    font-size: 10px;
+    letter-spacing: .035em;
+}
+
+body[data-iq-workspace] .current-gmp-table tbody td {
+    border-bottom-color: var(--iq-line);
+}
+
+body[data-iq-workspace] .current-gmp-table tbody tr:hover {
+    background-color: rgba(180,190,210,.035);
+}
+
+/* Secondary workspaces have editorial headers */
+
+body:not([data-iq-workspace="market"])
+#iqWorkspaceHeading {
+    border-bottom: 1px solid var(--iq-line);
+    margin-bottom: 24px;
+    padding: 32px 0;
+    background: radial-gradient(
+        ellipse at 95% 0%,
+        rgba(140,160,220,.08),
+        transparent 60%
+    );
+}
+
+/* Animate actual workspace changes */
+
+@keyframes iqWorkspaceReveal {
+    from {
+        opacity: .35;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-iv8-workspace]:not(.iv8-workspace-hidden) {
+    animation: iqWorkspaceReveal .38s
+        cubic-bezier(.22,1,.36,1);
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1099px) {
+
+    #iv7MainNavigation {
+        position: relative !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 6px !important;
+        padding: 8px 0 !important;
+        background: transparent !important;
+        scrollbar-width: none;
+    }
+
+    #iv7MainNavigation button {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        padding: 10px 12px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+    }
+
+    #iv7MainNavigation button svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #iqWorkspaceHeading {
+        padding-top: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-iv8-workspace] {
+        animation: none !important;
+    }
+
+    #iv7MainNavigation button {
+        transition: none !important;
+    }
+}

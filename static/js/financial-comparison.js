@@ -30,7 +30,7 @@
         panel.id = "iv7AdvancedComparison";
 
         panel.append(
-            el("h2", "Advanced Financial Comparison"),
+            el("h2", "Compare Company Financials"),
             el("p", "Compare annual financial figures from the same financial year. Units and accounting basis may differ.")
         );
 
@@ -67,7 +67,7 @@
             document.querySelectorAll("h1,h2,h3,h4")
         ).find(node =>
             node.textContent.trim() ===
-            "IPO Comparison Intelligence"
+            "Compare IPOs"
         );
 
         if (heading) {

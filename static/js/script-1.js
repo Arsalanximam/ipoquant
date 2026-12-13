@@ -2804,7 +2804,7 @@ function renderResult(data, history, financials){
       <div class="block history-card">
         <div class="history-head">
           <div>
-            <p class="block-title" style="margin-bottom:4px">GMP History</p>
+            <p class="block-title" style="margin-bottom:4px">Grey Market Premium History</p>
             <div class="section-subtitle">Historical grey-market premium snapshots</div>
           </div>
           <div class="history-badge" id="historyTrendBadge">—</div>

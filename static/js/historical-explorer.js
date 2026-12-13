@@ -48,7 +48,7 @@
             document.querySelectorAll("h1,h2,h3,h4")
         ).find(node =>
             node.textContent.trim() ===
-            "Historical Market Intelligence"
+            "Historical IPO Performance"
         );
 
         const root = el("section");

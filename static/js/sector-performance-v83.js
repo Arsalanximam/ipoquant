@@ -18,7 +18,7 @@
 
         root.innerHTML = `
             <div class="iv83-header">
-                <h3>Sector Performance</h3>
+                <h3>IPO Performance by Industry</h3>
                 <small>Historical listing return analysis</small>
             </div>
 

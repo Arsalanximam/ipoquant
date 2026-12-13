@@ -80,6 +80,46 @@
         );
     }
 
+
+    function indiaToday(){
+
+        const parts = new Intl.DateTimeFormat(
+            "en-GB",{
+                timeZone:"Asia/Kolkata",
+                year:"numeric",
+                month:"2-digit",
+                day:"2-digit"
+            }
+        ).formatToParts(new Date());
+
+        const p = Object.fromEntries(
+            parts.map(x=>[x.type,x.value])
+        );
+
+        return p.year+"-"+p.month+"-"+p.day;
+    }
+
+    function eventCountdown(date){
+
+        const target = Date.parse(date+"T00:00:00Z");
+
+        const today = Date.parse(
+            indiaToday()+"T00:00:00Z"
+        );
+
+        const days = Math.round(
+            (target-today)/86400000
+        );
+
+        if(!Number.isFinite(days)) return "";
+        if(days===0) return "Scheduled today";
+        if(days===1) return "Tomorrow";
+        if(days>1) return "In "+days+" days";
+
+        return "Scheduled date passed";
+    }
+
+
     function filteredEvents() {
         return events.filter(e =>
             filter === "all" || e.type === filter
@@ -130,7 +170,7 @@
             button.className = "iv33-day";
             button.classList.toggle("selected", key === selected);
             button.classList.toggle(
-                "today", key === dateKey(new Date())
+                "today", key === indiaToday()
             );
 
             button.setAttribute(
@@ -165,15 +205,23 @@
                     <div class="iv33-event">
                         <i style="background:${event.color}"></i>
                         <div>
-                            <strong>${esc(event.company)}</strong>
+                            <button
+                                type="button"
+                                class="iq-calendar-company"
+                                data-iq-company="${esc(event.company)}">
+                                ${esc(event.company)}
+                            </button>
                             <small>${esc(event.type)}</small>
+                            <small class="iq-event-countdown">
+                                ${esc(eventCountdown(event.date))}
+                            </small>
                         </div>
                         <span>${esc(event.date)}</span>
                     </div>
                 `).join("") ||
                 "<p>No scheduled events for this date.</p>";
 
-        const today = dateKey(new Date());
+        const today = indiaToday();
 
         root.querySelector("#iv33Upcoming").innerHTML =
             visible.filter(e => e.date >= today)
@@ -183,8 +231,16 @@
                     <div class="iv33-event">
                         <i style="background:${event.color}"></i>
                         <div>
-                            <strong>${esc(event.company)}</strong>
+                            <button
+                                type="button"
+                                class="iq-calendar-company"
+                                data-iq-company="${esc(event.company)}">
+                                ${esc(event.company)}
+                            </button>
                             <small>${esc(event.type)}</small>
+                            <small class="iq-event-countdown">
+                                ${esc(eventCountdown(event.date))}
+                            </small>
                         </div>
                         <span>${esc(event.date)}</span>
                     </div>
@@ -337,6 +393,28 @@
                 load();
             };
         }
+
+        root.addEventListener("click",event=>{
+
+            const button = event.target.closest(
+                "[data-iq-company]"
+            );
+
+            if(!button) return;
+
+            if(window.IPOQuantOpenCompany){
+
+                window.IPOQuantOpenCompany(
+                    button.dataset.iqCompany
+                );
+
+            }else{
+
+                window.IPOVerdictWorkspace?.navigate(
+                    "market"
+                );
+            }
+        });
 
         root.querySelector("#iv33Prev").onclick = () => {
             month.setMonth(month.getMonth()-1);

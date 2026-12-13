@@ -2173,6 +2173,511 @@ function renderAdvancedFinancialHealth(fin) {
     </div>`;
 }
 
+
+/* V173 FINANCIAL EXPLORER */
+
+function renderFinancialExplorerV173(fin){
+
+    if(!fin?.available ||
+       !Array.isArray(fin.financials))
+        return "";
+
+    const safe = v=>String(v??"")
+        .replace(/[&<>"']/g,c=>({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[c]));
+
+    const num = v=>{
+
+        if(v===null || v===undefined ||
+           typeof v==="boolean" ||
+           String(v).trim()==="")
+            return null;
+
+        const n = Number(v);
+
+        return Number.isFinite(n)?n:null;
+    };
+
+    const fmt = (v,s="")=>{
+
+        const n = num(v);
+
+        return n===null
+            ? "Unavailable"
+            : n.toLocaleString("en-IN",{
+                maximumFractionDigits:2
+            })+s;
+    };
+
+    const annual = fin.financials
+        .filter(r=>
+            r.period_type==="annual" &&
+            /^FY\s+\d{4}$/.test(r.period||"")
+        )
+        .sort((a,b)=>
+            Number(a.period.slice(-4))-
+            Number(b.period.slice(-4))
+        );
+
+    const interim = fin.financials.filter(
+        r=>r.period_type==="interim"
+    );
+
+    if(!annual.length) return "";
+
+    const latest = annual[annual.length-1];
+    const previous = annual[annual.length-2];
+
+    const uniqueYears = new Set(
+        annual.map(r=>r.period)
+    ).size===annual.length;
+
+    const comparable = uniqueYears &&
+        previous &&
+        Number(latest.period.slice(-4))-
+        Number(previous.period.slice(-4))===1;
+
+    function growth(key){
+
+        if(!comparable) return null;
+
+        const a = num(latest[key]);
+        const b = num(previous[key]);
+
+        if(a===null || b===null || b<=0)
+            return null;
+
+        return (a-b)/b*100;
+    }
+
+    function ratio(a,b,factor=1){
+
+        a = num(a);
+        b = num(b);
+
+        if(a===null || b===null || b<=0)
+            return null;
+
+        return a/b*factor;
+    }
+
+    function cagr(key){
+
+        if(annual.length<2 || !uniqueYears)
+            return null;
+
+        const first = annual[0];
+
+        const a = num(latest[key]);
+        const b = num(first[key]);
+
+        const years =
+            Number(latest.period.slice(-4))-
+            Number(first.period.slice(-4));
+
+        if(a===null || b===null ||
+           a<=0 || b<=0 || years<=0)
+            return null;
+
+        return (Math.pow(a/b,1/years)-1)*100;
+    }
+
+    const cards = [
+        ["Operating revenue",fmt(latest.revenue)],
+        ["Total income",fmt(latest.total_income)],
+        ["Net profit / PAT",fmt(latest.pat)],
+        ["EBITDA",fmt(latest.ebitda)],
+        ["Net worth",fmt(latest.net_worth)],
+        ["Borrowings",fmt(latest.borrowings)]
+    ];
+
+    const calculations = [
+        [
+            "Revenue growth",
+            growth("revenue"),"%",
+            "(Current revenue - Previous revenue) / Previous revenue x 100"
+        ],
+        [
+            "Total income growth",
+            growth("total_income"),"%",
+            "(Current income - Previous income) / Previous income x 100"
+        ],
+        [
+            "Revenue CAGR",
+            cagr("revenue"),"%",
+            "((Latest revenue / Initial revenue) ^ (1 / Years) - 1) x 100"
+        ],
+        [
+            "Total income CAGR",
+            cagr("total_income"),"%",
+            "((Latest income / Initial income) ^ (1 / Years) - 1) x 100"
+        ],
+        [
+            "PAT growth",
+            growth("pat"),"%",
+            "(Current PAT - Previous PAT) / Previous PAT x 100"
+        ],
+        [
+            "Net profit margin",
+            ratio(latest.pat,latest.revenue,100),"%",
+            "PAT / Operating revenue x 100"
+        ],
+        [
+            "PAT / Total income",
+            ratio(latest.pat,latest.total_income,100),"%",
+            "PAT / Total income x 100"
+        ],
+        [
+            "Debt / Equity",
+            ratio(latest.borrowings,latest.net_worth),"x",
+            "Borrowings / Net worth"
+        ],
+        [
+            "Borrowings growth",
+            growth("borrowings"),"%",
+            "(Current borrowings - Previous borrowings) / Previous borrowings x 100"
+        ],
+        [
+            "ROA (closing assets basis)",
+            ratio(latest.pat,latest.total_assets,100),"%",
+            "PAT / Closing total assets x 100"
+        ]
+    ];
+
+    const observations = [];
+
+    if(num(latest.pat)!==null &&
+       num(latest.pat)<0)
+        observations.push(
+            "Latest annual period reports a net loss."
+        );
+
+    if(num(latest.ebitda)!==null &&
+       num(latest.ebitda)<0)
+        observations.push(
+            "Latest annual EBITDA is negative."
+        );
+
+    if(comparable &&
+       num(latest.borrowings)!==null &&
+       num(previous.borrowings)!==null &&
+       num(latest.borrowings)>
+       num(previous.borrowings))
+        observations.push(
+            "Annual borrowings increased."
+        );
+
+    if(num(latest.revenue)===null &&
+       num(latest.total_income)!==null)
+        observations.push(
+            "Total income is available, but operating revenue is missing."
+        );
+
+    if(num(latest.operating_cash_flow)===null)
+        observations.push(
+            "Operating cash flow is unavailable."
+        );
+
+    if(!uniqueYears)
+        observations.push(
+            "Duplicate annual periods detected. Growth calculations are withheld."
+        );
+
+    const metrics = [
+        ["revenue","Operating revenue"],
+        ["total_income","Total income"],
+        ["pat","Net profit / PAT"],
+        ["ebitda","EBITDA"],
+        ["borrowings","Borrowings"],
+        ["net_worth","Net worth"],
+        ["total_assets","Total assets"],
+        ["operating_cash_flow","Operating cash flow"]
+    ];
+
+    function financialChart(key,label){
+
+        const rows = annual.filter(
+            r=>num(r[key])!==null
+        );
+
+        if(!rows.length) return "";
+
+        const values = rows.map(r=>num(r[key]));
+
+        const max = Math.max(0,...values);
+        const min = Math.min(0,...values);
+        const range = max-min || 1;
+
+        const zero = 20+max/range*145;
+
+        const width = 340/rows.length;
+
+        const bars = rows.map((r,i)=>{
+
+            const v = num(r[key]);
+
+            const y = 20+(max-v)/range*145;
+
+            const x = 35+i*width+width*.2;
+
+            return `
+                <rect
+                    x="${x}"
+                    y="${Math.min(y,zero)}"
+                    width="${width*.6}"
+                    height="${Math.max(Math.abs(zero-y),1)}"
+                    rx="4"
+                    fill="${v<0?"#c98282":"#d9b774"}">
+                    <title>${safe(r.period)}: ${safe(fmt(v))}</title>
+                </rect>
+
+                <text
+                    x="${x+width*.3}"
+                    y="${v>=0?Math.max(y-6,12):Math.min(y+12,180)}"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="currentColor">
+                    ${safe(fmt(v))}
+                </text>
+
+                <text
+                    x="${x+width*.3}"
+                    y="195"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="currentColor">
+                    ${safe(r.period)}
+                </text>
+            `;
+        }).join("");
+
+        return `
+            <details class="fq173-chart">
+                <summary>${safe(label)}</summary>
+
+                <svg viewBox="0 0 410 210"
+                     width="100%"
+                     role="img"
+                     aria-label="${safe(label)} annual history">
+
+                    <line x1="25" x2="390"
+                          y1="${zero}" y2="${zero}"
+                          stroke="currentColor"
+                          opacity=".25"/>
+
+                    ${bars}
+
+                </svg>
+
+                <div class="fq173-note">
+                    Recorded source values. Hover over a bar for its value.
+                </div>
+            </details>
+        `;
+    }
+
+    function statementTable(rows){
+
+        if(!rows.length)
+            return "<p>No records available.</p>";
+
+        return `
+            <div class="fq173-scroll">
+                <table class="fq173-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            ${rows.map(r=>
+                                `<th>${safe(r.period)}</th>`
+                            ).join("")}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${metrics.map(([key,label])=>`
+                            <tr>
+                                <td>${safe(label)}</td>
+                                ${rows.map(r=>
+                                    `<td>${safe(fmt(r[key]))}</td>`
+                                ).join("")}
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    const peers = fin.peer_valuation?.peers;
+
+    const valuation = fin.valuation||{};
+    const health = fin.financial_health?.metrics||{};
+
+    const reported = [
+        ["Pre-issue P/E",valuation.pe_pre_issue,"x"],
+        ["Post-issue P/E",valuation.pe_post_issue,"x"],
+        ["Price / Book",valuation.pbv,"x"],
+        ["Reported ROE",valuation.ro_e,"%"],
+        ["Reported ROCE",valuation.ro_ce,"%"],
+        ["ROIC",health.roic,"%"],
+        ["Historical PEG",health.historical_peg,"x"],
+        ["Interest coverage",health.interest_coverage,"x"],
+        ["Free cash flow",health.free_cash_flow,""]
+    ];
+
+    return `
+        <section class="fq173">
+
+            <div class="fq173-header">
+                <div>
+                    <h3>Financial Performance Explorer</h3>
+                    <div class="fq173-note">
+                        Latest annual period: ${safe(latest.period)}
+                    </div>
+                </div>
+                <span>${annual.length} annual records</span>
+            </div>
+
+            <div class="fq173-note">
+                Source: ${safe(fin.source||"Unavailable")}.
+                Source units and accounting basis must be checked.
+            </div>
+
+            <div class="fq173-grid">
+                ${cards.map(([label,val])=>`
+                    <div class="fq173-card">
+                        <small>${safe(label)}</small>
+                        <strong>${safe(val)}</strong>
+                    </div>
+                `).join("")}
+            </div>
+
+            <details open>
+                <summary>Annual financial statements</summary>
+                ${statementTable(annual)}
+            </details>
+
+            <details>
+                <summary>Interim financial statements</summary>
+                <div class="fq173-note">
+                    Interim results are not directly compared
+                    with full-year results.
+                </div>
+                ${statementTable(interim)}
+            </details>
+
+            <details>
+                <summary>Interactive financial charts</summary>
+                <div class="fq173-chart-grid">
+                    ${metrics.map(([key,label])=>
+                        financialChart(key,label)
+                    ).join("")}
+                </div>
+            </details>
+
+            <details>
+                <summary>Calculated ratios and growth</summary>
+
+                <div class="fq173-grid">
+                    ${calculations.map(([label,val,s,formula])=>`
+                        <details class="fq173-card">
+                            <summary>${safe(label)}</summary>
+                            <strong>${safe(fmt(val,s))}</strong>
+                            <p class="fq173-note">
+                                ${safe(formula)}
+                            </p>
+                        </details>
+                    `).join("")}
+                </div>
+
+                <div class="fq173-note">
+                    Calculated from recorded inputs.
+                    Missing inputs and unsuitable denominators
+                    are not estimated.
+                </div>
+            </details>
+
+            <details>
+                <summary>Recorded valuation metrics</summary>
+
+                <div class="fq173-grid">
+                    ${reported.map(([label,val,s])=>`
+                        <div class="fq173-card">
+                            <small>${safe(label)}</small>
+                            <strong>${safe(fmt(val,s))}</strong>
+                        </div>
+                    `).join("")}
+                </div>
+
+                <div class="fq173-note">
+                    Existing source and backend metrics.
+                    Reporting basis may differ between fields.
+                </div>
+            </details>
+
+            <details>
+                <summary>Financial observations</summary>
+
+                ${observations.length
+                    ? observations.map(text=>`
+                        <div class="fq173-observation">
+                            ${safe(text)}
+                        </div>
+                    `).join("")
+                    : `<p>No observations generated by these limited checks.</p>`
+                }
+
+                <div class="fq173-note">
+                    These checks are descriptive, not a complete
+                    assessment of financial risk.
+                </div>
+            </details>
+
+            <details>
+                <summary>Recorded peer valuation</summary>
+
+                ${Array.isArray(peers)&&peers.length
+                    ? `
+                        <div class="fq173-scroll">
+                            <table class="fq173-table">
+                                <thead>
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>P/E</th>
+                                        <th>P/B</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${peers.map(p=>`
+                                        <tr>
+                                            <td>${safe(p.company)}</td>
+                                            <td>${safe(fmt(p.pe,"x"))}</td>
+                                            <td>${safe(fmt(p.pb,"x"))}</td>
+                                        </tr>
+                                    `).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    `
+                    : "<p>Peer records unavailable.</p>"
+                }
+
+                <div class="fq173-note">
+                    Peer reporting periods and accounting basis
+                    may not be verified. No investment ranking.
+                </div>
+            </details>
+
+        </section>
+    `;
+}
+
+
 function renderFinancialIntelligence(fin){
   if(!fin || !fin.available) return `<div class="financial-intelligence"><div class="financial-head"><div><div class="financial-title">Financial + Valuation Intelligence</div><div class="financial-subtitle">Offer-document financials and valuation metrics</div></div><div class="financial-badge">Unavailable</div></div><div class="financial-unavailable">${escapeHTML(fin?.reason || 'No verified financial data was returned for this IPO.')} Missing figures are shown as unavailable rather than estimated.</div></div>`;
   const v=fin.valuation||{}, a=fin.analysis||{}, rows=Array.isArray(fin.financials)?fin.financials:[];
@@ -2633,7 +3138,7 @@ function renderSubscriptionIntelligence(history) {
     if (!s || !s.categories) {
         return `
         <div class="block">
-            <p class="block-title">Subscription Intelligence</p>
+            <p class="block-title">Subscription and Investor Demand</p>
             <div class="section-subtitle">
                 Subscription analytics unavailable.
             </div>
@@ -2707,7 +3212,7 @@ function renderSubscriptionIntelligence(history) {
     return `
     <div class="block">
 
-        <p class="block-title">Subscription Intelligence</p>
+        <p class="block-title">Subscription and Investor Demand</p>
 
         <div class="section-subtitle" style="margin-bottom:16px;">
             Historical subscription and category-wise demand analysis
@@ -3163,7 +3668,7 @@ function renderResult(data, history, financials){
       <div class="block history-card">
         <div class="history-head">
           <div>
-            <p class="block-title" style="margin-bottom:4px">GMP History</p>
+            <p class="block-title" style="margin-bottom:4px">Grey Market Premium History</p>
             <div class="section-subtitle">Historical grey-market premium snapshots</div>
           </div>
           <div class="history-badge" id="historyTrendBadge">—</div>
@@ -3196,6 +3701,7 @@ function renderResult(data, history, financials){
     ${renderDataIntelligence(data)}
 
     ${renderFinancialIntelligence(financials)}
+${renderFinancialExplorerV173(financials)}
 
     ${renderAnnualFinancialPerformance(financials)}
     ${renderFinancialObservationsV79(financials)}

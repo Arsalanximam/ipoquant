@@ -1,0 +1,2287 @@
+
+/* IPO QUANT V150 */
+
+:root {
+    --iq150-bg:#0b0d12;
+    --iq150-surface:#12161e;
+    --iq150-border:#272e39;
+    --iq150-gold:#d9bb83;
+    --iq150-text:#e8ecf3;
+    --iq150-muted:#98a3b5;
+}
+
+html body {
+    background:var(--iq150-bg) !important;
+    font-family:Inter,"Segoe UI",sans-serif !important;
+    color:var(--iq150-text);
+    font-size:13px;
+}
+
+body[data-iq-page] .wrap {
+    max-width:1600px !important;
+    padding:16px 28px !important;
+}
+
+/* Navigation: compact institutional terminal */
+
+#iv7MainNavigation {
+    display:flex !important;
+    align-items:center;
+    gap:4px !important;
+    padding:5px !important;
+    min-height:44px;
+    background:#11151d !important;
+    border:1px solid var(--iq150-border) !important;
+    border-radius:8px !important;
+    margin:12px 0 20px !important;
+}
+
+#iv7MainNavigation button {
+    flex:1;
+    min-width:max-content;
+    padding:10px 20px !important;
+    border:0 !important;
+    border-radius:5px !important;
+    background:transparent !important;
+    color:#9da9ba !important;
+    font-size:12px !important;
+    font-weight:500 !important;
+    box-shadow:none !important;
+    transition:background .2s,color .2s;
+}
+
+#iv7MainNavigation button.iv7-nav-active {
+    background:#27251f !important;
+    color:var(--iq150-gold) !important;
+}
+
+#iv7MainNavigation button:hover {
+    color:white !important;
+    background:#202630 !important;
+}
+
+/* Full-width IPO market */
+
+body[data-iq-page="market"] .dashboard {
+    display:block !important;
+}
+
+body[data-iq-page="market"] .dashboard .stats {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    width:100% !important;
+    gap:1px !important;
+    background:var(--iq150-border);
+    border:1px solid var(--iq150-border);
+    border-radius:8px;
+    overflow:hidden;
+    margin:0 0 16px !important;
+}
+
+body[data-iq-page="market"] .dashboard .stat {
+    border:0 !important;
+    border-radius:0 !important;
+    background:#131821 !important;
+    padding:13px 18px !important;
+    box-shadow:none !important;
+}
+
+body[data-iq-page="market"] .stat-value {
+    font-size:23px !important;
+    font-weight:550 !important;
+}
+
+body[data-iq-page="market"] .stat-label {
+    font-size:11px !important;
+    letter-spacing:0 !important;
+}
+
+/* Research surface system */
+
+body :is(
+    .card,.iq141-panel,.hist-panel,
+    .analysis-hero,.decision-panel,.history-card,
+    #iv7AdvancedComparison,#iv77Distribution,
+    #iv83Sector,#iv33Calendar
+) {
+    background:var(--iq150-surface) !important;
+    border:1px solid var(--iq150-border) !important;
+    border-radius:9px !important;
+    box-shadow:none !important;
+}
+
+body :is(h1,h2,h3,h4) {
+    font-weight:600 !important;
+    letter-spacing:-.025em !important;
+}
+
+body h1 {font-size:25px !important}
+body h2 {font-size:18px !important}
+body h3 {font-size:15px !important}
+
+body table {
+    font-variant-numeric:tabular-nums;
+}
+
+body table th {
+    font-size:11px !important;
+    font-weight:500 !important;
+    color:#a0adbf !important;
+}
+
+body table td {
+    font-size:13px !important;
+    font-weight:400;
+}
+
+body :is(.current-gmp-table,.iq141-page table) td {
+    padding:12px 14px !important;
+    border-bottom:1px solid #242b36 !important;
+}
+
+body table tbody tr:hover {
+    background:#1b222d !important;
+}
+
+/* Visual historical comparison */
+
+.iq150-comparison {
+    display:grid;
+    gap:4px;
+    width:110px;
+    margin-top:7px;
+}
+
+.iq150-comparison > div {
+    height:4px;
+    border-radius:3px;
+    transform-origin:left;
+    animation:iq150Grow .55s ease both;
+}
+
+.iq150-estimate {
+    background:#c5a46d;
+}
+
+.iq150-actual {
+    background:#66bfa3;
+}
+
+.iq150-actual.loss {
+    background:#df8790;
+}
+
+.iq150-legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    font-size:11px;
+    margin:10px 0;
+    color:#a6b2c4;
+}
+
+.iq150-legend span:first-child {
+    color:#d9bb83;
+}
+
+.iq150-legend span:nth-child(2) {
+    color:#81cbb4;
+}
+
+/* Purposeful page motion */
+
+.iq150-enter {
+    animation:iq150Enter .3s ease-out both;
+}
+
+@keyframes iq150Enter {
+    from {opacity:.6;transform:translateY(5px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes iq150Grow {
+    from {transform:scaleX(0)}
+    to {transform:scaleX(1)}
+}
+
+/* Keyboard search shortcut */
+
+#iq150SearchShortcut {
+    margin-left:auto;
+    color:#9ba9bb;
+    background:#181e28;
+    border:1px solid #303946;
+    border-radius:6px;
+    padding:7px 12px;
+    cursor:pointer;
+    font-size:11px;
+}
+
+@media(max-width:700px) {
+    body[data-iq-page] .wrap {
+        padding:10px 12px !important;
+    }
+
+    #iv7MainNavigation {
+        overflow-x:auto;
+    }
+
+    #iv7MainNavigation button {
+        padding:9px 14px !important;
+    }
+
+    body[data-iq-page="market"] .dashboard .stat {
+        padding:9px !important;
+    }
+
+    body[data-iq-page="market"] .stat-value {
+        font-size:18px !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .iq150-enter,.iq150-comparison > div {
+        animation:none !important;
+    }
+}
+
+
+/* V151 Navigation refinement */
+
+body #iv7MainNavigation {
+    position: relative !important;
+    top: auto !important;
+    margin: 24px auto 22px !important;
+    padding: 6px !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    box-sizing: border-box;
+    gap: 6px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(
+        110deg, #1c2534, #141c29
+    ) !important;
+    border: 1px solid #354155 !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2) !important;
+}
+
+body #iv7MainNavigation button {
+    flex: 1;
+    min-height: 42px !important;
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    color: #c4cfdf !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    transition: all .25s ease !important;
+}
+
+body #iv7MainNavigation button.iv7-nav-active {
+    color: #f2d398 !important;
+    background: linear-gradient(
+        135deg,
+        rgba(218,185,125,.18),
+        rgba(218,185,125,.06)
+    ) !important;
+    border-color: rgba(218,185,125,.35) !important;
+    box-shadow: inset 0 -2px 0 #d9bb83 !important;
+}
+
+body #iv7MainNavigation button:hover {
+    color: #ffffff !important;
+    background-color: rgba(255,255,255,.07) !important;
+}
+
+@media(max-width:700px) {
+    body #iv7MainNavigation {
+        margin-top: 16px !important;
+        overflow-x: auto !important;
+    }
+
+    body #iv7MainNavigation button {
+        padding: 9px 15px !important;
+        font-size: 12px !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    body #iv7MainNavigation button {
+        transition: none !important;
+    }
+}
+
+
+/* Sticky navigation correction */
+
+html body #iv7MainNavigation {
+    position: sticky !important;
+    top: 18px !important;
+    bottom: auto !important;
+    z-index: 999 !important;
+
+    margin: 18px auto 24px !important;
+    background: rgba(19,27,40,.96) !important;
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(190,205,230,.24) !important;
+    box-shadow: 0 12px 35px rgba(0,0,0,.35) !important;
+}
+
+html body #iv7MainNavigation button {
+    color: #e1e8f2 !important;
+    font-weight: 600 !important;
+}
+
+html body #iv7MainNavigation button.iv7-nav-active {
+    color: #f4d397 !important;
+    background: rgba(220,185,120,.14) !important;
+}
+
+@media(max-width:700px) {
+    html body #iv7MainNavigation {
+        top: 10px !important;
+    }
+}
+
+
+/* Compact market typography */
+
+body .current-gmp-table {
+    font-family: Inter, "Segoe UI", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+
+body .current-gmp-table th {
+    font-size: 11px !important;
+    font-weight: 550 !important;
+    padding: 9px 10px !important;
+    color: #aebbd0 !important;
+    white-space: nowrap;
+}
+
+body .current-gmp-table td {
+    font-size: 12px !important;
+    font-weight: 450 !important;
+    padding: 8px 10px !important;
+    line-height: 1.35 !important;
+    height: auto !important;
+}
+
+body .current-gmp-table tbody tr {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+body .current-gmp-table td:first-child {
+    font-weight: 550 !important;
+}
+
+body .current-gmp-table td :is(a,span,strong,small) {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+
+body .current-gmp-table td button {
+    font-size: 11px !important;
+    padding: 5px 9px !important;
+    min-height: 26px !important;
+}
+
+body .current-gmp-head {
+    padding: 10px 14px !important;
+    margin-bottom: 4px !important;
+}
+
+body[data-iq-page="market"] .dashboard .stats {
+    margin-bottom: 10px !important;
+}
+
+body[data-iq-page="market"] .dashboard .stat {
+    padding: 9px 14px !important;
+    min-height: 48px !important;
+}
+
+body[data-iq-page="market"] .stat-value {
+    font-size: 21px !important;
+}
+
+body[data-iq-page="market"] .stat-label {
+    font-size: 11px !important;
+}
+
+body #iv7MainNavigation {
+    min-height: 44px !important;
+    padding: 4px !important;
+    margin-bottom: 12px !important;
+}
+
+body #iv7MainNavigation button {
+    min-height: 34px !important;
+    padding: 7px 14px !important;
+    font-size: 13px !important;
+}
+
+body #iv7MarketToolbar {
+    margin: 8px 0 !important;
+    padding: 6px !important;
+}
+
+@media(max-width:700px) {
+    body .current-gmp-table td {
+        padding: 8px !important;
+    }
+}
+
+
+/* V152 Homepage redesign */
+
+/* Compact premium navigation */
+
+html body #iv7MainNavigation {
+    min-height: 40px !important;
+    padding: 3px !important;
+    margin: 10px auto 14px !important;
+    gap: 4px !important;
+    top: 12px !important;
+    border-radius: 9px !important;
+    background: rgba(19,25,35,.97) !important;
+    border: 1px solid #303947 !important;
+}
+
+html body #iv7MainNavigation button {
+    min-height: 32px !important;
+    padding: 7px 14px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+    letter-spacing: 0 !important;
+    color: #cbd5e3 !important;
+}
+
+html body #iv7MainNavigation button.iv7-nav-active {
+    background: #d9bb83 !important;
+    color: #11151c !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Compact market statistics */
+
+body[data-iq-page="market"] .dashboard {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+body[data-iq-page="market"] .dashboard .stats {
+    margin: 0 0 10px !important;
+    gap: 1px !important;
+    border-radius: 8px !important;
+}
+
+body[data-iq-page="market"] .dashboard .stat {
+    padding: 7px 14px !important;
+    min-height: 36px !important;
+    background: #131923 !important;
+}
+
+body[data-iq-page="market"] .stat-label {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    color: #aab7c9 !important;
+}
+
+body[data-iq-page="market"] .stat-value {
+    font-size: 19px !important;
+    font-weight: 550 !important;
+}
+
+/* IPO market heading */
+
+html body .current-gmp-head {
+    min-height: 0 !important;
+    padding: 9px 12px !important;
+    margin: 0 !important;
+    gap: 8px !important;
+}
+
+html body .current-gmp-head :is(h1,h2,h3) {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: -.025em !important;
+    margin: 0 !important;
+}
+
+html body .current-gmp-head button,
+html body .current-gmp-category-btn {
+    font-size: 11px !important;
+    font-weight: 550 !important;
+    letter-spacing: .01em !important;
+    min-height: 28px !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+}
+
+/* Market filters */
+
+html body #iv7MarketToolbar {
+    margin: 0 !important;
+    padding: 7px 10px !important;
+    gap: 8px !important;
+}
+
+html body #iv7MarketToolbar :is(input,select,button) {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    border-radius: 6px !important;
+}
+
+/* High-density IPO table */
+
+html body .current-gmp-table {
+    font-family: Inter,"Segoe UI",Arial,sans-serif !important;
+    font-variant-numeric: tabular-nums;
+    border-spacing: 0 !important;
+}
+
+html body .current-gmp-table th {
+    padding: 9px 10px !important;
+    font-size: 11px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    background: #1a2331 !important;
+    color: #b9c7d9 !important;
+}
+
+html body .current-gmp-table td {
+    padding: 7px 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    border-bottom: 1px solid #252e3a !important;
+}
+
+html body .current-gmp-table td:first-child {
+    font-weight: 550 !important;
+}
+
+html body .current-gmp-table td :is(a,strong,span) {
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+html body .current-gmp-table tbody tr:nth-child(even) {
+    background: rgba(140,160,190,.025);
+}
+
+html body .current-gmp-table tbody tr:hover {
+    background: #202b3b !important;
+}
+
+/* Remove redundant heading and subtitle only */
+
+.iq152-redundant {
+    display: none !important;
+}
+
+@media(max-width:700px) {
+    html body #iv7MainNavigation {
+        overflow-x: auto !important;
+    }
+
+    html body .current-gmp-table td {
+        font-size: 12px !important;
+    }
+}
+
+
+/* V153 Unified market toolbar */
+
+html body .current-gmp-head {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 12px !important;
+    padding: 10px 14px !important;
+    min-height: 42px !important;
+}
+
+html body .iq153-stats {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 20px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body .iq153-stats .stat {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body .iq153-stats .stat-label {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    color: #9daabd !important;
+}
+
+html body .iq153-stats .stat-value {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #e5ebf4 !important;
+}
+
+html body .iq153-view-toggle {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 5px !important;
+    backdrop-filter: none !important;
+}
+
+html body .iq153-view-toggle button {
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+.iq153-empty-dashboard {
+    display: none !important;
+}
+
+.iq153-hide {
+    display: none !important;
+}
+
+@media(max-width:1000px) {
+    html body .iq153-stats {
+        order: 10;
+        flex-basis: 100%;
+        justify-content: space-between;
+        gap: 8px !important;
+    }
+}
+
+@media(max-width:600px) {
+    html body .iq153-stats {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* V154 Premium market layout */
+
+/* Navigation */
+
+html body #iv7MainNavigation {
+    background: linear-gradient(110deg,#151e2a,#10151e) !important;
+    border: 1px solid #344050 !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+    margin-bottom: 16px !important;
+}
+
+html body #iv7MainNavigation button {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    min-height: 34px !important;
+}
+
+html body #iv7MainNavigation button.iv7-nav-active {
+    background: linear-gradient(120deg,#f4d58e,#cba050) !important;
+    color: #11151c !important;
+    box-shadow: 0 2px 12px rgba(215,175,95,.14) !important;
+}
+
+/* Market toolbar */
+
+html body .current-gmp-head {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    background: linear-gradient(110deg,#151d28,#111720) !important;
+}
+
+html body .current-gmp-head :is(h1,h2,h3,strong) {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+html body .iq153-stats {
+    gap: 8px !important;
+}
+
+html body .iq153-stats .stat {
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    gap: 8px !important;
+    justify-content: space-between !important;
+}
+
+html body .iq153-stats .stat:nth-child(1) {
+    background: rgba(48,170,120,.08) !important;
+}
+
+html body .iq153-stats .stat:nth-child(2) {
+    background: rgba(70,130,220,.09) !important;
+}
+
+html body .iq153-stats .stat:nth-child(3) {
+    background: rgba(220,170,70,.08) !important;
+}
+
+html body .iq153-stats .stat:nth-child(4) {
+    background: rgba(160,120,210,.08) !important;
+}
+
+html body .iq153-stats .stat-label {
+    font-size: 11px !important;
+}
+
+html body .iq153-stats .stat-value {
+    font-size: 14px !important;
+}
+
+/* Compact IPO table */
+
+html body table.current-gmp-table {
+    font-family: Inter,"Segoe UI",Arial,sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+html body table.current-gmp-table thead th {
+    padding: 9px 10px !important;
+    height: 34px !important;
+    font-size: 10.5px !important;
+    font-weight: 550 !important;
+    background: #1a2432 !important;
+    color: #aabbd1 !important;
+}
+
+html body table.current-gmp-table tbody tr {
+    height: 48px !important;
+    min-height: 0 !important;
+}
+
+html body table.current-gmp-table tbody td {
+    padding: 6px 10px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+}
+
+/* Company names and nested elements */
+
+html body table.current-gmp-table tbody td:first-child,
+html body table.current-gmp-table tbody td:first-child * {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+}
+
+html body table.current-gmp-table tbody td:first-child
+:is(div,a,button,p,strong) {
+    margin-top: 0 !important;
+    margin-bottom: 2px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+}
+
+/* Smaller category and status badges */
+
+html body table.current-gmp-table tbody td
+:is([class*="badge"],[class*="tag"],[class*="pill"]) {
+    font-size: 9px !important;
+    font-weight: 500 !important;
+    padding: 2px 5px !important;
+    line-height: 1.2 !important;
+    min-height: 0 !important;
+    border-radius: 4px !important;
+}
+
+/* Remove oversized nested text */
+
+html body table.current-gmp-table tbody td
+:is(span,strong,small,a) {
+    font-size: inherit !important;
+    line-height: 1.3 !important;
+}
+
+html body table.current-gmp-table tbody td
+:is([class*="badge"],[class*="tag"],[class*="pill"]) {
+    font-size: 9px !important;
+}
+
+/* Subtle row interaction */
+
+html body table.current-gmp-table tbody tr {
+    transition: background-color .18s ease;
+}
+
+html body table.current-gmp-table tbody tr:hover {
+    background: #202b39 !important;
+}
+
+html body table.current-gmp-table tbody tr:hover td:first-child {
+    box-shadow: inset 2px 0 #d9bb83;
+}
+
+/* Compact filters */
+
+html body #iv7MarketToolbar {
+    padding: 5px 9px !important;
+}
+
+html body #iv7MarketToolbar :is(input,select,button) {
+    min-height: 30px !important;
+    height: 30px !important;
+    font-size: 11.5px !important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html body table.current-gmp-table tbody tr {
+        transition: none !important;
+    }
+}
+
+
+/* V155 Reference design */
+
+:root {
+    --iq155-gold: #eac46d;
+    --iq155-text: #e8edf5;
+}
+
+/* Company identity */
+
+html body td.name-col {
+    position: relative;
+    padding: 7px 10px 7px 49px !important;
+    min-width: 195px;
+    vertical-align: middle !important;
+}
+
+.iq155-company-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    background: var(--icon-bg,#dce8fb);
+    color: var(--icon-color,#3478df);
+    box-shadow: inset 0 1px 2px #ffffff66;
+    pointer-events: none;
+}
+
+.iq155-company-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+html body td.name-col button.company-cell.company-link {
+    font-family: Inter,"Segoe UI",sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 550 !important;
+    letter-spacing: -.015em !important;
+    line-height: 1.25 !important;
+    padding: 0 !important;
+    margin: 0 0 4px !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    color: #edf2fa !important;
+}
+
+html body td.name-col .current-gmp-badges {
+    display: flex !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body td.name-col .current-gmp-badge {
+    font-size: 8.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.15 !important;
+    padding: 2px 5px !important;
+    border-radius: 5px !important;
+}
+
+/* Dense market rows */
+
+html body table.current-gmp-table tbody tr {
+    height: 48px !important;
+}
+
+html body table.current-gmp-table tbody td:not(.name-col) {
+    padding: 7px 9px !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+}
+
+html body table.current-gmp-table thead th {
+    padding: 10px 9px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    background: linear-gradient(
+        110deg,#1a2636,#17212e
+    ) !important;
+}
+
+/* GMP capsules */
+
+.iq155-gmp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.iq155-gmp.positive {
+    color: #39d9a0;
+    background: rgba(30,170,110,.08);
+    border: 1px solid rgba(30,170,110,.17);
+}
+
+.iq155-gmp.negative {
+    color: #f09299;
+    background: rgba(210,70,85,.08);
+    border: 1px solid rgba(210,70,85,.17);
+}
+
+.iq155-gmp.neutral {
+    color: #aab8ca;
+    background: rgba(130,150,180,.06);
+    border: 1px solid #293545;
+}
+
+.iq155-gmp .gmp-pct {
+    font-size: 10.5px !important;
+    color: inherit !important;
+    opacity: .85;
+}
+
+/* Navigation with icons */
+
+html body #iv7MainNavigation {
+    background: linear-gradient(
+        120deg,#17212d,#111821
+    ) !important;
+    border: 1px solid #384555 !important;
+    border-radius: 15px !important;
+    padding: 5px !important;
+    top: 14px !important;
+}
+
+html body #iv7MainNavigation button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 9px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    min-height: 34px !important;
+}
+
+.iq155-nav-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.iq155-nav-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+html body #iv7MainNavigation button.iv7-nav-active {
+    background: linear-gradient(
+        120deg,#f8db89,#cda04b
+    ) !important;
+    color: #15120b !important;
+    box-shadow:
+        inset 0 1px 0 #ffffff66,
+        0 3px 12px #d5a65018 !important;
+}
+
+/* Unified market toolbar */
+
+html body .current-gmp-head {
+    background: linear-gradient(
+        120deg,#151e29,#111821
+    ) !important;
+    padding: 10px 12px !important;
+}
+
+html body .iq153-stats {
+    gap: 8px !important;
+    background: transparent !important;
+}
+
+html body .iq153-stats .stat {
+    border-radius: 8px !important;
+    padding: 7px 10px !important;
+    gap: 10px !important;
+}
+
+.iq153-stats .stat-label::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 7px;
+    background: var(--status-dot);
+}
+
+.iq153-stats .stat:nth-child(1) {
+    --status-dot: #39c87b;
+}
+
+.iq153-stats .stat:nth-child(2) {
+    --status-dot: #528ff0;
+}
+
+.iq153-stats .stat:nth-child(3) {
+    --status-dot: #f0b34f;
+}
+
+.iq153-stats .stat:nth-child(4) {
+    --status-dot: #b68aef;
+}
+
+/* Anchor indicator */
+
+.iq155-anchor {
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #2ac66d;
+    color: #092918;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* Refined interaction */
+
+html body table.current-gmp-table tbody tr:hover {
+    background: #1b2937 !important;
+}
+
+html body .company-link:hover {
+    color: var(--iq155-gold) !important;
+}
+
+@media(max-width:700px) {
+    html body td.name-col {
+        min-width: 165px;
+        padding-left: 42px !important;
+    }
+
+    .iq155-company-icon {
+        width: 25px;
+        height: 25px;
+        left: 8px;
+    }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .iq155-company-icon {
+        animation: iq155Appear .3s ease both;
+    }
+
+    @keyframes iq155Appear {
+        from {opacity:0}
+        to {opacity:1}
+    }
+}
+
+
+/* V156 Market reconstruction */
+
+/* Actual company layout */
+
+html body table.current-gmp-table tbody td.name-col {
+    position: static !important;
+    padding: 7px 12px !important;
+    min-width: 205px !important;
+    vertical-align: middle !important;
+}
+
+html body .iq156-identity {
+    display: grid !important;
+    grid-template-columns: 30px minmax(0,1fr);
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html body .iq156-details {
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html body .iq156-identity .iq155-company-icon {
+    position: static !important;
+    transform: none !important;
+    inset: auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+    border-radius: 7px !important;
+    font-size: 13px !important;
+}
+
+html body table.current-gmp-table tbody
+td.name-col .iq156-details button.company-cell {
+    font-family: "Segoe UI",Arial,sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -.15px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: 100%;
+    text-align: left !important;
+    white-space: normal !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body .iq156-details .current-gmp-badges {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html body table.current-gmp-table tbody
+td.name-col .iq156-details .current-gmp-badge {
+    font-size: 8.5px !important;
+    font-weight: 500 !important;
+    padding: 2px 5px !important;
+    line-height: 1.1 !important;
+    border-radius: 4px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+}
+
+/* Compact rows and consistent typography */
+
+html body table.current-gmp-table tbody tr {
+    height: 48px !important;
+    min-height: 0 !important;
+}
+
+html body table.current-gmp-table tbody td {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    font-family: "Segoe UI",Arial,sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    border-bottom: 1px solid #25303c !important;
+}
+
+html body table.current-gmp-table thead th {
+    height: 32px !important;
+    padding: 7px 9px !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    background: #192330 !important;
+}
+
+html body table.current-gmp-table tbody tr:nth-child(even) {
+    background: #151c25 !important;
+}
+
+html body table.current-gmp-table tbody tr:nth-child(odd) {
+    background: #121922 !important;
+}
+
+html body table.current-gmp-table tbody tr:hover {
+    background: #1e2c3b !important;
+}
+
+/* Reference toolbar arrangement */
+
+html body .current-gmp-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 8px 12px !important;
+    min-height: 42px !important;
+    background: linear-gradient(
+        120deg,#161e29,#111821
+    ) !important;
+}
+
+html body .iq153-stats {
+    order: 5 !important;
+    display: flex !important;
+    gap: 10px !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 10px !important;
+    box-shadow: none !important;
+}
+
+html body .iq153-stats .stat {
+    flex: 1;
+    border-radius: 9px !important;
+    padding: 7px 10px !important;
+    min-height: 32px !important;
+    border: 1px solid #ffffff0b !important;
+}
+
+html body .iq153-view-toggle {
+    order: 10 !important;
+    display: flex !important;
+    gap: 5px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body .iq153-view-toggle button {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+    min-height: 29px !important;
+}
+
+/* Remove heavy market heading typography */
+
+html body .current-gmp-head :is(h1,h2,h3,strong) {
+    font-family: "Segoe UI",Arial,sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: -.4px !important;
+}
+
+/* Active controls */
+
+html body .current-gmp-head button.active,
+html body .current-gmp-head button[aria-pressed="true"] {
+    background: linear-gradient(
+        135deg,#f5d78b,#cfa24e
+    ) !important;
+    color: #15120b !important;
+    border-color: #e7c16b !important;
+}
+
+/* Navigation */
+
+html body #iv7MainNavigation {
+    margin-top: 8px !important;
+    margin-bottom: 10px !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
+    min-height: 38px !important;
+}
+
+html body #iv7MainNavigation button {
+    min-height: 32px !important;
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* Compact market filter */
+
+html body #iv7MarketToolbar {
+    padding: 5px 9px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    background: #111821 !important;
+}
+
+html body #iv7MarketToolbar :is(input,button,select) {
+    height: 30px !important;
+    min-height: 30px !important;
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+}
+
+/* Premium surface and capsules */
+
+html body .iq155-gmp {
+    padding: 4px 7px !important;
+    border-radius: 8px !important;
+    font-size: 11.5px !important;
+}
+
+html body .iq155-gmp .gmp-pct {
+    font-size: 10px !important;
+    font-weight: 400 !important;
+}
+
+html body .current-gmp-head button,
+html body #iv7MainNavigation button {
+    transition:
+        background-color .18s ease,
+        color .18s ease,
+        border-color .18s ease !important;
+}
+
+html body .current-gmp-head button:hover {
+    border-color: #b99c6266 !important;
+}
+
+@media(max-width:1000px) {
+    html body .iq153-stats {
+        order: 20 !important;
+        flex-basis: 100% !important;
+    }
+}
+
+@media(max-width:700px) {
+    html body .iq156-identity {
+        grid-template-columns: 25px minmax(0,1fr);
+        gap: 7px !important;
+    }
+
+    html body .iq156-identity .iq155-company-icon {
+        width: 25px !important;
+        height: 25px !important;
+    }
+
+    html body .iq153-stats {
+        flex-wrap: wrap;
+    }
+
+    html body .iq153-stats .stat {
+        flex-basis: 40%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html body .current-gmp-head button,
+    html body #iv7MainNavigation button {
+        transition: none !important;
+    }
+}
+
+
+
+
+/* V157 Market lifecycle and status cards */
+/* Compact Glass Edition */
+
+/* Premium market toolbar */
+
+html body .current-gmp-head {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 10px !important;
+    padding: 8px 12px !important;
+    min-height: 0 !important;
+    background: linear-gradient(
+        115deg,
+        rgba(37,49,65,.65),
+        rgba(17,24,34,.85)
+    ) !important;
+    backdrop-filter: blur(18px) saturate(135%);
+    border-bottom: 1px solid #ffffff0c !important;
+}
+
+html body .current-gmp-head .iq153-stats {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    width: auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+/* Small square status tiles */
+
+html body .current-gmp-head .iq153-stats .stat {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: auto !important;
+    height: 29px !important;
+    min-height: 0 !important;
+    padding: 3px 10px !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    box-sizing: border-box;
+    box-shadow: inset 0 1px 0 #ffffff08 !important;
+    transition: background .2s ease,
+                border-color .2s ease,
+                transform .2s ease !important;
+}
+
+html body .current-gmp-head .iq153-stats .stat-label {
+    font-family: "Segoe UI",Arial,sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    margin: 0 !important;
+}
+
+html body .current-gmp-head .iq153-stats .stat-value {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+}
+
+html body .iq153-stats .stat-label::before {
+    width: 6px !important;
+    height: 6px !important;
+    margin-right: 6px !important;
+    box-shadow: 0 0 7px var(--status-dot);
+}
+
+html body .iq153-stats .stat:nth-child(1) {
+    background: #153b292e !important;
+    border: 1px solid #48cc8b30 !important;
+}
+
+html body .iq153-stats .stat:nth-child(2) {
+    background: #244b8429 !important;
+    border: 1px solid #649cf430 !important;
+}
+
+html body .iq153-stats .stat:nth-child(3) {
+    background: #78592126 !important;
+    border: 1px solid #efb65030 !important;
+}
+
+html body .iq153-stats .stat:nth-child(4) {
+    background: #583b8429 !important;
+    border: 1px solid #b18be830 !important;
+}
+
+html body .iq153-stats .stat:hover {
+    transform: translateY(-1px);
+    border-color: var(--status-dot) !important;
+}
+
+/* Table and Grid: no third background */
+
+html body .current-gmp-head .iq153-view-toggle {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Compact market controls */
+
+html body .current-gmp-head button {
+    min-height: 28px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+}
+
+html body .current-gmp-head button.active,
+html body .current-gmp-head button[aria-pressed="true"] {
+    background: linear-gradient(
+        125deg,#f4d68d,#cda04d
+    ) !important;
+    color: #18140c !important;
+    box-shadow: inset 0 1px 0 #ffffff55 !important;
+}
+
+/* Glass navigation */
+
+html body #iv7MainNavigation {
+    background: linear-gradient(
+        110deg,#202c3bbd,#121923ed
+    ) !important;
+    backdrop-filter: blur(22px) saturate(145%);
+    border: 1px solid #a5b8d129 !important;
+    box-shadow: 0 8px 25px #00000025 !important;
+    margin-bottom: 10px !important;
+}
+
+html body #iv7MainNavigation button {
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+html body #iv7MainNavigation button:hover {
+    background-color: #ffffff09 !important;
+}
+
+/* Refined search and filters */
+
+html body #iv7MarketToolbar {
+    background: #141c2699 !important;
+    padding: 6px 10px !important;
+    gap: 7px !important;
+}
+
+html body #iv7MarketToolbar :is(input,select,button) {
+    height: 29px !important;
+    min-height: 29px !important;
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    background: #ffffff04 !important;
+    border: 1px solid #a9bbd021 !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 1px 0 #ffffff05 !important;
+}
+
+html body #iv7MarketToolbar input:focus {
+    border-color: #d9bb83aa !important;
+    box-shadow: 0 0 0 2px #d9bb8310 !important;
+}
+
+/* Compact table with glass-like surfaces */
+
+html body table.current-gmp-table thead th {
+    background: linear-gradient(
+        180deg,#202c3b,#192330
+    ) !important;
+    padding: 7px 9px !important;
+    height: 30px !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+html body table.current-gmp-table tbody tr {
+    height: 45px !important;
+    min-height: 0 !important;
+}
+
+html body table.current-gmp-table tbody td {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    border-bottom: 1px solid #ffffff09 !important;
+}
+
+html body table.current-gmp-table tbody tr:nth-child(odd) {
+    background: #131a23 !important;
+}
+
+html body table.current-gmp-table tbody tr:nth-child(even) {
+    background: #151e28 !important;
+}
+
+html body table.current-gmp-table tbody tr:hover {
+    background: #202e3d !important;
+}
+
+/* Company identity */
+
+html body .iq156-identity {
+    grid-template-columns: 27px minmax(0,1fr) !important;
+    gap: 9px !important;
+}
+
+html body .iq156-identity .iq155-company-icon {
+    width: 27px !important;
+    height: 27px !important;
+    border-radius: 6px !important;
+}
+
+html body .iq156-details {
+    gap: 3px !important;
+}
+
+html body table.current-gmp-table tbody
+td.name-col .iq156-details button.company-cell {
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+}
+
+html body table.current-gmp-table tbody
+td.name-col .iq156-details .current-gmp-badge {
+    font-size: 8px !important;
+    padding: 2px 4px !important;
+}
+
+/* Smaller GMP capsules */
+
+html body .iq155-gmp {
+    padding: 3px 6px !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+}
+
+html body .iq155-anchor {
+    width: 15px !important;
+    height: 15px !important;
+    font-size: 10px !important;
+}
+
+/* Keyboard accessibility */
+
+html body :is(
+    #iv7MainNavigation,
+    .current-gmp-head,
+    #iv7MarketToolbar,
+    .current-gmp-table
+) button:focus-visible {
+    outline: 2px solid #eac46d !important;
+    outline-offset: 2px;
+}
+
+/* Responsive layout */
+
+@media(max-width:1100px) {
+    html body .current-gmp-head .iq153-stats {
+        flex-wrap: wrap;
+        margin-left: 0 !important;
+    }
+}
+
+@media(max-width:700px) {
+    html body .current-gmp-head .iq153-stats {
+        width: 100% !important;
+        justify-content: flex-start !important;
+    }
+
+    html body .current-gmp-head .iq153-stats .stat {
+        padding: 3px 7px !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html body .iq153-stats .stat {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* V158 Horizontal alignment */
+
+@media(min-width:1101px) {
+
+    html body .current-gmp-head {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding: 8px 12px !important;
+        min-height: 0 !important;
+    }
+
+    html body .current-gmp-head > * {
+        flex-shrink: 0 !important;
+    }
+
+    html body .current-gmp-head .iq153-stats {
+        order: 5 !important;
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-basis: auto !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        gap: 7px !important;
+        margin: 0 !important;
+        padding: 0 8px !important;
+    }
+
+    html body .current-gmp-head .iq153-stats .stat {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        padding: 4px 9px !important;
+        gap: 7px !important;
+        border-radius: 5px !important;
+    }
+
+    html body .current-gmp-head .iq153-view-toggle {
+        order: 10 !important;
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+}
+
+html body .current-gmp-head .stat-label {
+    font-size: 10.5px !important;
+    font-weight: 400 !important;
+}
+
+html body .current-gmp-head .stat-value {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+html body .current-gmp-head .iq153-stats .stat {
+    background-image: linear-gradient(
+        135deg,#ffffff08,transparent
+    ) !important;
+}
+
+
+
+/* V159 Compact workspace */
+
+html body .current-gmp-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 6px 12px !important;
+}
+
+/* Two-by-two status tiles */
+
+html body .current-gmp-head .iq153-stats.iq153-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, 112px) !important;
+    grid-template-rows: repeat(2, 23px) !important;
+    flex: 0 0 auto !important;
+    width: 230px !important;
+    min-width: 230px !important;
+    max-width: 230px !important;
+    gap: 4px 6px !important;
+    margin: 0 12px 0 auto !important;
+    padding: 0 !important;
+    order: 5 !important;
+    background: transparent !important;
+}
+
+html body .current-gmp-head .iq153-stats.iq153-stats .stat {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    height: 23px !important;
+    min-height: 23px !important;
+    padding: 3px 7px !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    border-radius: 4px !important;
+    box-sizing: border-box !important;
+}
+
+html body .current-gmp-head .iq153-stats .stat-label {
+    font-size: 10px !important;
+    font-weight: 400 !important;
+}
+
+html body .current-gmp-head .iq153-stats .stat-value {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+html body .iq153-stats .stat-label::before {
+    width: 5px !important;
+    height: 5px !important;
+    margin-right: 5px !important;
+}
+
+/* Compact horizontal search and filters */
+
+html body #iv7MarketToolbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    padding: 5px 10px !important;
+    min-height: 0 !important;
+}
+
+html body #iv7MarketToolbar input {
+    flex: 0 1 240px !important;
+    width: 240px !important;
+    max-width: 240px !important;
+    min-width: 0 !important;
+}
+
+html body #iv7MarketToolbar :is(input,select,button) {
+    height: 27px !important;
+    min-height: 27px !important;
+    font-size: 11px !important;
+    padding: 4px 9px !important;
+    border-radius: 5px !important;
+    font-weight: 400 !important;
+    box-sizing: border-box !important;
+}
+
+html body #iv7MarketToolbar :is(select,button) {
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
+
+/* Remove unnecessary stretching */
+
+html body .current-gmp-head .iq153-view-toggle {
+    flex: 0 0 auto !important;
+    order: 10 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+@media(max-width:900px) {
+    html body .current-gmp-head {
+        flex-wrap: wrap !important;
+    }
+
+    html body .current-gmp-head .iq153-stats.iq153-stats {
+        margin-left: 0 !important;
+    }
+}
+
+@media(max-width:600px) {
+    html body #iv7MarketToolbar input {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+
+
+/* V161 Unified market */
+
+html body .current-gmp-head.iq161-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    padding: 10px 14px !important;
+    background: linear-gradient(
+        115deg,#25334599,#151d28e8
+    ) !important;
+    backdrop-filter: blur(24px) saturate(145%);
+    box-shadow: inset 0 1px 0 #ffffff09 !important;
+}
+
+.iq161-brand-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    flex: 0 0 auto !important;
+    order: 0 !important;
+}
+
+/* Status cards */
+
+html body .iq161-head .iq153-stats.iq153-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2,130px) !important;
+    grid-template-rows: repeat(2,28px) !important;
+    gap: 5px !important;
+    flex: 0 0 265px !important;
+    width: 265px !important;
+    min-width: 265px !important;
+    max-width: 265px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    order: 1 !important;
+}
+
+html body .iq161-head .iq153-stats.iq153-stats .stat {
+    height: 28px !important;
+    min-height: 28px !important;
+    width: 100% !important;
+    padding: 4px 9px !important;
+    border-radius: 5px !important;
+    justify-content: space-between !important;
+}
+
+html body .iq161-head .iq153-stats .stat-label {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+html body .iq161-head .iq153-stats .stat-value {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Table and Grid */
+
+html body .iq161-head .iq153-view-toggle {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-left: 1px solid #ffffff12 !important;
+    border-right: 1px solid #ffffff12 !important;
+    box-shadow: none !important;
+}
+
+/* Search and filters at the end */
+
+html body .iq161-head #iv7MarketToolbar {
+    order: 3 !important;
+    display: grid !important;
+    grid-template-columns: minmax(90px,1fr) auto auto;
+    align-items: center !important;
+    flex: 1 1 240px !important;
+    width: auto !important;
+    min-width: 180px !important;
+    max-width: 360px !important;
+    gap: 5px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body .iq161-head #iv7MarketToolbar input {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+
+html body .iq161-head
+#iv7MarketToolbar :is(input,select,button) {
+    height: 27px !important;
+    min-height: 27px !important;
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+    border-radius: 5px !important;
+    background: #ffffff06 !important;
+    border: 1px solid #a5b8d122 !important;
+}
+
+html body .iq161-head #iv7MarketToolbar select {
+    max-width: 130px !important;
+}
+
+html body .iq161-hidden {
+    display: none !important;
+}
+
+html body .iq161-count {
+    font-size: 10px !important;
+    color: #9caabd !important;
+    white-space: nowrap !important;
+}
+
+@media(max-width:1100px) {
+    html body .current-gmp-head.iq161-head {
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+    }
+}
+
+@media(max-width:600px) {
+    html body .iq161-head #iv7MarketToolbar {
+        flex-basis: 100% !important;
+        max-width: none !important;
+    }
+}
+
+
+
+/* V162 Obsidian Glass */
+
+/* Deep cinematic background */
+
+html body {
+    background:
+        radial-gradient(
+            ellipse at 8% 0%,
+            #b68b4520,
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 95% 35%,
+            #315e9030,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 40% 100%,
+            #253f6025,
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,#080c13,#111a27,#090e16
+        ) !important;
+    background-attachment: fixed !important;
+}
+
+/* Frosted navigation */
+
+html body #iv7MainNavigation {
+    background: linear-gradient(
+        125deg,#34445b80,#131c29c9
+    ) !important;
+    backdrop-filter: blur(24px) saturate(150%);
+    border-color: #a5bdd43d !important;
+    box-shadow:
+        inset 0 1px 0 #ffffff15,
+        0 8px 30px #00000030 !important;
+}
+
+/* Metallic gold selection */
+
+html body #iv7MainNavigation button:is(
+    .active,
+    .iv7-nav-active,
+    [aria-selected="true"]
+) {
+    background: linear-gradient(
+        115deg,#ffe3a0,#d4ab58,#b98c3d
+    ) !important;
+    box-shadow:
+        inset 0 1px 0 #ffffff80,
+        0 3px 18px #d4ab5829 !important;
+}
+
+/* Glass market toolbar */
+
+html body .current-gmp-head {
+    background: linear-gradient(
+        120deg,#35465c80,#16202ed9
+    ) !important;
+    backdrop-filter: blur(24px) saturate(140%);
+    border-color: #a6bdd32b !important;
+    box-shadow: inset 0 1px 0 #ffffff12 !important;
+}
+
+/* Premium status tile reflections */
+
+html body .iq153-stats .stat {
+    background-image: linear-gradient(
+        135deg,#ffffff0d,transparent 65%
+    ) !important;
+    box-shadow:
+        inset 0 1px 0 #ffffff12,
+        0 3px 8px #00000015 !important;
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease !important;
+}
+
+html body .iq153-stats .stat:hover {
+    border-color: var(--status-dot,#d4b574) !important;
+    box-shadow:
+        inset 0 0 18px #ffffff08,
+        0 0 14px #ffffff09 !important;
+}
+
+/* Glass table */
+
+html body table.current-gmp-table {
+    background: #101823b3 !important;
+}
+
+html body table.current-gmp-table thead th {
+    background: linear-gradient(
+        180deg,#304056,#202c3d
+    ) !important;
+    border-bottom-color: #a8bed332 !important;
+}
+
+html body table.current-gmp-table tbody td {
+    background: #182230a6 !important;
+    border-bottom-color: #a8bed312 !important;
+    transition: background .2s ease !important;
+}
+
+html body table.current-gmp-table tbody
+tr:nth-child(even) td {
+    background: #202c3a80 !important;
+}
+
+html body table.current-gmp-table tbody
+tr:hover td {
+    background: #31445c !important;
+}
+
+html body table.current-gmp-table tbody
+tr:hover td:first-child {
+    box-shadow: inset 3px 0 #e5c17c !important;
+}
+
+/* Preserve all company badges */
+
+/* No font, size, display or layout overrides */
+
+html body .current-gmp-badge {
+    box-shadow: inset 0 1px 0 #ffffff0d;
+}
+
+/* Company icon depth */
+
+html body .iq155-company-icon {
+    box-shadow:
+        inset 0 1px 1px #ffffff90,
+        0 3px 8px #00000030 !important;
+}
+
+/* Premium workspace surfaces */
+
+html body :is(
+    .card,
+    .panel,
+    .block,
+    .analysis-hero,
+    .history-card,
+    .current-gmp-card
+) {
+    background: linear-gradient(
+        145deg,#29394c80,#111a26e6
+    ) !important;
+    border-color: #a7bdd326 !important;
+    box-shadow:
+        inset 0 1px 0 #ffffff0b,
+        0 8px 24px #00000020 !important;
+}
+
+/* Search glass effect */
+
+html body #iv7MarketToolbar :is(input,select,button) {
+    background: #101b2980 !important;
+    border-color: #9eb8d02e !important;
+    box-shadow: inset 0 1px 2px #00000015 !important;
+}
+
+html body #iv7MarketToolbar input:focus {
+    border-color: #e5c17c99 !important;
+    box-shadow: 0 0 0 3px #e5c17c12 !important;
+}
+
+/* Smooth visual interaction */
+
+html body :is(
+    #iv7MainNavigation,
+    .current-gmp-head
+) button {
+    transition:
+        background .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease !important;
+}
+
+html body .current-gmp-head button:hover {
+    border-color: #e5c17c66 !important;
+    box-shadow: 0 0 12px #e5c17c12 !important;
+}
+
+/* Subtle animated metallic reflection */
+
+#iv7MainNavigation button:is(
+    .active,
+    .iv7-nav-active,
+    [aria-selected="true"]
+) {
+    position: relative;
+    overflow: hidden;
+}
+
+#iv7MainNavigation button:is(
+    .active,
+    .iv7-nav-active,
+    [aria-selected="true"]
+)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,transparent 30%,
+        #ffffff40 50%,transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: iq162Reflection 8s ease-in-out infinite;
+}
+
+@keyframes iq162Reflection {
+    0%,80% {transform:translateX(-120%)}
+    95%,100% {transform:translateX(120%)}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #iv7MainNavigation button::after {
+        animation: none !important;
+    }
+}

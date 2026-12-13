@@ -20,7 +20,7 @@
 
         nav.innerHTML = `
             <button data-view="overview">Overview</button>
-            <button data-view="gmp">GMP History</button>
+            <button data-view="gmp">Grey Market Premium History</button>
             <button data-view="quality">Data Quality</button>
         `;
 

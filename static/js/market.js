@@ -204,36 +204,10 @@ let currentGmpMarketFilter = "all";
 
 function renderRecent(items){
   currentGmpSourceItems = Array.isArray(items) ? items : [];
+  // Retain IPOs until their listing is confirmed.
   let validItems = dedupeCurrentGmpItems(items).filter(item => {
-    // Once the IPO is listed, it belongs in the analysis/history sections
-    // below and should automatically disappear from Current IPO GMP.
-    if(getCurrentIPOStatus(item) === "listed") return false;
-
-    // Keep a closed IPO visible for only 2 calendar days after its
-    // closing date. This is a CURRENT-TABLE display rule only; historical
-    // snapshots and weekly analytics remain untouched.
-    const closeDate = parseIPODate(item.close_date, false);
-
-    if(closeDate){
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      closeDate.setHours(0,0,0,0);
-
-      const daysSinceClose = Math.floor(
-        (today.getTime() - closeDate.getTime()) / 86400000
-      );
-
-      if(daysSinceClose > 2) return false;
-    }
-
-    const price = Number(item.price);
-    const hasPrice = Number.isFinite(price) && price > 0;
-    const hasDate = [item.open_date,item.close_date,item.allotment_date,item.listing_date]
-      .some(value => String(value || '').trim());
-    const hasSize = Boolean(String(item.ipo_size || '').trim());
-    const hasLot = Boolean(String(item.lot_size || '').trim());
-    // Include announced/upcoming IPOs even when the price is still TBD.
-    return Boolean(String(item.company || '').trim()) && hasDate && (hasSize || hasLot || hasPrice);
+    const status = String(item.status || "").trim().toLowerCase();
+    return status !== "listed";
   });
 
   // Upcoming IPOs have not opened yet, so subscription must never be shown

@@ -16,7 +16,7 @@
 
         root.innerHTML = `
             <div class="iv71-head">
-                <h2>IPO Market Heatmap</h2>
+                <h2>Grey Market Premium Heatmap</h2>
                 <select id="iv71Filter">
                     <option value="all">All IPOs</option>
                     <option value="positive">Positive GMP</option>

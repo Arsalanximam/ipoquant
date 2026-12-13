@@ -1,0 +1,266 @@
+
+:root {
+    --iq-gold: #d6b77a;
+    --iq-gold-light: #f0d9a7;
+    --iq-obsidian: #090b0f;
+    --iq-surface: #11151c;
+    --iq-border: rgba(180,190,210,.12);
+    --iq-muted: #929baa;
+    --iq-easing: cubic-bezier(.22,1,.36,1);
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: #444b55 #101319;
+    scrollbar-width: thin;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+        radial-gradient(
+            ellipse at 85% 0%,
+            rgba(214,183,122,.055),
+            transparent 42%
+        );
+    background-attachment: fixed;
+}
+
+body.iq-signature {
+    font-feature-settings: "tnum" 1, "kern" 1;
+}
+
+::selection {
+    background: rgba(214,183,122,.28);
+    color: inherit;
+}
+
+/* Signature typography */
+
+h1, h2, h3 {
+    letter-spacing: -.025em;
+}
+
+h1 {
+    font-weight: 750;
+}
+
+table, .stat-value, .metric-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Institutional research surfaces */
+
+:is(
+    .card,
+    .block,
+    .stat-card,
+    .metric-card,
+    .chart-card,
+    .research-card,
+    .analysis-hero,
+    .decision-panel,
+    .history-card
+) {
+    border-color: var(--iq-border);
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.09),
+        inset 0 1px 0 rgba(255,255,255,.025);
+    transition:
+        border-color 220ms ease,
+        box-shadow 300ms var(--iq-easing),
+        transform 300ms var(--iq-easing);
+}
+
+/* Refined tables */
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+thead th {
+    letter-spacing: .045em;
+    font-weight: 600;
+}
+
+tbody tr {
+    transition: background-color 180ms ease;
+}
+
+tbody td {
+    transition:
+        color 180ms ease,
+        background-color 180ms ease;
+}
+
+/* Navigation and buttons */
+
+button,
+[role="button"],
+nav a {
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease,
+        box-shadow 250ms ease,
+        transform 180ms var(--iq-easing);
+}
+
+button:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+:is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--iq-gold);
+    outline-offset: 3px;
+}
+
+nav :is(.active, [aria-current="page"]) {
+    box-shadow:
+        inset 0 -2px 0 var(--iq-gold),
+        0 3px 15px rgba(214,183,122,.045);
+}
+
+/* Research inputs */
+
+input, select, textarea {
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+:is(input, select, textarea):focus {
+    border-color: rgba(214,183,122,.65);
+    box-shadow: 0 0 0 3px rgba(214,183,122,.07);
+}
+
+/* Premium desktop interactions */
+
+@media (hover: hover) and (pointer: fine) {
+
+    :is(
+        .stat-card,
+        .metric-card,
+        .chart-card,
+        .research-card
+    ):hover {
+        border-color: rgba(214,183,122,.30);
+        box-shadow:
+            0 12px 34px rgba(0,0,0,.18),
+            0 0 20px rgba(214,183,122,.025);
+        transform: translateY(-2px);
+    }
+
+    tbody tr:hover > td {
+        background-color: rgba(214,183,122,.045);
+    }
+
+    button:hover:not(:disabled) {
+        border-color: rgba(214,183,122,.42);
+    }
+}
+
+/* Page entrance */
+
+@keyframes iqSignatureEnter {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.iq-signature-enter {
+    animation:
+        iqSignatureEnter
+        480ms
+        var(--iq-easing)
+        both;
+}
+
+/* Scroll progress */
+
+#iqReadingProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    z-index: 9999;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(
+        90deg,
+        #927443,
+        #d6b77a,
+        #f0d9a7
+    );
+}
+
+/* Signature snapshot status */
+
+#iqPublicStatus {
+    background:
+        linear-gradient(
+            110deg,
+            #11151c,
+            #171b23
+        );
+    border-bottom:
+        1px solid rgba(214,183,122,.16);
+}
+
+#iqPublicStatus .iq-status-dot {
+    box-shadow: 0 0 9px rgba(214,183,122,.35);
+}
+
+/* Mobile refinements */
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    h1, h2, h3 {
+        letter-spacing: -.018em;
+    }
+
+    input, select, textarea {
+        font-size: 16px;
+    }
+
+    :is(.card, .block, .chart-card) {
+        box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    }
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .iq-signature-enter {
+        animation: none !important;
+    }
+
+    :is(
+        button,
+        nav a,
+        .card,
+        .block,
+        .stat-card,
+        .metric-card,
+        .chart-card
+    ) {
+        transition: none !important;
+        transform: none !important;
+    }
+}

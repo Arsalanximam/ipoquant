@@ -14,9 +14,110 @@
         v===null || v===undefined || v===""
         ? "N/A" : String(v)+suffix;
 
+
+    function searchScore(name,query){
+
+        const a = normalize(name);
+        const b = normalize(query);
+
+        if(!b) return 0;
+        if(a===b) return 1000;
+        if(a.startsWith(b)) return 800;
+        if(a.includes(b)) return 600;
+        if(b.length<3) return 0;
+
+        function distance(x,y){
+
+            let previous = Array.from(
+                {length:y.length+1},(_,i)=>i
+            );
+
+            for(let i=1;i<=x.length;i++){
+
+                const current = [i];
+
+                for(let j=1;j<=y.length;j++){
+
+                    current[j] = Math.min(
+                        current[j-1]+1,
+                        previous[j]+1,
+                        previous[j-1]+
+                        (x[i-1]===y[j-1]?0:1)
+                    );
+                }
+
+                previous = current;
+            }
+
+            return previous[y.length];
+        }
+
+        const words = String(name)
+            .toLowerCase()
+            .split(/[^a-z0-9]+/)
+            .filter(Boolean);
+
+        const candidates = [
+            a.slice(0,b.length),
+            ...words,
+            ...words.map(w=>w.slice(0,b.length))
+        ];
+
+        const d = Math.min(
+            ...candidates.map(w=>distance(w,b))
+        );
+
+        const limit = b.length>=7?2:1;
+
+        return d<=limit ? 400-d*100 : 0;
+    }
+
+    window.IPOQuantSearchScore = searchScore;
+
+    function recentSearches(){
+
+        try{
+
+            const rows = JSON.parse(
+                localStorage.getItem(
+                    "ipoquantRecentSearches"
+                )||"[]"
+            );
+
+            return Array.isArray(rows)
+                ? rows.filter(v=>typeof v==="string")
+                    .slice(0,8)
+                : [];
+
+        }catch(e){
+            return [];
+        }
+    }
+
+    function rememberSearch(name){
+
+        try{
+
+            const recent = recentSearches()
+                .filter(v=>v!==name);
+
+            localStorage.setItem(
+                "ipoquantRecentSearches",
+                JSON.stringify(
+                    [name,...recent].slice(0,8)
+                )
+            );
+
+        }catch(e){}
+    }
+
+    window.IPOQuantRememberSearch = rememberSearch;
+    window.IPOQuantRecentSearches = recentSearches;
+
+
     async function load(){
 
-        if(Date.now()-loadedAt<60000) return records;
+        if(Date.now()-loadedAt<120000) return records;
         if(pending) return pending;
 
         pending = (async()=>{
@@ -26,9 +127,14 @@
 
             try{
 
-                const response = await fetch("/api/ipos",{
-                    signal:controller.signal
-                });
+                const response =
+                    window.IPOVerdictSharedMarket?.request
+                    ? await window.IPOVerdictSharedMarket.request(
+                        controller.signal
+                    )
+                    : await fetch("/api/ipos",{
+                        signal:controller.signal
+                    });
 
                 if(!response.ok) throw new Error("Market unavailable");
 
@@ -81,15 +187,53 @@
 
             const rect = input.getBoundingClientRect();
 
-            panel.style.left = rect.left+"px";
-            panel.style.top = rect.bottom+6+"px";
-            panel.style.width = rect.width+"px";
+            const width = Math.min(
+                Math.max(rect.width,260),
+                window.innerWidth-16
+            );
+
+            panel.style.left = Math.max(
+                8,
+                Math.min(
+                    rect.left,
+                    window.innerWidth-width-8
+                )
+            )+"px";
+
+            panel.style.width = width+"px";
+
+            const below =
+                window.innerHeight-rect.bottom-12;
+
+            const above = rect.top-12;
+
+            if(below<180 && above>below){
+
+                panel.style.top = "auto";
+                panel.style.bottom =
+                    window.innerHeight-rect.top+6+"px";
+
+                panel.style.maxHeight =
+                    Math.min(340,above)+"px";
+
+            }else{
+
+                panel.style.bottom = "auto";
+                panel.style.top = rect.bottom+6+"px";
+
+                panel.style.maxHeight =
+                    Math.max(
+                        60,Math.min(340,below)
+                    )+"px";
+            }
         }
 
         function select(index){
 
             const row = matches[index];
             if(!row) return;
+
+            rememberSearch(row.company);
 
             input.value = row.company;
 
@@ -120,7 +264,7 @@
             const token = ++generation;
             const query = normalize(input.value);
 
-            if(!query){
+            if(!query && !recentSearches().length){
                 close();
                 return;
             }
@@ -135,12 +279,24 @@
             if(token!==generation ||
                document.activeElement!==input) return;
 
-            matches = records.filter(r=>
-                normalize(r.company).includes(query)
-            ).sort((a,b)=>
-                Number(normalize(b.company).startsWith(query))-
-                Number(normalize(a.company).startsWith(query))
-            ).slice(0,8);
+            matches = records
+                .map(row=>({
+                    row,
+                    score:searchScore(row.company,query)
+                }))
+                .filter(item=>item.score>0)
+                .sort((a,b)=>b.score-a.score)
+                .slice(0,8)
+                .map(item=>item.row);
+
+            if(!query){
+
+                matches = recentSearches()
+                    .map(name=>records.find(
+                        row=>row.company===name
+                    ))
+                    .filter(Boolean);
+            }
 
             panel.replaceChildren();
             active = -1;

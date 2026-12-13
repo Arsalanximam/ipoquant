@@ -5,7 +5,7 @@
 (function () {
 
     const tabs = [
-        ["market", "Market"],
+        ["market", "IPOs"],
         ["analytics", "Analytics"],
         ["comparison", "Compare"],
         ["historical", "Historical"],
@@ -106,6 +106,19 @@
 
     function apply() {
 
+        // V133 WORKSPACE FIX
+        document.body.dataset.iqPage = active;
+
+        const hero = document.querySelector(".hero");
+
+        if (hero) {
+            hero.classList.toggle(
+                "iq133-hidden",
+                active !== "market"
+            );
+        }
+
+
         // V25 WORKSPACE SEARCH VISIBILITY
 
         const searchInput = Array.from(
@@ -149,6 +162,37 @@
 
 
         discover();
+
+        const stats = document.querySelector(".dashboard .stats");
+
+        if (stats) {
+            stats.classList.toggle(
+                "iq133-hidden",
+                active !== "market"
+            );
+        }
+
+        const wrap = document.querySelector(".wrap");
+
+        if (wrap) {
+            const footerItems = [
+                wrap.querySelector(".developed-by"),
+                wrap.querySelector(".disclaimer")
+            ].filter(Boolean);
+
+            const lastItems = Array.from(wrap.children)
+                .slice(-footerItems.length);
+
+            if (
+                footerItems.length &&
+                !footerItems.every(
+                    (node, i) => node === lastItems[i]
+                )
+            ) {
+                footerItems.forEach(node => wrap.appendChild(node));
+            }
+        }
+
 
         document.querySelectorAll(
             "[data-iv8-workspace]"

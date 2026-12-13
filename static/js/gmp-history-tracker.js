@@ -207,7 +207,7 @@
 
         root.innerHTML = `
             <div class="iv37-header">
-                <h2>GMP History</h2>
+                <h2>Grey Market Premium History</h2>
                 <small id="iv37Status">Loading history...</small>
             </div>
 

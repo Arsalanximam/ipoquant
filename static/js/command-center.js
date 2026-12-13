@@ -7,12 +7,45 @@
         ["analytics", "Market Analytics"],
         ["comparison", "Company Comparison"],
         ["historical", "Historical Intelligence"],
-        ["research", "Research Workspace"]
+        ["research", "Research Workspace"],
+        ["calendar", "IPO Calendar"]
     ];
 
     let companies = [];
     let previous = null;
     let events = [];
+
+    try{
+
+        const saved = JSON.parse(
+            localStorage.getItem(
+                "ipoquantActivityHistory"
+            )||"[]"
+        );
+
+        if(Array.isArray(saved)){
+
+            events = saved.filter(e=>
+                e &&
+                typeof e.company==="string" &&
+                typeof e.message==="string" &&
+                typeof e.time==="string"
+            ).slice(0,100);
+        }
+
+    }catch(e){}
+
+    function saveActivity(){
+
+        try{
+
+            localStorage.setItem(
+                "ipoquantActivityHistory",
+                JSON.stringify(events.slice(0,100))
+            );
+
+        }catch(e){}
+    }
     let busy = false;
     let selected = 0;
     let actions = [];
@@ -31,6 +64,8 @@
     }
 
     function openCompany(name) {
+
+        window.IPOQuantRememberSearch?.(name);
         navigate("market");
 
         const search = Array.from(
@@ -56,6 +91,8 @@
 
         search.focus();
     }
+
+    window.IPOQuantOpenCompany = openCompany;
 
     function closePalette() {
         const root = document.getElementById("iv31Palette");
@@ -94,9 +131,42 @@
             );
         }
 
-        actions = actions.filter(action =>
-            action.label.toLowerCase().includes(query)
-        ).slice(0, 12);
+        if(!query){
+
+            const recent =
+                window.IPOQuantRecentSearches?.()||[];
+
+            actions = actions.concat(
+                recent
+                    .filter(name=>companies.some(
+                        row=>row.company===name
+                    ))
+                    .map(name=>({
+                        label:name,
+                        hint:"Recent search",
+                        run:()=>openCompany(name)
+                    }))
+            );
+        }
+
+        actions = actions.map(action=>({
+
+            ...action,
+
+            score:!query
+                ? 1
+                : window.IPOQuantSearchScore
+                    ? window.IPOQuantSearchScore(
+                        action.label,query
+                    )
+                    : Number(
+                        action.label.toLowerCase()
+                            .includes(query)
+                    )
+
+        })).filter(action=>action.score>0)
+            .sort((a,b)=>b.score-a.score)
+            .slice(0,12);
 
         selected = Math.min(
             selected,
@@ -119,6 +189,9 @@
             button.onclick = () =>
                 actions[Number(button.dataset.index)]?.run();
         });
+
+        list.querySelector(".selected")
+            ?.scrollIntoView({block:"nearest"});
     }
 
     function renderEvents() {
@@ -133,7 +206,7 @@
                 <small>${esc(event.time)}</small>
             </div>
         `).join("") || `
-            <p>No new changes observed during this session.</p>
+            <p>No recorded market changes available.</p>
         `;
 
         document.getElementById("iv31Count").textContent =
@@ -144,10 +217,14 @@
         events.unshift({
             company,
             message,
-            time: new Date().toLocaleTimeString("en-IN")
+            time: new Date().toLocaleString("en-IN",{
+                timeZone:"Asia/Kolkata"
+            })+" IST"
         });
 
         events = events.slice(0, 100);
+
+        saveActivity();
     }
 
     async function sync() {
@@ -303,6 +380,7 @@
 
         document.getElementById("iv31Clear").onclick = () => {
             events = [];
+            saveActivity();
             renderEvents();
         };
 
@@ -317,7 +395,8 @@
             if (event.key === "ArrowDown") {
                 event.preventDefault();
                 selected = Math.min(
-                    selected + 1, actions.length - 1
+                    selected + 1,
+                    Math.max(0,actions.length - 1)
                 );
                 renderCommands();
             }
@@ -325,6 +404,22 @@
             if (event.key === "ArrowUp") {
                 event.preventDefault();
                 selected = Math.max(0, selected - 1);
+                renderCommands();
+            }
+
+            if(event.key==="Home"){
+
+                event.preventDefault();
+                selected = 0;
+                renderCommands();
+            }
+
+            if(event.key==="End"){
+
+                event.preventDefault();
+                selected = Math.max(
+                    0,actions.length-1
+                );
                 renderCommands();
             }
 
@@ -343,7 +438,7 @@
             }
 
             if (event.altKey &&
-                /^[1-5]$/.test(event.key)) {
+                /^[1-6]$/.test(event.key)) {
 
                 event.preventDefault();
                 navigate(workspaces[Number(event.key)-1][0]);
