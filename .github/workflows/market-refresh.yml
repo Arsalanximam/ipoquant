@@ -34,4 +34,4 @@ jobs:
 
       - name: Validate market refresh
         working-directory: automation
-        run: python -u refresh_market.py --dry-run
+        run: python -u refresh_market.py --stage
