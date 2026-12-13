@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/js/public-data-engine.js?v=1797171519"></script>
+<script src="/static/js/public-search.js?v=1797172447"></script>
+<script src="/static/js/public-final-v96.js?v=1797172518"></script>
+<script src="/static/js/browser-diagnostics-v89.js?v=1797170238"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPO Quant — Live IPO Intelligence V5</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+<link rel="stylesheet" href="/static/css/style-1.css?v=1797099694">
+
+<link id="compact-above-current-gmp" rel="stylesheet" href="/static/css/compact-above-current-gmp.css?v=1797099694">
+
+
+<link id="compact-more-up-auto" rel="stylesheet" href="/static/css/compact-more-up-auto.css?v=1797099694">
+
+
+<link rel="stylesheet" href="/static/css/style-2.css?v=1797099694">
+
+<link rel="stylesheet" href="/static/css/style-3.css?v=1797099694">
+
+
+
+
+<link rel="stylesheet" href="/static/css/style-4.css?v=1797099694">
+
+<link rel="stylesheet" href="/static/css/historical.css?v=1797099694">
+<link rel="stylesheet" href="/static/css/professional.css?v=1797099694">
+<link rel="stylesheet" href="/static/css/research-v6.css?v=1797099694">
+<link rel="stylesheet" href="/static/css/research-layout.css?v=1797099694">
+
+<link rel="stylesheet" href="/static/css/responsive-v8.css?v=1797170058">
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Go to Dashboard" title="Go to Dashboard">
+    <div class="logo">IQ</div>
+    <div>
+      <div class="brand-name">IPO Quant</div>
+      <div class="brand-sub">IPO intelligence dashboard</div>
+    </div>
+  </div>
+
+  <div class="live">
+    <span class="live-dot"></span>
+    Live Data
+  </div>
+</header>
+
+
+<section class="hero">
+
+  <div class="eyebrow">
+    Live GMP · Subscription · Dates · Analytics
+  </div>
+
+  <h1>Know the IPO<br>before the listing.</h1>
+
+  <p>
+    Search an IPO to combine grey-market premium, subscription data,
+    issue details and historical snapshots into one clear analytical view.
+  </p>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <input
+        type="text"
+        id="companyInput"
+        placeholder="Search IPO — e.g. ESDS"
+        autocomplete="off"
+        aria-autocomplete="list"
+        aria-controls="searchSuggestions"
+      >
+
+      <button id="goBtn">
+        Analyze
+      </button>
+    </div>
+
+    <div id="searchSuggestions" class="search-suggestions" role="listbox"></div>
+  </div>
+
+  <p class="hint">
+    Live scraping may take around 20–25 seconds.
+  </p>
+
+</section>
+
+
+<div class="status" id="statusBox">
+  <span class="spinner"></span>
+  <span>Fetching live IPO data…</span>
+</div>
+
+<div class="error" id="errorBox"></div>
+<div class="result" id="resultBox"></div>
+
+
+
+
+<!-- IPO_COMPARISON_INTELLIGENCE -->
+<section class="hist-panel" id="ipoComparison">
+    <div class="hist-header">
+        <div>
+            <h2>IPO Comparison Intelligence</h2>
+            <div class="hist-muted">
+                Side-by-side company research and financial metrics
+            </div>
+        </div>
+        <button type="button" id="comparisonToggle"
+                aria-expanded="false">
+            Compare IPOs
+        </button>
+    </div>
+
+    <div id="comparisonBody" hidden>
+
+        <div class="hist-controls" id="comparisonInputs">
+            <input type="text" placeholder="Company 1"
+                   aria-label="Company 1">
+            <input type="text" placeholder="Company 2"
+                   aria-label="Company 2">
+            <input type="text" placeholder="Company 3 (optional)"
+                   aria-label="Company 3">
+            <input type="text" placeholder="Company 4 (optional)"
+                   aria-label="Company 4">
+        </div>
+
+        <button type="button" id="comparisonRun">
+            Run Comparison
+        </button>
+
+        <div id="comparisonOutput" aria-live="polite"></div>
+
+    </div>
+</section>
+
+<!-- HISTORICAL_MARKET_INTELLIGENCE -->
+<section class="hist-panel" id="historicalIntelligence">
+    <div class="hist-header">
+        <div>
+            <h2>Historical Market Intelligence</h2>
+            <div class="hist-muted">
+                Historical IPO performance and market statistics
+            </div>
+        </div>
+        <button type="button" id="histToggle"
+                aria-expanded="false" aria-controls="histBody">
+            Explore History
+        </button>
+    </div>
+
+    <div id="histBody" hidden>
+        <div class="hist-controls">
+            <select id="histCategory" aria-label="IPO category">
+                <option value="all">All IPOs</option>
+                <option value="Mainboard">Mainboard</option>
+                <option value="SME">SME</option>
+            </select>
+
+            <select id="histYear" aria-label="Listing year">
+                <option value="">All Years</option>
+            </select>
+
+            <button type="button" id="histRefresh">
+                Refresh
+            </button>
+        </div>
+
+        <div id="histOutput" aria-live="polite"></div>
+    </div>
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">IPO Market Overview</h2>
+      <div class="section-subtitle">
+        Based on IPOs currently Available
+      </div>
+      <div class="cache-freshness" id="cacheFreshness" aria-live="polite">
+        <span class="cache-freshness-dot"></span>
+        <span>Checking data freshness…</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="stats">
+
+    <div class="stat">
+      <div class="stat-label">Open</div>
+      <div class="stat-value" id="openCount">—</div>
+      
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Upcoming</div>
+      <div class="stat-value" id="upcomingCount">—</div>
+      
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Closing Soon</div>
+      <div class="stat-value" id="closingCount">—</div>
+      
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Closed</div>
+      <div class="stat-value" id="closedCount">—</div>
+      
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-head current-gmp-head">
+      <div class="current-gmp-title-area">
+        <div class="card-title">Current IPO GMP</div>
+        <div class="section-subtitle">Latest tracked snapshots</div>
+        <div class="market-filter" role="group" aria-label="IPO market filter">
+          <button type="button" id="allMarketBtn" class="active">ALL</button>
+          <button type="button" id="mainboardMarketBtn">MAINBOARD</button>
+          <button type="button" id="smeMarketBtn">SME</button>
+        </div>
+      </div>
+      <div class="current-gmp-toolbar">
+        <div class="view-toggle" role="group" aria-label="Current IPO GMP view">
+          <button type="button" id="tableViewBtn" class="active">TABLE</button>
+          <button type="button" id="gridViewBtn">GRID</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="currentGmpGrid" class="current-gmp-grid current-gmp-view" hidden></div>
+
+    <div id="currentGmpTableView" class="table-wrap current-gmp-view">
+
+      <table class="current-gmp-table">
+
+        <thead>
+          <tr>
+            <th>NAME</th>
+            <th>GMP</th>
+            <th>RATING</th>
+            <th>SUB</th>
+            <th>PRICE (₹)</th>
+            <th>IPO SIZE</th>
+            <th>LOT</th>
+            <th>OPEN → CLOSE</th>
+            <th>BOA DT</th>
+            <th>LISTING</th>
+            <th>UPDATED-ON</th>
+            <th>ANCHOR</th>
+          </tr>
+        </thead>
+
+        <tbody id="recentTable">
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="card-head">
+        <div class="card-title">🔥 GMP Leaders</div>
+        <div class="card-tag">Top 5</div>
+      </div>
+
+      <div class="card-body" id="leadersBox">
+        <div class="empty">Loading…</div>
+      </div>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="card-head">
+        <div class="card-title">📉 Lowest GMP</div>
+        <div class="card-tag">Bottom 5</div>
+      </div>
+
+      <div class="card-body" id="losersBox">
+        <div class="empty">Loading…</div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+  <div class="weekly-gmp" id="weeklyGmpSection">
+    <div class="weekly-head">
+      <div>
+        <h3 class="weekly-title">📊 GMP Intelligence — This Week</h3>
+        <div class="weekly-subtitle">Current weekly leaders, losers and the biggest GMP moves from Monday to today.</div>
+      </div>
+      <div class="weekly-period" id="weeklyPeriod">Loading…</div>
+    </div>
+
+    <div class="weekly-kpis">
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Average Company GMP</div>
+        <div class="weekly-kpi-value" id="weeklyAverage">—</div>
+        <div class="weekly-kpi-note">Latest weekly GMP per IPO</div>
+      </div>
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Median Company GMP</div>
+        <div class="weekly-kpi-value" id="weeklyMedian">—</div>
+        <div class="weekly-kpi-note">Equal weight per IPO</div>
+      </div>
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Highest Observed</div>
+        <div class="weekly-kpi-value" id="weeklyHigh">—</div>
+        <div class="weekly-kpi-note" id="weeklyHighNote">—</div>
+      </div>
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Lowest Observed</div>
+        <div class="weekly-kpi-value" id="weeklyLow">—</div>
+        <div class="weekly-kpi-note" id="weeklyLowNote">—</div>
+      </div>
+    </div>
+
+    <div class="weekly-breadth" id="weeklyBreadth">
+      <div class="weekly-breadth-item">
+        <span class="weekly-breadth-label">Rising</span>
+        <strong id="weeklyRising">—</strong>
+      </div>
+      <div class="weekly-breadth-item">
+        <span class="weekly-breadth-label">Falling</span>
+        <strong id="weeklyFalling">—</strong>
+      </div>
+      <div class="weekly-breadth-item">
+        <span class="weekly-breadth-label">Unchanged</span>
+        <strong id="weeklyUnchanged">—</strong>
+      </div>
+      <div class="weekly-breadth-item">
+        <span class="weekly-breadth-label">Insufficient Data</span>
+        <strong id="weeklyInsufficient">?</strong>
+      </div>
+
+      <div class="weekly-breadth-item">
+        <span class="weekly-breadth-label">Weekly snapshots</span>
+        <strong id="weeklySnapshots">—</strong>
+      </div>
+    </div>
+
+    <div class="weekly-grid">
+      <div class="weekly-panel">
+        <div class="weekly-panel-head">
+          <div class="weekly-panel-title">🔥 Best GMP</div>
+          <div class="weekly-panel-tag">Latest weekly snapshot</div>
+        </div>
+        <div class="weekly-list" id="weeklyLeaders">
+          <div class="weekly-empty">Loading…</div>
+        </div>
+      </div>
+
+      <div class="weekly-panel">
+        <div class="weekly-panel-head">
+          <div class="weekly-panel-title">📉 Worst GMP</div>
+          <div class="weekly-panel-tag">Latest weekly snapshot</div>
+        </div>
+        <div class="weekly-list" id="weeklyLosers">
+          <div class="weekly-empty">Loading…</div>
+        </div>
+      </div>
+
+      <div class="weekly-panel">
+        <div class="weekly-panel-head">
+          <div class="weekly-panel-title">🚀 Biggest GMP Rise</div>
+          <div class="weekly-panel-tag">First → latest this week</div>
+        </div>
+        <div class="weekly-list" id="weeklyMoversUp">
+          <div class="weekly-empty">Loading…</div>
+        </div>
+      </div>
+
+      <div class="weekly-panel">
+        <div class="weekly-panel-head">
+          <div class="weekly-panel-title">⚠️ Biggest GMP Fall</div>
+          <div class="weekly-panel-tag">First → latest this week</div>
+        </div>
+        <div class="weekly-list" id="weeklyMoversDown">
+          <div class="weekly-empty">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="weekly-observed">
+      <div class="weekly-observed-card">
+        <div class="weekly-observed-label">Week high</div>
+        <div class="weekly-observed-main">
+          <div class="weekly-observed-company" id="weeklyHighCompany">—</div>
+          <div class="weekly-observed-value" id="weeklyHighObserved">—</div>
+        </div>
+      </div>
+      <div class="weekly-observed-card">
+        <div class="weekly-observed-label">Week low</div>
+        <div class="weekly-observed-main">
+          <div class="weekly-observed-company" id="weeklyLowCompany">—</div>
+          <div class="weekly-observed-value" id="weeklyLowObserved">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="subscription-intel" id="subscriptionIntelSection">
+    <div class="subscription-intel-head">
+      <div>
+        <div class="subscription-intel-title">📈 Subscription Intelligence — This Week</div>
+        <div class="subscription-intel-subtitle">Overall subscription leaders, market demand breadth and the strongest changes captured in this week's snapshots.</div>
+      </div>
+      <div class="weekly-period" id="subscriptionAvailable">Loading…</div>
+    </div>
+    <div class="weekly-kpis subscription-kpis">
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Average Subscription</div>
+        <div class="weekly-kpi-value" id="subscriptionAverage">—</div>
+        <div class="weekly-kpi-note">Across IPOs with usable data</div>
+      </div>
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Median Subscription</div>
+        <div class="weekly-kpi-value" id="subscriptionMedian">—</div>
+        <div class="weekly-kpi-note">Less affected by extreme demand</div>
+      </div>
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Oversubscribed</div>
+        <div class="weekly-kpi-value" id="subscriptionAbove1">—</div>
+        <div class="weekly-kpi-note">Subscription ≥ 1x</div>
+      </div>
+      <div class="weekly-kpi">
+        <div class="weekly-kpi-label">Demand Read</div>
+        <div class="weekly-kpi-value" id="subscriptionDemandRead" style="font-size:1.25rem">—</div>
+        <div class="weekly-kpi-note" id="subscriptionDemandNote">Market-level read</div>
+      </div>
+    </div>
+
+    <div class="subscription-intel-grid">
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">🔥 Highest Subscription</div><div class="weekly-panel-tag">Latest</div></div><div class="weekly-list" id="subscriptionLeaders"><div class="weekly-empty">Loading…</div></div></div>
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">📉 Lowest Subscription</div><div class="weekly-panel-tag">Latest</div></div><div class="weekly-list" id="subscriptionLosers"><div class="weekly-empty">Loading…</div></div></div>
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">🚀 Biggest Demand Rise</div><div class="weekly-panel-tag">First → latest</div></div><div class="weekly-list" id="subscriptionRisers"><div class="weekly-empty">Loading…</div></div></div>
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">⚠️ Biggest Demand Fall</div><div class="weekly-panel-tag">First → latest</div></div><div class="weekly-list" id="subscriptionFalls"><div class="weekly-empty">Loading…</div></div></div>
+    </div>
+  </div>
+
+
+</section>
+
+
+<div class="developed-by"><span>Developed by</span><span class="developer-name">Arsalan Imam</span></div>
+
+<p class="disclaimer">
+  GMP is an unofficial grey-market indicator and is not regulated by SEBI.
+  IPO Quant presents scraped market data and mechanical analytics for
+  informational purposes only. Nothing on this site is investment advice.
+</p>
+
+</div>
+
+
+<script src="/static/js/request-manager.js?v=1797099501"></script>
+<script src="/static/js/state.js?v=1797099501"></script>
+<script src="/static/js/utils.js?v=1797099501"></script>
+<script src="/static/js/market.js?v=1797103896"></script>
+<script src="/static/js/status.js?v=1797099501"></script>
+<script src="/static/js/search.js?v=1797099501"></script>
+<script src="/static/js/weekly.js?v=1797099501"></script>
+<script src="/static/js/dashboard.js?v=1797099501"></script>
+<script src="/static/js/charts.js?v=1797099501"></script>
+<script src="/static/js/intelligence.js?v=1797099501"></script>
+<script src="/static/js/company.js?v=1797169657"></script>
+<script src="/static/js/app.js?v=1797099501"></script>
+<script src="/static/js/historical.js?v=1797099501"></script>
+<script src="/static/js/comparison.js?v=1797099501"></script>
+
+
+
+
+
+
+
+<script src="/static/js/category-filter.js?v=1797099501"></script>
+
+<script src="/static/js/professional.js?v=1797099501"></script>
+<script src="/static/js/dashboard-layout.js?v=1797099501"></script>
+<script src="/static/js/research-v6.js?v=1797099501"></script>
+<script src="/static/js/research-tabs.js?v=1797099501"></script>
+<script src="/static/js/layout-cleanup.js?v=1797099501"></script>
+<script src="/static/js/historical-explorer.js?v=1797099501"></script>
+<script src="/static/js/watchlist.js?v=1797099501"></script>
+<script src="/static/js/financial-comparison.js?v=1797099501"></script>
+<script src="/static/js/workspace-navigation.js?v=1797165901"></script>
+
+<script src="/static/js/compact-desktop.js?v=1797101556"></script>
+
+<script src="/static/js/compact-overview.js?v=1797102133"></script>
+<script src="/static/js/shared-market-data.js?v=1797166131"></script>
+<script src="/static/js/market-pulse.js?v=1797166131"></script>
+<script src="/static/js/command-center.js?v=1797166131"></script>
+<script src="/static/js/financial-lab.js?v=1797103683"></script>
+<script src="/static/js/calendar-workspace.js?v=1797166131"></script>
+<script src="/static/js/professional-shell.js?v=1797104031"></script>
+<script src="/static/js/gmp-history-tracker.js?v=1797104362"></script>
+<script src="/static/js/customer-experience.js?v=1797104705"></script>
+
+<script src="/static/js/company-overview.js?v=1797104875"></script>
+<script src="/static/js/research-experience.js?v=1797105127"></script>
+
+<script src="/static/js/customer-layout-cleanup.js?v=1797105235"></script>
+
+<script src="/static/js/mobile-final-table.js?v=1797105911"></script>
+<script src="/static/js/mobile-header.js?v=1797105982"></script>
+<script src="/static/js/mobile-compact-market.js?v=1797106073"></script>
+<script src="/static/js/mobile-horizontal-labels.js?v=1797106171"></script>
+<script src="/static/js/mobile-space-optimization.js?v=1797106276"></script>
+
+
+
+<script src="/static/js/market-request-optimizer.js?v=1797164518"></script>
+<script src="/static/js/gmp-intelligence-v58.js?v=1797166851"></script>
+
+<script src="/static/js/research-terminal-v62.js?v=1797167828"></script>
+<script src="/static/js/financial-charts-v65.js?v=1797168111"></script>
+<script src="/static/js/unified-analytics-v66.js?v=1797168162"></script>
+<script src="/static/js/market-heatmap-v71.js?v=1797168765"></script>
+<script src="/static/js/research-navigation-v73.js?v=1797168797"></script>
+<script src="/static/js/financial-breakdown-v74.js?v=1797168854"></script>
+<script src="/static/js/comparison-v75.js?v=1797168904"></script>
+<script src="/static/js/smart-search-v76.js?v=1797168939"></script>
+<script src="/static/js/historical-distribution-v77.js?v=1797169126"></script>
+<script src="/static/js/subscription-chart-v78.js?v=1797169472"></script>
+<script src="/static/js/historical-accuracy-v82.js?v=1797169732"></script>
+<script src="/static/js/sector-performance-v83.js?v=1797169838"></script>
+<script src="/static/js/research-layout-v85.js?v=1797169963"></script>
+<script src="/static/js/public-interface.js?v=1797172067"></script>
+</body>
+</html>

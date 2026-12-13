@@ -1,0 +1,37 @@
+
+/* Extra compact layout: keep the existing design/features, use space efficiently. */
+.wrap{padding-top:4px;padding-bottom:44px;}
+header{margin-bottom:10px;}
+.hero{margin-bottom:2px;}
+.eyebrow{margin-bottom:5px;font-size:10px;}
+h1{font-size:clamp(34px,5vw,56px);margin-bottom:7px;}
+.hero p{font-size:13px;line-height:1.45;}
+.search-wrap{margin-top:7px;}
+.search-box{padding:4px;}
+.search-box input{padding:11px 14px;font-size:15px;}
+.search-box button{padding:0 21px;}
+.hint{margin-top:4px;font-size:10px;}
+.dashboard{margin-top:-16px;}
+.section-head{margin-bottom:6px;}
+.stats{gap:8px;margin-bottom:7px;}
+.stat{padding:9px 11px;}
+.stat-value{font-size:22px;margin-top:3px;}
+.stat-note{margin-top:2px;}
+.current-gmp-head{padding-top:9px;padding-bottom:9px;}
+.current-gmp-table th,.current-gmp-table td{padding-top:5px;padding-bottom:5px;}
+
+/* Let the layout tighten naturally on smaller screens without horizontal overflow. */
+@media(max-width:900px){
+  .wrap{width:min(1180px,calc(100% - 28px));}
+  .hero p{font-size:12.5px;}
+}
+@media(max-width:650px){
+  .wrap{padding-top:6px;}
+  header{margin-bottom:12px;}
+  .hero{margin-bottom:4px;}
+  h1{font-size:clamp(32px,9vw,46px);}
+  .dashboard{margin-top:-8px;}
+  .stats{gap:7px;}
+  .stat{padding:8px 9px;}
+  .stat-value{font-size:20px;}
+}

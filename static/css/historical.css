@@ -1,0 +1,148 @@
+
+.hist-panel {
+    margin: 24px auto;
+    padding: 24px;
+    width: 94%;
+    max-width: 1600px;
+    box-sizing: border-box;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    background: #111827;
+    color: #e2e8f0;
+}
+
+.hist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hist-header h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.hist-muted {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.hist-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.hist-panel select,
+.hist-panel button {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hist-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(160px, 1fr)
+    );
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.hist-card {
+    padding: 16px;
+    border-radius: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+.hist-value {
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.hist-section {
+    margin-top: 26px;
+}
+
+.hist-section h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.hist-chart-row {
+    display: grid;
+    grid-template-columns: 48px 1fr 70px;
+    gap: 12px;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 12px;
+}
+
+.hist-track {
+    background: #334155;
+    height: 9px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 5px 0;
+}
+
+.hist-bar {
+    height: 100%;
+    border-radius: 5px;
+}
+
+.hist-table-wrap {
+    overflow-x: auto;
+}
+
+.hist-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.hist-table th,
+.hist-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    white-space: nowrap;
+}
+
+.hist-table th {
+    color: #94a3b8;
+}
+
+.hist-warning {
+    padding: 12px;
+    margin-top: 18px;
+    border: 1px solid #854d0e;
+    border-radius: 8px;
+    color: #528bff;
+    background: #42200644;
+    font-size: 12px;
+}
+
+.hist-panel [hidden] {
+    display: none !important;
+}
+
+/* COMPARISON_INPUTS */
+#comparisonInputs input {
+    flex: 1;
+    min-width: 180px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 12px;
+}

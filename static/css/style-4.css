@@ -1,0 +1,61 @@
+
+.current-gmp-head{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+}
+.current-gmp-head > div:first-child{
+  display:flex !important;
+  align-items:center !important;
+  flex-wrap:wrap !important;
+  column-gap:8px !important;
+  row-gap:3px !important;
+  min-width:0 !important;
+}
+.current-gmp-head > div:first-child .card-title{
+  flex:0 0 auto !important;
+}
+.current-gmp-head > div:first-child .section-subtitle{
+  flex:0 0 auto !important;
+}
+.current-gmp-category-filter{
+  display:flex !important;
+  align-items:center !important;
+  gap:4px !important;
+  margin:0 !important;
+  flex:0 0 auto !important;
+}
+.current-gmp-category-btn{
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.035);
+  color:#8f98a5;
+  border-radius:6px;
+  padding:3px 7px;
+  font-size:8px;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:.3px;
+  cursor:pointer;
+}
+.current-gmp-category-btn.active{
+  color:#171006;
+  background:var(--gold);
+  border-color:var(--gold);
+}
+.current-gmp-toolbar{
+  margin-left:auto !important;
+  flex:0 0 auto !important;
+}
+@media(max-width:650px){
+  .current-gmp-head{
+    gap:8px !important;
+  }
+  .current-gmp-head > div:first-child{
+    column-gap:6px !important;
+  }
+  .current-gmp-category-btn{
+    padding:3px 6px;
+    font-size:7px;
+  }
+}

@@ -1,0 +1,21 @@
+
+/* Small vertical compression only: keep all existing content/features unchanged. */
+.wrap{padding-top:12px;}
+header{margin-bottom:18px;}
+.hero{margin-bottom:8px;}
+.eyebrow{margin-bottom:8px;}
+h1{margin-bottom:8px;}
+.search-wrap{margin-top:10px;}
+.hint{margin-top:6px;}
+.dashboard{margin-top:-8px;}
+.section-head{margin-bottom:8px;}
+.stats{margin-bottom:8px;}
+.stat{padding:10px 12px;}
+.current-gmp-head{padding-top:12px;padding-bottom:12px;}
+.current-gmp-table th,.current-gmp-table td{padding-top:6px;padding-bottom:6px;}
+
+@media(max-width:560px){
+  .wrap{padding-top:14px;}
+  header{margin-bottom:18px;}
+  .hero{margin-bottom:10px;}
+}
