@@ -13,3 +13,9 @@ wrangler.jsonc
 automation/
 
 .github/
+automation/**
+.github/**
+market-state/
+market-state/**
+**/__pycache__/**
+**/*.pyc
