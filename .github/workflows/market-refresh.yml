@@ -54,3 +54,26 @@ jobs:
           test -f "$STAGE_DIR/data/manifest.json"
           test -f "$STAGE_DIR/data/ipos.json"
           echo "Persistent dataset output: PASS"
+
+      - name: Prepare persistent state
+        env:
+          STAGE_DIR: ${{ steps.market_refresh.outputs.stage_dir }}
+        run: |
+          set -euo pipefail
+
+          test -f "$STAGE_DIR/data/manifest.json"
+          test -f "$STAGE_DIR/data/ipos.json"
+
+          cd "$GITHUB_WORKSPACE/market-state"
+
+          cp -a "$STAGE_DIR/data/." data/
+
+          git add -- data/
+
+          git diff --cached --check
+
+          git diff --cached --name-only
+
+          echo "Persistent state preparation: PASS"
+          echo "Public production files modified: NONE"
+          echo "Remote state publishing: DISABLED"
