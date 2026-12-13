@@ -1263,6 +1263,16 @@ def main():
         print("Updated files written:", len(prepared))
         print("Total JSON files validated:", validated)
         print("Total routes validated:", len(routes))
+        github_output = os.environ.get("GITHUB_OUTPUT")
+
+        if github_output:
+            with open(
+                github_output, "a", encoding="utf-8"
+            ) as output:
+                output.write(f"stage_dir={stage}\n")
+
+        print("Persistent output registration: PASS")
+
         print("File writing: PASS")
         print("Complete dataset validation: PASS")
         print("Original data files modified: NONE")

@@ -40,7 +40,17 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Validate market refresh
+        id: market_refresh
         working-directory: automation
         env:
           IPOQUANT_DATA_DIR: ${{ github.workspace }}/market-state/data
         run: python -u refresh_market.py --stage
+
+      - name: Verify persistent output
+        env:
+          STAGE_DIR: ${{ steps.market_refresh.outputs.stage_dir }}
+        run: |
+          test -n "$STAGE_DIR"
+          test -f "$STAGE_DIR/data/manifest.json"
+          test -f "$STAGE_DIR/data/ipos.json"
+          echo "Persistent dataset output: PASS"
