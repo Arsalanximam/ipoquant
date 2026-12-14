@@ -948,8 +948,8 @@
 <script src="/static/js/professional.js?v=1797099501"></script>
 <script src="/static/js/dashboard-layout.js?v=1797099501"></script>
 <script src="/static/js/research-v6.js?v=b083324b2ad9"></script>
-<script src="/static/js/research-tabs.js?v=1797099501"></script>
-<script src="/static/js/layout-cleanup.js?v=1797099501"></script>
+<script src="/static/js/research-tabs.js?v=87ad00172583"></script>
+<script src="/static/js/layout-cleanup.js?v=b00af8ff2a7d"></script>
 <script src="/static/js/historical-explorer.js?v=829519568117"></script>
 <script src="/static/js/watchlist.js?v=1797099501"></script>
 <script src="/static/js/financial-comparison.js?v=856917ea0d1e"></script>
@@ -970,7 +970,7 @@
 <script src="/static/js/company-overview.js?v=1797104875"></script>
 <script src="/static/js/research-experience.js?v=1797105127"></script>
 
-<script src="/static/js/customer-layout-cleanup.js?v=1797105235"></script>
+<script src="/static/js/customer-layout-cleanup.js?v=b00af8ff2a7d"></script>
 
 <script src="/static/js/mobile-final-table.js?v=1797105911"></script>
 <script src="/static/js/mobile-header.js?v=1797105982"></script>
@@ -2874,6 +2874,2577 @@
 }
 
 </style>
+
+
+<style id="iq218-mobile-fix">
+
+@media screen and (max-width:767px){
+
+    /* Remove market status counters */
+
+    .dashboard .stat:has(#openCount),
+    .dashboard .stat:has(#upcomingCount),
+    .dashboard .stat:has(#closingCount),
+    .dashboard .stat:has(#closedCount),
+    .dashboard :is(div,section):has(> .stat #closingCount){
+        display:none!important;
+    }
+
+    /* Remove Table/Grid selector */
+
+    .dashboard .view-toggle,
+    .dashboard #tableViewBtn,
+    .dashboard #gridViewBtn,
+    .dashboard #currentGmpGrid{
+        display:none!important;
+    }
+
+    /* Compact market header */
+
+    .dashboard .current-gmp-head,
+    .dashboard .current-gmp-title-area,
+    .dashboard .current-gmp-toolbar{
+        display:flex!important;
+        flex-direction:column!important;
+        align-items:stretch!important;
+        justify-content:flex-start!important;
+        align-content:start!important;
+        height:auto!important;
+        min-height:0!important;
+        max-height:none!important;
+        flex:0 0 auto!important;
+        gap:8px!important;
+        padding:8px!important;
+        margin:0!important;
+    }
+
+    .dashboard .card:has(#recentTable){
+        height:auto!important;
+        min-height:0!important;
+        justify-content:flex-start!important;
+        gap:4px!important;
+    }
+
+    .dashboard .current-gmp-title-area .card-title{
+        text-align:left!important;
+        font-size:18px!important;
+        margin:0!important;
+        padding:0!important;
+    }
+
+    .dashboard .current-gmp-title-area .section-subtitle{
+        display:none!important;
+    }
+
+    /* Horizontal category filters */
+
+    .dashboard .market-filter{
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        justify-content:center!important;
+        align-items:center!important;
+        width:100%!important;
+        gap:6px!important;
+        margin:4px 0!important;
+    }
+
+    .dashboard .market-filter button{
+        flex:1 1 0!important;
+        min-width:0!important;
+        padding:9px 4px!important;
+        font-size:11px!important;
+        white-space:nowrap!important;
+    }
+
+    /* Compact table */
+
+    #currentGmpTableView{
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        height:auto!important;
+        min-height:0!important;
+        overflow-x:auto!important;
+        margin-top:4px!important;
+    }
+
+    .current-gmp-table{
+        width:100%!important;
+        min-width:350px!important;
+        table-layout:fixed!important;
+        border-collapse:collapse!important;
+    }
+
+    .current-gmp-table th,
+    .current-gmp-table td{
+        padding:8px 4px!important;
+        min-width:0!important;
+        vertical-align:middle!important;
+        box-sizing:border-box!important;
+        font-size:11px!important;
+    }
+
+    .current-gmp-table th:first-child,
+    .current-gmp-table td.name-col{
+        width:38%!important;
+        text-align:left!important;
+    }
+
+    .current-gmp-table th:nth-child(2),
+    .current-gmp-table td.gmp-cell{
+        width:17%!important;
+        text-align:center!important;
+    }
+
+    .current-gmp-table th:nth-child(3),
+    .current-gmp-table td.rating{
+        width:12%!important;
+        text-align:center!important;
+    }
+
+    /* Company names and logos */
+
+    #recentTable .name-col{
+        position:relative!important;
+        overflow:hidden!important;
+    }
+
+    #recentTable .company-cell,
+    #recentTable .company-link{
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        white-space:normal!important;
+        overflow-wrap:anywhere!important;
+        word-break:normal!important;
+        text-align:left!important;
+        font-size:12px!important;
+        line-height:1.3!important;
+        margin:0!important;
+    }
+
+    #recentTable .name-col img,
+    #recentTable .name-col [class*="logo"],
+    #recentTable .name-col [class*="avatar"]{
+        width:25px!important;
+        height:25px!important;
+        min-width:25px!important;
+        max-width:25px!important;
+        flex:0 0 25px!important;
+        object-fit:contain!important;
+        align-self:center!important;
+        vertical-align:middle!important;
+    }
+
+    /* Company status badges */
+
+    #recentTable .current-gmp-badges{
+        display:flex!important;
+        flex-wrap:wrap!important;
+        justify-content:flex-start!important;
+        gap:3px!important;
+        width:auto!important;
+        max-width:100%!important;
+        margin:5px 0 0!important;
+        padding:0!important;
+    }
+
+    #recentTable .current-gmp-badge{
+        display:inline-flex!important;
+        width:auto!important;
+        max-width:100%!important;
+        font-size:8px!important;
+        padding:3px 4px!important;
+        line-height:1.1!important;
+        white-space:nowrap!important;
+    }
+
+    #recentTable .current-gmp-business{
+        display:none!important;
+    }
+
+    /* GMP amount and percentage */
+
+    #recentTable .gmp-cell{
+        display:table-cell!important;
+        white-space:nowrap!important;
+        word-break:normal!important;
+        overflow-wrap:normal!important;
+        text-align:center!important;
+        font-size:12px!important;
+        line-height:1.5!important;
+        font-variant-numeric:tabular-nums!important;
+    }
+
+    #recentTable .gmp-pct{
+        display:block!important;
+        white-space:nowrap!important;
+        word-break:normal!important;
+        overflow-wrap:normal!important;
+        margin:2px 0 0!important;
+        font-size:10px!important;
+        text-align:center!important;
+    }
+
+    #recentTable .rating{
+        font-size:10px!important;
+        line-height:1.4!important;
+    }
+
+    #recentTable tr{
+        height:auto!important;
+        min-height:0!important;
+    }
+
+}
+
+</style>
+
+<script id="iq218-mobile-controls">
+(function(){
+
+    const mobile = matchMedia("(max-width:767px)");
+    let previousGrid = false;
+    let active = false;
+
+    function apply(){
+
+        const head = document.querySelector(".current-gmp-head");
+        const table = document.getElementById("tableViewBtn");
+        const grid = document.getElementById("gridViewBtn");
+
+        if(!head || !table || !grid) return;
+
+        if(mobile.matches){
+
+            if(!active){
+                previousGrid = grid.classList.contains("active");
+                active = true;
+                table.click();
+            }
+
+            const card = head.closest(".card");
+            if(!card) return;
+
+            card.querySelectorAll("select").forEach(el=>{
+
+                const isStatus = Array.from(el.options).some(o=>
+                    /^all statuses$/i.test(o.textContent.trim())
+                );
+
+                if(!isStatus) return;
+
+                if(!el.hasAttribute("data-iq218-hidden")){
+                    el.dataset.iq218Display = el.style.display;
+                    el.dataset.iq218Value = el.value;
+                    el.dataset.iq218Hidden = "1";
+
+                    el.selectedIndex = 0;
+                    el.dispatchEvent(new Event("change",{bubbles:true}));
+                    el.style.setProperty("display","none","important");
+                }
+            });
+
+        }else if(active){
+
+            active = false;
+
+            document.querySelectorAll("[data-iq218-hidden]").forEach(el=>{
+                el.style.display = el.dataset.iq218Display || "";
+                el.value = el.dataset.iq218Value || "";
+                delete el.dataset.iq218Hidden;
+                delete el.dataset.iq218Display;
+                delete el.dataset.iq218Value;
+                el.dispatchEvent(new Event("change",{bubbles:true}));
+            });
+
+            if(previousGrid) grid.click();
+        }
+    }
+
+    function start(){
+
+        apply();
+
+        mobile.addEventListener("change",apply);
+
+        let pending = false;
+
+        new MutationObserver(()=>{
+            if(pending || !mobile.matches) return;
+            pending = true;
+
+            requestAnimationFrame(()=>{
+                pending = false;
+                apply();
+            });
+
+        }).observe(document.body,{
+            childList:true,
+            subtree:true
+        });
+    }
+
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",start);
+    }else{
+        start();
+    }
+
+})();
+</script>
+
+
+<style id="iq230-mobile-polish">
+
+@media screen and (max-width:767px){
+
+    html, body {
+        max-width:100%;
+        overflow-x:clip;
+    }
+
+    .dashboard {
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        box-sizing:border-box!important;
+    }
+
+    .dashboard > .section-head {
+        margin-bottom:8px!important;
+        padding:4px 0!important;
+        min-height:0!important;
+    }
+
+    .dashboard > .section-head .section-title {
+        font-size:16px!important;
+        line-height:1.3!important;
+        margin:0!important;
+    }
+
+    .dashboard .card:has(#recentTable) {
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        padding:6px!important;
+        box-sizing:border-box!important;
+    }
+
+    .dashboard .current-gmp-head,
+    .dashboard .current-gmp-title-area,
+    .dashboard .current-gmp-toolbar {
+        padding:4px!important;
+        gap:6px!important;
+        min-height:0!important;
+        height:auto!important;
+        justify-content:flex-start!important;
+    }
+
+    .dashboard .current-gmp-toolbar:empty {
+        display:none!important;
+    }
+
+    .dashboard .card:has(#recentTable) input[type="search"],
+    .dashboard .card:has(#recentTable) input[type="text"] {
+        width:100%!important;
+        max-width:100%!important;
+        min-width:0!important;
+        height:36px!important;
+        font-size:16px!important;
+        box-sizing:border-box!important;
+    }
+
+    .dashboard .market-filter {
+        gap:5px!important;
+    }
+
+    .dashboard .market-filter button {
+        min-height:36px!important;
+        border-radius:8px!important;
+    }
+
+    #currentGmpTableView {
+        overflow-x:auto!important;
+        overscroll-behavior-x:contain;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .current-gmp-table thead th {
+        font-size:10px!important;
+        font-weight:600!important;
+        line-height:1.25!important;
+        padding:9px 3px!important;
+        white-space:normal!important;
+    }
+
+    #recentTable td {
+        padding:8px 4px!important;
+        vertical-align:middle!important;
+    }
+
+    #recentTable .name-col {
+        box-sizing:border-box!important;
+    }
+
+    #recentTable .name-col img,
+    #recentTable .name-col [class*="logo"],
+    #recentTable .name-col [class*="avatar"] {
+        width:26px!important;
+        height:26px!important;
+        min-width:26px!important;
+        flex-shrink:0!important;
+        border-radius:6px!important;
+        object-fit:contain!important;
+    }
+
+    #recentTable .current-gmp-badges {
+        flex-wrap:wrap!important;
+        align-items:center!important;
+        gap:3px!important;
+    }
+
+    #recentTable .current-gmp-badge {
+        font-size:8px!important;
+        letter-spacing:0!important;
+    }
+
+    #recentTable .gmp-cell,
+    #recentTable .gmp-pct,
+    #recentTable .gmp-cell * {
+        white-space:nowrap!important;
+        word-break:normal!important;
+        overflow-wrap:normal!important;
+        font-variant-numeric:tabular-nums!important;
+    }
+
+    #recentTable .gmp-pct {
+        display:block!important;
+        font-size:10px!important;
+    }
+
+    #recentTable .rating {
+        text-align:center!important;
+        font-size:10px!important;
+        line-height:1.5!important;
+        letter-spacing:-.5px!important;
+        overflow-wrap:normal!important;
+    }
+
+    #recentTable .num-col {
+        white-space:nowrap!important;
+        text-align:center!important;
+        font-variant-numeric:tabular-nums!important;
+    }
+
+    #recentTable td:nth-child(8) {
+        white-space:nowrap!important;
+        font-size:10px!important;
+    }
+
+    #iv7MainNavigation {
+        max-width:100%!important;
+        overflow-x:auto!important;
+        overflow-y:hidden!important;
+        flex-wrap:nowrap!important;
+        scrollbar-width:none;
+    }
+
+    #iv7MainNavigation::-webkit-scrollbar {
+        display:none;
+    }
+
+    #iv7MainNavigation button,
+    #iv7MainNavigation a {
+        flex-shrink:0!important;
+        white-space:nowrap!important;
+    }
+
+    .iq230-mobile-ai-launcher {
+        min-width:0!important;
+        min-height:40px!important;
+        padding:9px 12px!important;
+        font-size:12px!important;
+        right:10px!important;
+        bottom:calc(12px + env(safe-area-inset-bottom))!important;
+        border-radius:12px!important;
+    }
+
+    .iq230-mobile-header-control {
+        padding:8px 10px!important;
+        min-height:36px!important;
+        font-size:12px!important;
+    }
+}
+
+@media screen and (max-width:360px){
+
+    #recentTable .company-link {
+        font-size:11px!important;
+    }
+
+    #recentTable .current-gmp-badge {
+        font-size:7px!important;
+    }
+
+    #recentTable .gmp-cell {
+        font-size:11px!important;
+    }
+
+    .dashboard .market-filter button {
+        font-size:10px!important;
+    }
+}
+
+</style>
+
+<script id="iq230-mobile-polish-js">
+(function(){
+
+    function markControls(){
+
+        document.querySelectorAll("button").forEach(btn=>{
+
+            const label = btn.textContent.trim();
+
+            if(/^[^a-z]*Quant AI$/i.test(label)){
+                const pos = getComputedStyle(btn).position;
+
+                if(pos==="fixed"){
+                    btn.classList.add("iq230-mobile-ai-launcher");
+                }
+            }
+
+            if(btn.closest("header") &&
+                (/^Search$/i.test(label) ||
+                /notification/i.test(
+                    btn.getAttribute("aria-label")||""
+                ))){
+                btn.classList.add("iq230-mobile-header-control");
+            }
+        });
+    }
+
+    if(document.readyState==="loading"){
+        document.addEventListener(
+            "DOMContentLoaded",markControls
+        );
+    }else{
+        markControls();
+    }
+
+    window.addEventListener("load",markControls,{
+        once:true
+    });
+
+})();
+</script>
+
+
+<style id="iq240-mobile-layout">
+
+@media screen and (max-width:767px){
+
+    /* V231: Remove empty status containers */
+
+    html body .dashboard .current-gmp-head .iq153-stats.iq153-stats,
+    html body .dashboard .stats:has(#closingCount),
+    html body .dashboard .iq153-view-toggle,
+    html body .dashboard .view-toggle,
+    html body .dashboard .current-gmp-toolbar:has(.view-toggle){
+        display:none!important;
+    }
+
+    /* V232: Reset market header layout */
+
+    html body .dashboard .current-gmp-head,
+    html body .dashboard .current-gmp-head.iq161-head{
+        display:flex!important;
+        flex-direction:column!important;
+        flex-wrap:nowrap!important;
+        align-items:stretch!important;
+        justify-content:flex-start!important;
+        align-content:start!important;
+        width:100%!important;
+        height:auto!important;
+        min-height:0!important;
+        max-height:none!important;
+        padding:10px!important;
+        margin:0!important;
+        gap:8px!important;
+        box-sizing:border-box!important;
+    }
+
+    /* V233: Remove reserved vertical space */
+
+    html body .dashboard .current-gmp-head > *{
+        flex-grow:0!important;
+        flex-basis:auto!important;
+        min-height:0!important;
+        height:auto!important;
+        max-height:none!important;
+        margin:0!important;
+        align-self:stretch!important;
+    }
+
+    html body .dashboard .current-gmp-title-area{
+        display:flex!important;
+        flex-direction:column!important;
+        flex-wrap:nowrap!important;
+        align-items:stretch!important;
+        width:100%!important;
+        min-width:0!important;
+        max-width:none!important;
+        padding:0!important;
+        gap:8px!important;
+    }
+
+    /* V234: Category buttons */
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter){
+        display:grid!important;
+        grid-template-columns:1fr 1.65fr 1fr!important;
+        width:100%!important;
+        max-width:none!important;
+        min-width:0!important;
+        height:auto!important;
+        margin:0!important;
+        padding:0!important;
+        gap:6px!important;
+    }
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter) button{
+        width:100%!important;
+        min-width:0!important;
+        max-width:none!important;
+        min-height:36px!important;
+        height:auto!important;
+        margin:0!important;
+        padding:8px 4px!important;
+        font-size:11px!important;
+        letter-spacing:0!important;
+        white-space:nowrap!important;
+        text-align:center!important;
+        box-sizing:border-box!important;
+    }
+
+    /* V235: Search toolbar */
+
+    html body .dashboard #iv7MarketToolbar,
+    html body .dashboard .iq161-head #iv7MarketToolbar{
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:wrap!important;
+        align-items:center!important;
+        justify-content:flex-start!important;
+        align-content:start!important;
+        flex:0 0 auto!important;
+        width:100%!important;
+        min-width:0!important;
+        max-width:none!important;
+        height:auto!important;
+        min-height:0!important;
+        max-height:none!important;
+        padding:0!important;
+        margin:0!important;
+        gap:6px!important;
+        background:transparent!important;
+        box-shadow:none!important;
+        box-sizing:border-box!important;
+    }
+
+    html body .dashboard #iv7MarketToolbar > *{
+        flex-grow:0!important;
+        flex-basis:auto!important;
+        min-height:0!important;
+        margin:0!important;
+    }
+
+    html body .dashboard #iv7MarketToolbar input{
+        flex:1 1 100%!important;
+        width:100%!important;
+        max-width:none!important;
+        min-width:0!important;
+        height:38px!important;
+        font-size:16px!important;
+        box-sizing:border-box!important;
+    }
+
+    /* V236: Reset button and count */
+
+    html body .dashboard #iv7MarketToolbar button{
+        width:auto!important;
+        min-width:65px!important;
+        max-width:none!important;
+        height:32px!important;
+        min-height:32px!important;
+        padding:5px 12px!important;
+        flex:0 0 auto!important;
+    }
+
+    /* V237: Remove nested table scrolling */
+
+    html body .dashboard #currentGmpTableView{
+        height:auto!important;
+        min-height:0!important;
+        max-height:none!important;
+        overflow-x:auto!important;
+        overflow-y:visible!important;
+        margin:0!important;
+        padding:0!important;
+    }
+
+    html body .dashboard .current-gmp-table{
+        width:100%!important;
+        min-width:350px!important;
+        table-layout:fixed!important;
+    }
+
+    /* V238: Company alignment */
+
+    html body #recentTable .name-col{
+        vertical-align:middle!important;
+        text-align:left!important;
+        padding:8px 4px!important;
+    }
+
+    html body #recentTable .company-link{
+        position:relative!important;
+        min-width:0!important;
+        max-width:100%!important;
+        text-align:left!important;
+        line-height:1.3!important;
+        white-space:normal!important;
+        overflow-wrap:anywhere!important;
+    }
+
+    html body #recentTable .current-gmp-badges{
+        display:flex!important;
+        flex-wrap:wrap!important;
+        gap:3px!important;
+        max-width:100%!important;
+    }
+
+    html body #recentTable .current-gmp-badge{
+        max-width:100%!important;
+        white-space:normal!important;
+        overflow-wrap:normal!important;
+        font-size:9px!important;
+    }
+
+    /* V239: GMP and rating */
+
+    html body #recentTable .gmp-cell,
+    html body #recentTable .gmp-pct{
+        text-align:center!important;
+        white-space:nowrap!important;
+        overflow-wrap:normal!important;
+        word-break:normal!important;
+        font-variant-numeric:tabular-nums!important;
+    }
+
+    html body #recentTable .gmp-pct{
+        display:block!important;
+        font-size:10px!important;
+    }
+
+    html body #recentTable .rating{
+        text-align:center!important;
+        font-size:10px!important;
+        line-height:1.4!important;
+    }
+
+    /* V240: Compact navigation */
+
+    html body #iv7MainNavigation{
+        overflow-x:auto!important;
+        flex-wrap:nowrap!important;
+        gap:4px!important;
+        padding:4px!important;
+        scrollbar-width:none;
+    }
+
+    html body #iv7MainNavigation button{
+        flex:0 0 auto!important;
+        white-space:nowrap!important;
+        padding:9px 12px!important;
+    }
+}
+
+</style>
+
+
+<style id="iq248-mobile-compact">
+
+@media screen and (max-width:767px){
+
+    html body .dashboard .current-gmp-head.iq161-head,
+    html body .dashboard .current-gmp-head{
+        padding:6px!important;
+        gap:5px!important;
+        height:auto!important;
+        min-height:0!important;
+    }
+
+    html body .dashboard .current-gmp-title-area{
+        padding:0!important;
+        margin:0!important;
+        gap:5px!important;
+    }
+
+    html body .dashboard .current-gmp-head .card-title{
+        font-size:15px!important;
+        line-height:1.2!important;
+        margin:0!important;
+        padding:0!important;
+    }
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter){
+        grid-template-columns:1fr 1.5fr 1fr!important;
+        gap:4px!important;
+        padding:0!important;
+        margin:0!important;
+    }
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter) button{
+        min-height:30px!important;
+        height:30px!important;
+        padding:4px 6px!important;
+        font-size:10px!important;
+        border-radius:6px!important;
+    }
+
+    html body .dashboard .current-gmp-toolbar{
+        display:none!important;
+    }
+
+    html body .dashboard .current-gmp-head #iv7MarketToolbar,
+    html body .dashboard #iv7MarketToolbar{
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:wrap!important;
+        align-items:center!important;
+        justify-content:flex-start!important;
+        gap:4px!important;
+        padding:0!important;
+        margin:0!important;
+        min-height:0!important;
+        height:auto!important;
+    }
+
+    html body .dashboard #iv7MarketToolbar input{
+        flex:1 1 140px!important;
+        width:0!important;
+        min-width:100px!important;
+        max-width:none!important;
+        height:34px!important;
+        min-height:34px!important;
+        padding:5px 8px!important;
+        font-size:16px!important;
+    }
+
+    html body .dashboard #iv7MarketToolbar button{
+        flex:0 0 auto!important;
+        width:auto!important;
+        min-width:48px!important;
+        height:34px!important;
+        min-height:34px!important;
+        padding:4px 8px!important;
+        font-size:10px!important;
+    }
+
+    html body .dashboard #iv7MarketToolbar > *{
+        margin:0!important;
+    }
+
+    html body .dashboard .card:has(#recentTable){
+        padding:4px!important;
+        gap:3px!important;
+    }
+
+    html body .dashboard .section-head{
+        padding:0!important;
+        margin-bottom:5px!important;
+    }
+
+    html body .dashboard #currentGmpTableView{
+        margin-top:2px!important;
+    }
+
+    /* Horizontal swipe navigation */
+
+    html body #iv7MainNavigation{
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        justify-content:flex-start!important;
+        align-items:center!important;
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        overflow-x:auto!important;
+        overflow-y:hidden!important;
+        -webkit-overflow-scrolling:touch;
+        overscroll-behavior-x:contain;
+        touch-action:pan-x pan-y;
+        scrollbar-width:none;
+        gap:4px!important;
+        padding:4px!important;
+        box-sizing:border-box!important;
+    }
+
+    html body #iv7MainNavigation::-webkit-scrollbar{
+        display:none!important;
+    }
+
+    html body #iv7MainNavigation > *{
+        flex:0 0 auto!important;
+        width:auto!important;
+        max-width:none!important;
+    }
+
+    html body #iv7MainNavigation button,
+    html body #iv7MainNavigation a{
+        flex:0 0 auto!important;
+        white-space:nowrap!important;
+        padding:8px 11px!important;
+        font-size:12px!important;
+        min-height:36px!important;
+    }
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+
+<style id="iq270-mobile-redesign">
+
+@media screen and (max-width:767px){
+
+    /* Remove duplicate headings */
+
+    html body .dashboard > .section-head,
+    html body .dashboard .current-gmp-head .card-title,
+    html body .dashboard .current-gmp-head .section-subtitle{
+        display:none!important;
+    }
+
+    /* Remove unnecessary controls */
+
+    html body .dashboard .current-gmp-head .iq153-stats.iq153-stats,
+    html body .dashboard .iq153-view-toggle,
+    html body .dashboard .view-toggle,
+    html body .dashboard .current-gmp-toolbar,
+    html body .dashboard .iq270-extra-filter,
+    html body .dashboard .iq270-count{
+        display:none!important;
+    }
+
+    /* Clean market container */
+
+    html body .dashboard .card:has(#recentTable){
+        padding:0!important;
+        margin:0!important;
+        gap:0!important;
+        border-radius:8px!important;
+        min-height:0!important;
+        height:auto!important;
+        box-shadow:none!important;
+    }
+
+    html body .dashboard .current-gmp-head.iq161-head,
+    html body .dashboard .current-gmp-head{
+        display:flex!important;
+        flex-direction:column!important;
+        justify-content:flex-start!important;
+        align-items:stretch!important;
+        flex-wrap:nowrap!important;
+        padding:5px!important;
+        margin:0!important;
+        gap:0!important;
+        min-height:0!important;
+        height:auto!important;
+        background:transparent!important;
+        border:0!important;
+        box-shadow:none!important;
+        backdrop-filter:none!important;
+    }
+
+    /* Single horizontal control row */
+
+    html body .dashboard .current-gmp-head
+    .current-gmp-title-area{
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        align-items:center!important;
+        justify-content:space-between!important;
+        width:100%!important;
+        min-width:0!important;
+        height:auto!important;
+        min-height:0!important;
+        gap:6px!important;
+        margin:0!important;
+        padding:0!important;
+    }
+
+    /* Category buttons */
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter){
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        align-items:center!important;
+        flex:0 0 auto!important;
+        order:0!important;
+        width:auto!important;
+        gap:3px!important;
+        padding:3px!important;
+        margin:0!important;
+        border-radius:8px!important;
+        background:rgba(255,255,255,.035)!important;
+    }
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter) button{
+        flex:0 0 auto!important;
+        width:auto!important;
+        min-width:0!important;
+        max-width:none!important;
+        height:34px!important;
+        min-height:34px!important;
+        padding:5px 8px!important;
+        margin:0!important;
+        font-size:10px!important;
+        font-weight:600!important;
+        letter-spacing:0!important;
+        border-radius:6px!important;
+        white-space:nowrap!important;
+    }
+
+    /* Compact search */
+
+    html body .dashboard .current-gmp-head
+    input.iq252-inline-search.iq252-inline-search{
+        order:2!important;
+        flex:1 1 90px!important;
+        width:0!important;
+        min-width:55px!important;
+        max-width:150px!important;
+        height:36px!important;
+        min-height:36px!important;
+        padding:5px 8px!important;
+        margin:0 0 0 auto!important;
+        font-size:16px!important;
+        font-weight:400!important;
+        border-radius:7px!important;
+        box-sizing:border-box!important;
+    }
+
+    /* Hide toolbar until reset is needed */
+
+    html body .dashboard #iv7MarketToolbar{
+        display:none!important;
+        padding:0!important;
+        margin:0!important;
+        min-height:0!important;
+        height:auto!important;
+        border:0!important;
+        background:transparent!important;
+        box-shadow:none!important;
+    }
+
+    html body .dashboard #iv7MarketToolbar.iq270-reset-visible{
+        display:flex!important;
+        justify-content:flex-end!important;
+        padding:3px 0!important;
+    }
+
+    html body .dashboard #iv7MarketToolbar button{
+        min-height:30px!important;
+        height:30px!important;
+        padding:4px 10px!important;
+        font-size:11px!important;
+    }
+
+    /* Table begins immediately */
+
+    html body .dashboard #currentGmpTableView{
+        margin:0!important;
+        padding:0!important;
+        min-height:0!important;
+        max-height:none!important;
+        overflow-x:auto!important;
+    }
+
+    html body .dashboard .current-gmp-table{
+        margin:0!important;
+        width:100%!important;
+        min-width:350px!important;
+        table-layout:fixed!important;
+        border-collapse:collapse!important;
+    }
+
+    html body .dashboard .current-gmp-table th{
+        padding:8px 3px!important;
+        font-size:10px!important;
+        line-height:1.2!important;
+    }
+
+    html body #recentTable td{
+        padding:9px 4px!important;
+        vertical-align:middle!important;
+    }
+
+    /* Company names and badges */
+
+    html body #recentTable .company-link{
+        font-size:12px!important;
+        line-height:1.3!important;
+        white-space:normal!important;
+        overflow-wrap:anywhere!important;
+    }
+
+    html body #recentTable .current-gmp-badges{
+        display:flex!important;
+        flex-wrap:wrap!important;
+        gap:3px!important;
+    }
+
+    html body #recentTable .current-gmp-badge{
+        font-size:8px!important;
+        padding:3px 4px!important;
+        max-width:100%!important;
+        white-space:normal!important;
+    }
+
+    /* GMP alignment */
+
+    html body #recentTable .gmp-cell,
+    html body #recentTable .gmp-pct{
+        white-space:nowrap!important;
+        word-break:normal!important;
+        overflow-wrap:normal!important;
+        text-align:center!important;
+        font-variant-numeric:tabular-nums!important;
+    }
+
+    /* Horizontal navigation */
+
+    html body #iv7MainNavigation{
+        display:flex!important;
+        flex-wrap:nowrap!important;
+        justify-content:flex-start!important;
+        overflow-x:auto!important;
+        overflow-y:hidden!important;
+        max-width:100%!important;
+        scrollbar-width:none;
+        touch-action:pan-x pan-y;
+        overscroll-behavior-x:contain;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    html body #iv7MainNavigation > *{
+        flex:0 0 auto!important;
+    }
+
+    html body #iv7MainNavigation::-webkit-scrollbar{
+        display:none!important;
+    }
+}
+
+@media screen and (max-width:360px){
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter) button{
+        padding:4px 5px!important;
+        font-size:9px!important;
+    }
+
+    html body .dashboard .current-gmp-head
+    .current-gmp-title-area{
+        gap:3px!important;
+    }
+}
+
+</style>
+
+
+
+
+<style id="iq271-market">
+
+#iq271SearchButton,
+#iq271SearchPanel{
+    display:none;
+}
+
+@media(max-width:767px){
+
+    html body #iv4610FilterButton,
+    html body .current-gmp-head #iv7MarketToolbar,
+    html body #iv7MarketToolbar#iv7MarketToolbar{
+        display:none!important;
+    }
+
+    html body .current-gmp-head.iq161-head{
+        display:block!important;
+        height:auto!important;
+        min-height:0!important;
+        padding:4px 6px!important;
+        margin:0!important;
+        gap:0!important;
+        background:transparent!important;
+        border:0!important;
+        box-shadow:none!important;
+    }
+
+    html body #iq271Controls{
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        align-items:center!important;
+        justify-content:space-between!important;
+        width:100%!important;
+        min-width:0!important;
+        height:auto!important;
+        min-height:0!important;
+        padding:0!important;
+        margin:0!important;
+        gap:5px!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter){
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        flex:0 1 auto!important;
+        width:auto!important;
+        min-width:0!important;
+        padding:0!important;
+        margin:0!important;
+        gap:3px!important;
+        background:transparent!important;
+        border:0!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter) button{
+        flex:0 0 auto!important;
+        width:auto!important;
+        min-width:0!important;
+        height:38px!important;
+        min-height:38px!important;
+        padding:0 8px!important;
+        margin:0!important;
+        font-size:11px!important;
+        font-weight:600!important;
+        white-space:nowrap!important;
+        border-radius:7px!important;
+    }
+
+    html body #iq271SearchButton{
+        display:inline-flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        flex:0 0 auto!important;
+        gap:5px!important;
+        width:auto!important;
+        min-width:38px!important;
+        height:38px!important;
+        padding:0 10px!important;
+        margin:0 0 0 auto!important;
+        border:1px solid #8499b333!important;
+        border-radius:7px!important;
+        background:#ffffff06!important;
+        color:inherit!important;
+        font-size:11px!important;
+        cursor:pointer;
+    }
+
+    #iq271SearchButton svg{
+        width:15px;
+        height:15px;
+        flex-shrink:0;
+    }
+
+    html body #iq271SearchPanel{
+        display:none!important;
+    }
+
+    html body #iq271SearchPanel.iq271-open{
+        display:flex!important;
+        align-items:center!important;
+        gap:5px!important;
+        padding:5px 0 0!important;
+        margin:0!important;
+        width:100%!important;
+    }
+
+    html body #iq271SearchPanel input{
+        flex:1 1 0!important;
+        width:0!important;
+        min-width:0!important;
+        max-width:none!important;
+        height:38px!important;
+        min-height:38px!important;
+        padding:5px 10px!important;
+        margin:0!important;
+        font-size:16px!important;
+        border:1px solid #8499b333!important;
+        border-radius:7px!important;
+        background:#ffffff06!important;
+        color:inherit!important;
+        box-sizing:border-box!important;
+    }
+
+    html body #iq271ClearSearch{
+        flex:0 0 38px!important;
+        width:38px!important;
+        height:38px!important;
+        padding:0!important;
+        border:1px solid #8499b333!important;
+        border-radius:7px!important;
+        background:transparent!important;
+        color:inherit!important;
+        font-size:20px!important;
+    }
+
+    html body #currentGmpTableView{
+        margin-top:0!important;
+        padding-top:0!important;
+    }
+}
+
+@media(max-width:360px){
+
+    #iq271SearchButton span{
+        display:none!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter) button{
+        padding:0 6px!important;
+        font-size:10px!important;
+    }
+}
+
+</style>
+
+<script id="iq271-market-js">
+(function(){
+
+    const mobile = matchMedia("(max-width:767px)");
+    let state = null;
+
+    function restore(){
+
+        if(!state) return;
+
+        const s = state;
+        state = null;
+
+        s.inputMarker.replaceWith(s.input);
+        s.input.placeholder = s.originalPlaceholder;
+        s.title.removeAttribute("id");
+
+        s.button.remove();
+        s.panel.remove();
+    }
+
+    function install(){
+
+        if(!mobile.matches){
+            restore();
+            return;
+        }
+
+        if(state && state.title.isConnected) return;
+
+        const head = document.querySelector(
+            ".current-gmp-head"
+        );
+
+        const title = head?.querySelector(
+            ".current-gmp-title-area"
+        );
+
+        const toolbar = document.getElementById(
+            "iv7MarketToolbar"
+        );
+
+        const category = title?.querySelector(
+            ".market-filter,.current-gmp-category-filter"
+        );
+
+        const input = toolbar?.querySelector(
+            'input[type="search"]'
+        );
+
+        if(!head || !title || !category || !input)
+            return;
+
+        if(title.id) return;
+
+        title.id = "iq271Controls";
+
+        const button = document.createElement("button");
+        button.id = "iq271SearchButton";
+        button.type = "button";
+
+        button.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" ' +
+            'stroke="currentColor" stroke-width="2">' +
+            '<circle cx="10.5" cy="10.5" r="6.5"/>' +
+            '<path d="M16 16l5 5"/></svg>' +
+            '<span>Search</span>';
+
+        button.setAttribute("aria-label","Search IPOs");
+        button.setAttribute("aria-expanded","false");
+        button.setAttribute("aria-controls","iq271SearchPanel");
+
+        const panel = document.createElement("div");
+        panel.id = "iq271SearchPanel";
+
+        const clear = document.createElement("button");
+        clear.id = "iq271ClearSearch";
+        clear.type = "button";
+        clear.textContent = "\u00d7";
+        clear.setAttribute("aria-label","Clear search");
+
+        const inputMarker = document.createComment(
+            "Original IPO search position"
+        );
+
+        input.before(inputMarker);
+
+        state = {
+            title,
+            input,
+            inputMarker,
+            button,
+            panel,
+            originalPlaceholder:input.placeholder
+        };
+
+        input.placeholder = "Search company...";
+
+        panel.append(input,clear);
+        title.appendChild(button);
+        title.after(panel);
+
+        function setOpen(open){
+
+            panel.classList.toggle("iq271-open",open);
+
+            button.setAttribute(
+                "aria-expanded",String(open)
+            );
+
+            if(open) input.focus();
+        }
+
+        button.addEventListener("click",()=>{
+
+            setOpen(
+                !panel.classList.contains("iq271-open")
+            );
+        });
+
+        clear.addEventListener("click",()=>{
+
+            input.value = "";
+
+            input.dispatchEvent(
+                new Event("input",{bubbles:true})
+            );
+
+            setOpen(false);
+            button.focus();
+        });
+
+        input.addEventListener("keydown",event=>{
+
+            if(event.key === "Escape"){
+                setOpen(false);
+                button.focus();
+            }
+        });
+
+        if(input.value.trim()){
+            panel.classList.add("iq271-open");
+            button.setAttribute("aria-expanded","true");
+        }
+
+        console.info("V271 mobile market controls installed");
+    }
+
+    function start(){
+
+        let pending = false;
+
+        function schedule(){
+
+            if(pending) return;
+            pending = true;
+
+            requestAnimationFrame(()=>{
+                pending = false;
+                install();
+            });
+        }
+
+        mobile.addEventListener("change",schedule);
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                childList:true,
+                subtree:true
+            }
+        );
+
+        schedule();
+    }
+
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",start);
+    }else{
+        start();
+    }
+
+})();
+</script>
+
+
+<style id="iq290-ios">
+
+.iq290-nav-icon,
+.iq290-market-title{
+    display:none;
+}
+
+@media screen and (max-width:767px){
+
+    :root{
+        --iq-ios-bg:#08090b;
+        --iq-ios-surface:#151518;
+        --iq-ios-secondary:#232327;
+        --iq-ios-border:rgba(255,255,255,.085);
+        --iq-ios-gold:#e6bc65;
+        --iq-ios-text:#f5f5f7;
+        --iq-ios-muted:#98989f;
+    }
+
+    html body{
+        background:var(--iq-ios-bg)!important;
+        color:var(--iq-ios-text);
+        font-family:-apple-system,BlinkMacSystemFont,
+            "SF Pro Display","Segoe UI",sans-serif!important;
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:calc(
+            88px + env(safe-area-inset-bottom)
+        )!important;
+    }
+
+    button,input,select{
+        font-family:inherit!important;
+    }
+
+    /* Premium glass header */
+
+    html body header{
+        background:rgba(15,15,18,.88)!important;
+        backdrop-filter:blur(24px) saturate(160%);
+        -webkit-backdrop-filter:blur(24px) saturate(160%);
+        border-bottom:1px solid var(--iq-ios-border)!important;
+        box-shadow:none!important;
+    }
+
+    html body header button{
+        border-radius:12px!important;
+        box-shadow:none!important;
+    }
+
+    /* Premium content surfaces */
+
+    html body .dashboard{
+        background:transparent!important;
+        padding:8px!important;
+        min-width:0!important;
+    }
+
+    html body .dashboard .card{
+        background:var(--iq-ios-surface)!important;
+        border:1px solid var(--iq-ios-border)!important;
+        border-radius:18px!important;
+        box-shadow:none!important;
+    }
+
+    html body .dashboard .card:has(#recentTable){
+        padding:0!important;
+        margin:0!important;
+        overflow:hidden!important;
+        background:var(--iq-ios-surface)!important;
+    }
+
+    /* Markets and segmented controls */
+
+    html body .current-gmp-head.iq161-head{
+        padding:10px 8px!important;
+        background:transparent!important;
+        border:0!important;
+    }
+
+    html body #iq271Controls{
+        display:flex!important;
+        align-items:center!important;
+        justify-content:space-between!important;
+        flex-wrap:nowrap!important;
+        gap:5px!important;
+        padding:0!important;
+        margin:0!important;
+    }
+
+    html body .iq290-market-title{
+        display:block!important;
+        flex:0 0 auto!important;
+        font-size:21px!important;
+        font-weight:700!important;
+        letter-spacing:-.8px;
+        color:var(--iq-ios-text);
+        white-space:nowrap;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter){
+        display:flex!important;
+        align-items:center!important;
+        flex:0 0 auto!important;
+        width:auto!important;
+        min-width:0!important;
+        gap:2px!important;
+        padding:3px!important;
+        margin-left:auto!important;
+        background:#29292e!important;
+        border:0!important;
+        border-radius:10px!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter) button{
+        background:transparent!important;
+        color:#bdbdc4!important;
+        border:0!important;
+        box-shadow:none!important;
+        border-radius:7px!important;
+        padding:0 7px!important;
+        height:30px!important;
+        min-height:30px!important;
+        font-size:10px!important;
+        font-weight:600!important;
+        text-transform:none!important;
+        letter-spacing:0!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter)
+    button:is(.active,.selected,[aria-pressed="true"]){
+        background:#505057!important;
+        color:#ffffff!important;
+        box-shadow:0 2px 5px #0003!important;
+    }
+
+    html body #iq271SearchButton{
+        flex:0 0 32px!important;
+        width:32px!important;
+        min-width:32px!important;
+        height:34px!important;
+        padding:0!important;
+        border:0!important;
+        border-radius:10px!important;
+        background:#29292e!important;
+        color:#e5e5ea!important;
+        margin:0!important;
+    }
+
+    html body #iq271SearchButton span{
+        display:none!important;
+    }
+
+    html body #iq271SearchPanel input{
+        background:#252529!important;
+        border:0!important;
+        border-radius:11px!important;
+        color:#f5f5f7!important;
+    }
+
+    /* Preserve original table and columns */
+
+    html body .dashboard #currentGmpTableView{
+        padding:0!important;
+        margin:0!important;
+        border:0!important;
+        background:transparent!important;
+        overflow-x:auto!important;
+    }
+
+    html body .dashboard .current-gmp-table{
+        width:100%!important;
+        min-width:350px!important;
+        border-collapse:collapse!important;
+        table-layout:fixed!important;
+        background:transparent!important;
+    }
+
+    html body .current-gmp-table thead th{
+        background:#1d1d21!important;
+        color:#a1a1a9!important;
+        font-size:9px!important;
+        font-weight:600!important;
+        letter-spacing:.15px!important;
+        padding:10px 3px!important;
+        border:0!important;
+        border-bottom:1px solid
+            var(--iq-ios-border)!important;
+    }
+
+    html body #recentTable tr{
+        background:transparent!important;
+        border:0!important;
+        box-shadow:none!important;
+    }
+
+    html body #recentTable td{
+        background:transparent!important;
+        border:0!important;
+        border-bottom:1px solid
+            var(--iq-ios-border)!important;
+        padding:12px 4px!important;
+        vertical-align:middle!important;
+    }
+
+    html body #recentTable tr:last-child td{
+        border-bottom:0!important;
+    }
+
+    /* Company identity */
+
+    html body #recentTable .company-link{
+        color:#f5f5f7!important;
+        font-size:12px!important;
+        font-weight:600!important;
+        line-height:1.35!important;
+        white-space:normal!important;
+        overflow-wrap:anywhere!important;
+    }
+
+    html body #recentTable .name-col img,
+    html body #recentTable .name-col [class*="logo"],
+    html body #recentTable .name-col [class*="avatar"]{
+        width:28px!important;
+        height:28px!important;
+        min-width:28px!important;
+        flex:0 0 28px!important;
+        border-radius:8px!important;
+        object-fit:contain!important;
+        box-shadow:none!important;
+    }
+
+    html body #recentTable .current-gmp-badges{
+        display:flex!important;
+        flex-wrap:wrap!important;
+        align-items:center!important;
+        gap:3px!important;
+        margin-top:5px!important;
+    }
+
+    html body #recentTable .current-gmp-badge{
+        font-size:8px!important;
+        font-weight:500!important;
+        letter-spacing:0!important;
+        padding:3px 5px!important;
+        border-radius:5px!important;
+        box-shadow:none!important;
+        white-space:normal!important;
+    }
+
+    /* GMP: retain existing positive/negative colors */
+
+    html body #recentTable .gmp-cell{
+        font-size:13px!important;
+        font-weight:650!important;
+        text-align:center!important;
+        white-space:nowrap!important;
+        font-variant-numeric:tabular-nums!important;
+    }
+
+    html body #recentTable .gmp-pct{
+        display:block!important;
+        width:max-content!important;
+        max-width:100%!important;
+        margin:4px auto 0!important;
+        padding:3px 4px!important;
+        border-radius:5px!important;
+        background:rgba(255,255,255,.065)!important;
+        font-size:9px!important;
+        font-weight:600!important;
+        white-space:nowrap!important;
+    }
+
+    html body #recentTable .rating{
+        text-align:center!important;
+        font-size:10px!important;
+        line-height:1.5!important;
+    }
+
+    html body #recentTable .num-col{
+        font-variant-numeric:tabular-nums!important;
+        white-space:nowrap!important;
+    }
+
+    /* Six-tab floating iOS navigation */
+
+    html body #iv7MainNavigation.iq290-bottom-nav{
+        position:fixed!important;
+        top:auto!important;
+        left:8px!important;
+        right:8px!important;
+        bottom:calc(
+            8px + env(safe-area-inset-bottom)
+        )!important;
+        width:auto!important;
+        max-width:none!important;
+        min-width:0!important;
+        display:grid!important;
+        grid-template-columns:repeat(6,minmax(0,1fr))!important;
+        align-items:stretch!important;
+        justify-content:stretch!important;
+        gap:0!important;
+        padding:7px 3px!important;
+        margin:0!important;
+        border-radius:21px!important;
+        background:rgba(28,28,32,.92)!important;
+        border:1px solid rgba(255,255,255,.12)!important;
+        backdrop-filter:blur(28px) saturate(170%);
+        -webkit-backdrop-filter:blur(28px) saturate(170%);
+        box-shadow:0 8px 30px #0007!important;
+        overflow:visible!important;
+        z-index:1200!important;
+        transform:none!important;
+    }
+
+    html body #iv7MainNavigation.iq290-bottom-nav
+    .iq290-nav-item{
+        display:flex!important;
+        flex-direction:column!important;
+        align-items:center!important;
+        justify-content:center!important;
+        gap:5px!important;
+        width:100%!important;
+        min-width:0!important;
+        max-width:none!important;
+        min-height:48px!important;
+        height:auto!important;
+        padding:5px 0!important;
+        margin:0!important;
+        border:0!important;
+        border-radius:12px!important;
+        background:transparent!important;
+        box-shadow:none!important;
+        color:#96969e!important;
+        font-size:9px!important;
+        font-weight:500!important;
+        letter-spacing:-.2px!important;
+        white-space:nowrap!important;
+    }
+
+    html body #iv7MainNavigation
+    .iq290-nav-item:is(
+        .active,.selected,
+        [aria-selected="true"],
+        [aria-current="page"]
+    ){
+        color:var(--iq-ios-gold)!important;
+        background:rgba(230,188,101,.07)!important;
+    }
+
+    html body .iq290-nav-icon{
+        display:block!important;
+        width:21px!important;
+        height:21px!important;
+        flex:0 0 21px!important;
+        stroke:currentColor;
+        fill:none;
+        stroke-width:1.7;
+        stroke-linecap:round;
+        stroke-linejoin:round;
+    }
+
+    /* Quant AI above bottom navigation */
+
+    html body .iq290-ai-launcher{
+        position:fixed!important;
+        bottom:calc(
+            90px + env(safe-area-inset-bottom)
+        )!important;
+        right:14px!important;
+        border-radius:25px!important;
+        padding:10px 15px!important;
+        background:var(--iq-ios-gold)!important;
+        color:#171717!important;
+        box-shadow:0 6px 24px #0006!important;
+        z-index:1190!important;
+    }
+
+    html body #quantAiPanel{
+        border-radius:22px!important;
+        border:1px solid var(--iq-ios-border)!important;
+        backdrop-filter:blur(24px);
+        -webkit-backdrop-filter:blur(24px);
+    }
+
+    /* Touch feedback */
+
+    #iq271Controls button,
+    .iq290-nav-item{
+        transition:background .16s ease,
+                   transform .16s ease,
+                   color .16s ease;
+        -webkit-tap-highlight-color:transparent;
+    }
+
+    #iq271Controls button:active,
+    .iq290-nav-item:active{
+        transform:scale(.96);
+    }
+}
+
+@media screen and (max-width:360px){
+
+    html body .iq290-market-title{
+        font-size:17px!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter) button{
+        font-size:9px!important;
+        padding:0 5px!important;
+    }
+
+    html body #iv7MainNavigation
+    .iq290-nav-item{
+        font-size:8px!important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    #iq271Controls button,
+    .iq290-nav-item{
+        transition:none!important;
+    }
+}
+
+</style>
+
+<script id="iq290-ios-js">
+(function(){
+
+    const mobile = matchMedia("(max-width:767px)");
+
+    const icons = {
+        ipos:
+            '<path d="M3 3v18h18"/>' +
+            '<path d="m6 15 5-5 4 3 6-7"/>',
+
+        analytics:
+            '<rect x="3" y="12" width="4" height="9" rx="1"/>' +
+            '<rect x="10" y="7" width="4" height="14" rx="1"/>' +
+            '<rect x="17" y="3" width="4" height="18" rx="1"/>',
+
+        compare:
+            '<path d="M3 7h18m-5-5 5 5-5 5"/>' +
+            '<path d="M21 17H3m5-5-5 5 5 5"/>',
+
+        historical:
+            '<circle cx="12" cy="12" r="9"/>' +
+            '<path d="M12 7v5l4 2"/>',
+
+        research:
+            '<path d="M12 6v15M3 4c4-1 7 0 9 2"/>' +
+            '<path d="M21 4c-4-1-7 0-9 2"/>' +
+            '<path d="M3 4v15c4-1 7 0 9 2"/>' +
+            '<path d="M21 4v15c-4-1-7 0-9 2"/>',
+
+        calendar:
+            '<rect x="3" y="5" width="18" height="16" rx="3"/>' +
+            '<path d="M7 3v4m10-4v4M3 10h18"/>' +
+            '<path d="M8 14h2m4 0h2m-8 3h2"/>'
+    };
+
+    function update(){
+
+        if(!mobile.matches){
+
+            document.querySelectorAll(
+                ".iq290-nav-icon,.iq290-market-title"
+            ).forEach(el=>el.remove());
+
+            document.querySelectorAll(
+                ".iq290-bottom-nav,.iq290-nav-item,.iq290-ai-launcher"
+            ).forEach(el=>{
+                el.classList.remove(
+                    "iq290-bottom-nav",
+                    "iq290-nav-item",
+                    "iq290-ai-launcher"
+                );
+            });
+
+            return;
+        }
+
+        /* Markets title */
+
+        const controls = document.getElementById(
+            "iq271Controls"
+        );
+
+        if(controls &&
+            !controls.querySelector(".iq290-market-title")){
+
+            const title = document.createElement("span");
+
+            title.className = "iq290-market-title";
+            title.textContent = "Markets";
+
+            controls.prepend(title);
+        }
+
+        /* Enhance original navigation buttons */
+
+        const nav = document.getElementById(
+            "iv7MainNavigation"
+        );
+
+        if(nav){
+
+            const items = Array.from(
+                nav.querySelectorAll("button,a")
+            ).filter(el=>{
+                const key = el.textContent.trim().toLowerCase();
+                return Object.hasOwn(icons,key);
+            });
+
+            if(items.length === 6){
+
+                nav.classList.add("iq290-bottom-nav");
+
+                items.forEach(el=>{
+
+                    const key = el.textContent.trim().toLowerCase();
+
+                    el.classList.add("iq290-nav-item");
+
+                    if(el.querySelector(".iq290-nav-icon"))
+                        return;
+
+                    const svg = document.createElementNS(
+                        "http://www.w3.org/2000/svg","svg"
+                    );
+
+                    svg.setAttribute("viewBox","0 0 24 24");
+                    svg.setAttribute("class","iq290-nav-icon");
+                    svg.setAttribute("aria-hidden","true");
+
+                    svg.innerHTML = icons[key];
+
+                    /* Original navigation icon retained. */
+                });
+            }
+        }
+
+        /* Preserve existing Quant AI launcher */
+
+        document.querySelectorAll("button").forEach(btn=>{
+
+            if(!/Quant\s+AI/i.test(btn.textContent.trim()))
+                return;
+
+            if(getComputedStyle(btn).position === "fixed"){
+                btn.classList.add("iq290-ai-launcher");
+            }
+        });
+    }
+
+    function start(){
+
+        let pending = false;
+
+        function schedule(){
+
+            if(pending) return;
+            pending = true;
+
+            requestAnimationFrame(()=>{
+                pending = false;
+                update();
+            });
+        }
+
+        mobile.addEventListener("change",schedule);
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                childList:true,
+                subtree:true
+            }
+        );
+
+        schedule();
+    }
+
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",start);
+    }else{
+        start();
+    }
+
+})();
+</script>
+
+
+<style id="iq300-ios-refinement">
+
+@media screen and (max-width:767px){
+
+    /* Compact page spacing */
+
+    html body .dashboard{
+        padding:4px!important;
+    }
+
+    html body .dashboard .card:has(#recentTable){
+        border-radius:12px!important;
+    }
+
+    /* Compact Markets header */
+
+    html body .current-gmp-head.iq161-head{
+        padding:6px!important;
+        min-height:0!important;
+        height:auto!important;
+    }
+
+    html body .iq290-market-title{
+        font-size:18px!important;
+        font-weight:650!important;
+        letter-spacing:-.5px!important;
+    }
+
+    html body #iq271Controls{
+        gap:4px!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter){
+        padding:2px!important;
+        border-radius:8px!important;
+    }
+
+    html body #iq271Controls
+    :is(.market-filter,.current-gmp-category-filter) button{
+        height:30px!important;
+        min-height:30px!important;
+        padding:0 6px!important;
+        font-size:10px!important;
+    }
+
+    /* Remove old table grid appearance */
+
+    html body .dashboard .current-gmp-table
+    :is(th,td){
+        border-left:0!important;
+        border-right:0!important;
+        box-shadow:none!important;
+    }
+
+    html body .dashboard .current-gmp-table thead th{
+        background:#1c1c20!important;
+        color:#a1a1aa!important;
+        padding:7px 3px!important;
+        font-size:9px!important;
+    }
+
+    html body .dashboard #recentTable tr:nth-child(n),
+    html body .dashboard #recentTable tr:nth-child(n) td{
+        background:#151518!important;
+        border-left:0!important;
+        border-right:0!important;
+    }
+
+    html body .dashboard #recentTable tr td{
+        padding:7px 4px!important;
+        border-bottom:1px solid #ffffff0c!important;
+    }
+
+    html body #recentTable .company-link{
+        font-size:11px!important;
+        font-weight:600!important;
+        line-height:1.3!important;
+    }
+
+    html body #recentTable .current-gmp-badges{
+        margin-top:3px!important;
+        gap:3px!important;
+    }
+
+    html body #recentTable .current-gmp-badge{
+        padding:2px 4px!important;
+        font-size:8px!important;
+    }
+
+    /* Remove duplicate navigation icons */
+
+    html body .iq290-nav-icon{
+        display:none!important;
+    }
+
+    /* Slim floating navigation */
+
+    html body #iv7MainNavigation.iq290-bottom-nav{
+        left:6px!important;
+        right:6px!important;
+        bottom:calc(
+            5px + env(safe-area-inset-bottom)
+        )!important;
+        padding:3px 2px!important;
+        height:auto!important;
+        min-height:0!important;
+        max-height:none!important;
+        border-radius:16px!important;
+        gap:0!important;
+        background:rgba(25,25,29,.94)!important;
+    }
+
+    html body #iv7MainNavigation.iq290-bottom-nav
+    .iq290-nav-item{
+        display:flex!important;
+        flex-direction:column!important;
+        justify-content:center!important;
+        align-items:center!important;
+        height:46px!important;
+        min-height:46px!important;
+        max-height:46px!important;
+        padding:3px 0!important;
+        gap:3px!important;
+        font-size:9px!important;
+        line-height:1.15!important;
+        border-radius:9px!important;
+    }
+
+    html body #iv7MainNavigation
+    .iq290-nav-item svg{
+        width:18px!important;
+        height:18px!important;
+        min-height:18px!important;
+        flex-shrink:0!important;
+        margin:0!important;
+    }
+
+    /* Quant AI above navigation */
+
+    html body button.iq290-ai-launcher{
+        position:fixed!important;
+        top:auto!important;
+        bottom:calc(
+            72px + env(safe-area-inset-bottom)
+        )!important;
+        right:10px!important;
+        left:auto!important;
+        width:auto!important;
+        min-width:0!important;
+        height:36px!important;
+        min-height:36px!important;
+        padding:6px 12px!important;
+        font-size:11px!important;
+        border-radius:20px!important;
+        z-index:1190!important;
+    }
+
+    html body{
+        padding-bottom:calc(
+            110px + env(safe-area-inset-bottom)
+        )!important;
+    }
+}
+
+</style>
+
+
+
+
+
+
+
+<style id="iq310-company-layout">
+
+/* Both desktop and mobile */
+
+html body #resultBox .iv6-complete-print,
+html body #resultBox .iq310-print-hidden{
+    display:none!important;
+}
+
+html body #resultBox .iv7-navigation{
+    margin-top:0!important;
+    margin-bottom:8px!important;
+    box-sizing:border-box!important;
+}
+
+html body #resultBox .analysis-hero{
+    margin-top:0!important;
+}
+
+/* Mobile company navigation */
+
+@media(max-width:767px){
+
+    html body #resultBox .iv7-navigation{
+        display:flex!important;
+        flex-direction:row!important;
+        flex-wrap:nowrap!important;
+        justify-content:flex-start!important;
+        align-items:center!important;
+        width:100%!important;
+        max-width:100%!important;
+        min-width:0!important;
+        height:auto!important;
+        min-height:0!important;
+        overflow-x:auto!important;
+        overflow-y:hidden!important;
+        padding:4px!important;
+        gap:3px!important;
+        background:#1c1c20!important;
+        border:1px solid #ffffff12!important;
+        border-radius:10px!important;
+        scrollbar-width:none;
+        -webkit-overflow-scrolling:touch;
+        touch-action:pan-x pan-y;
+    }
+
+    html body #resultBox .iv7-navigation::-webkit-scrollbar{
+        display:none!important;
+    }
+
+    html body #resultBox .iv7-navigation > *{
+        flex:0 0 auto!important;
+        width:auto!important;
+        min-width:0!important;
+    }
+
+    html body #resultBox .iv7-navigation button,
+    html body #resultBox .iv7-navigation a{
+        flex:0 0 auto!important;
+        width:auto!important;
+        min-width:0!important;
+        min-height:36px!important;
+        height:36px!important;
+        padding:5px 10px!important;
+        margin:0!important;
+        font-size:11px!important;
+        white-space:nowrap!important;
+        border-radius:7px!important;
+    }
+}
+
+</style>
+
+<script id="iq310-company-layout-js">
+(function(){
+
+    function update(){
+
+        const root = document.getElementById("resultBox");
+
+        if(!root) return;
+
+        const nav = root.querySelector(".iv7-navigation");
+        const hero = root.querySelector(".analysis-hero");
+
+        /* V308: Move actual navigation above analysis. */
+
+        if(nav && hero &&
+            !nav.contains(hero) &&
+            !hero.contains(nav)){
+
+            if(hero.previousElementSibling !== nav){
+                hero.before(nav);
+            }
+        }
+
+        /* V309: Remove remaining legacy print controls. */
+
+        const labels = [
+            "Print Current View",
+            "Print Research Summary"
+        ];
+
+        root.querySelectorAll(
+            "button,a,[role='button']"
+        ).forEach(el=>{
+
+            if(!labels.includes(
+                el.textContent.trim()
+            )) return;
+
+            const parent = el.parentElement;
+
+            if(parent && parent.children.length &&
+                Array.from(parent.children).every(child=>
+                    labels.includes(child.textContent.trim())
+                )
+            ){
+                parent.classList.add("iq310-print-hidden");
+            }
+
+            el.classList.add("iq310-print-hidden");
+        });
+    }
+
+    function start(){
+
+        let pending = false;
+
+        function schedule(){
+
+            if(pending) return;
+            pending = true;
+
+            requestAnimationFrame(()=>{
+                pending = false;
+                update();
+            });
+        }
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                childList:true,
+                subtree:true
+            }
+        );
+
+        schedule();
+    }
+
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",start);
+    }else{
+        start();
+    }
+
+})();
+</script>
+
+
+<style id="iq315-company-focus">
+
+html body.iq315-company-open #iv7MainNavigation{
+    display:none!important;
+}
+
+html body.iq315-company-open #resultBox{
+    margin-top:0!important;
+}
+
+html body.iq315-company-open #resultBox .iv7-navigation{
+    top:0!important;
+    margin-top:0!important;
+}
+
+@media(max-width:767px){
+
+    html body.iq315-company-open{
+        padding-bottom:55px!important;
+    }
+
+    html body.iq315-company-open .iq290-ai-launcher{
+        bottom:calc(
+            12px + env(safe-area-inset-bottom)
+        )!important;
+    }
+}
+
+</style>
+
+<script id="iq315-company-focus-js">
+(function(){
+
+    function update(){
+
+        const root = document.getElementById("resultBox");
+        const hero = root?.querySelector(".analysis-hero");
+
+        const companyOpen = Boolean(
+            hero &&
+            hero.getClientRects().length &&
+            getComputedStyle(hero).visibility !== "hidden"
+        );
+
+        document.body.classList.toggle(
+            "iq315-company-open",
+            companyOpen
+        );
+    }
+
+    function start(){
+
+        let pending = false;
+
+        function schedule(){
+
+            if(pending) return;
+            pending = true;
+
+            requestAnimationFrame(()=>{
+                pending = false;
+                update();
+            });
+        }
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                childList:true,
+                subtree:true,
+                attributes:true,
+                attributeFilter:["class","style","hidden"]
+            }
+        );
+
+        window.addEventListener("resize",schedule);
+        schedule();
+    }
+
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded",start);
+    }else{
+        start();
+    }
+
+})();
+</script>
 
 </body>
 </html>

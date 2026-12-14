@@ -295,10 +295,10 @@
             actions.appendChild(button);
         }
 
-        addButton("Print Current View", false);
-        addButton("Print Research Summary", true);
+        // V306: Print controls disabled.
+        // V306: Print controls disabled.
 
-        nav.after(actions);
+        // V306: Print controls disabled.
     }
 
     window.addEventListener("afterprint", () => {

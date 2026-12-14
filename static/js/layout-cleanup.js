@@ -819,7 +819,7 @@
 
             });
 
-            status.after(printButton);
+            // V307: Print button insertion disabled.
 
         }
 
