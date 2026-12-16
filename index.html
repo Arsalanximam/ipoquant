@@ -5850,6 +5850,483 @@ html body #currentGmpTableView
 
 </style>
 
+
+<style id="quant713-style">
+
+#iq280Tools button[data-q713-nav] {
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+/* Hide only the confirmed market statistics group */
+
+html[data-q713-tab]:not([data-q713-tab="markets"])
+body .stats[data-q713-kpis] {
+    display:none !important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #iq280Tools button {
+        transition:none !important;
+    }
+}
+
+</style>
+<script id="quant713-engine">
+(() => {
+
+    "use strict";
+
+    const names = {
+        "markets":"markets",
+        "market pulse":"pulse",
+        "compare":"compare",
+        "historical":"historical",
+        "deep research":"research",
+        "calendar":"calendar"
+    };
+
+    let current = "markets";
+    let pending = false;
+    let watchedNav = null;
+
+    const savedDisplay = new WeakMap();
+
+    const normalize = value =>
+        String(value || "")
+        .toLowerCase()
+        .replace(/[^a-z ]/g," ")
+        .replace(/\s+/g," ")
+        .trim();
+
+    function identify(button) {
+
+        return names[normalize(button.textContent)]
+            || names[normalize(
+                button.getAttribute("aria-label")
+            )]
+            || null;
+    }
+
+    function setStyle(el, property, value) {
+
+        const probe = document.createElement("span");
+
+        probe.style.setProperty(property,value,"important");
+
+        const normalized =
+            probe.style.getPropertyValue(property);
+
+        if(
+            el.style.getPropertyValue(property)
+                !== normalized ||
+            el.style.getPropertyPriority(property)
+                !== "important"
+        ){
+
+            el.style.setProperty(
+                property,value,"important"
+            );
+        }
+    }
+
+    function paint(button, selected) {
+
+        button.toggleAttribute(
+            "data-q713-selected",selected
+        );
+
+        setStyle(
+            button,"background-image","none"
+        );
+
+        setStyle(
+            button,"background-color",
+            selected ? "#242d39" : "transparent"
+        );
+
+        setStyle(
+            button,"border-color",
+            selected
+                ? "rgba(157,178,208,.19)"
+                : "transparent"
+        );
+
+        setStyle(
+            button,"color",
+            selected ? "#f0f3f8" : "#aeb9ca"
+        );
+
+        setStyle(button,"box-shadow","none");
+    }
+
+    function updateKpis() {
+
+        document.querySelectorAll(".stats")
+            .forEach(group => {
+
+                const content = group.textContent
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g,"");
+
+                const valid =
+                    /^open\d+upcoming\d+closingsoon\d+closed\d+$/
+                    .test(content);
+
+                if(
+                    !valid &&
+                    !group.hasAttribute("data-q713-kpis")
+                ) return;
+
+                group.setAttribute("data-q713-kpis","");
+
+                if(current !== "markets") {
+
+                    if(!savedDisplay.has(group)) {
+
+                        savedDisplay.set(group,{
+                            value:group.style
+                                .getPropertyValue("display"),
+                            priority:group.style
+                                .getPropertyPriority("display")
+                        });
+                    }
+
+                    setStyle(group,"display","none");
+
+                } else if(savedDisplay.has(group)) {
+
+                    const old = savedDisplay.get(group);
+
+                    if(old.value) {
+
+                        group.style.setProperty(
+                            "display",
+                            old.value,
+                            old.priority
+                        );
+
+                    } else {
+
+                        group.style.removeProperty("display");
+                    }
+
+                    savedDisplay.delete(group);
+                }
+            });
+    }
+
+    const navObserver =
+        new MutationObserver(schedule);
+
+    function apply() {
+
+        const nav =
+            document.getElementById("iq280Tools");
+
+        document.documentElement.setAttribute(
+            "data-q713-tab",current
+        );
+
+        if(nav) {
+
+            nav.querySelectorAll("button")
+                .forEach(button => {
+
+                    const name = identify(button);
+
+                    if(!name) return;
+
+                    button.setAttribute(
+                        "data-q713-nav",name
+                    );
+
+                    paint(button,name===current);
+                });
+
+            if(watchedNav !== nav) {
+
+                navObserver.disconnect();
+
+                navObserver.observe(nav,{
+                    subtree:true,
+                    childList:true,
+                    attributes:true,
+                    attributeFilter:["style","class"]
+                });
+
+                watchedNav = nav;
+            }
+        }
+
+        updateKpis();
+    }
+
+    function schedule() {
+
+        if(pending) return;
+
+        pending = true;
+
+        requestAnimationFrame(() => {
+
+            pending = false;
+            apply();
+        });
+    }
+
+    document.addEventListener("click",event => {
+
+        const target = event.target instanceof Element
+            ? event.target
+            : event.target.parentElement;
+
+        if(!target) return;
+
+        const button = target.closest(
+            "#iq280Tools button"
+        );
+
+        if(button) {
+
+            const name = identify(button);
+
+            if(name) {
+
+                current = name;
+                apply();
+                schedule();
+            }
+
+        } else if(target.closest("#brandHome")) {
+
+            current = "markets";
+            schedule();
+        }
+
+    },true);
+
+    function start() {
+
+        apply();
+
+        [300,1000,2500].forEach(delay =>
+            setTimeout(apply,delay)
+        );
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                childList:true,
+                subtree:true
+            }
+        );
+    }
+
+    if(document.readyState==="loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",start,{once:true}
+        );
+
+    } else {
+
+        start();
+    }
+
+})();
+</script>
+<style id="quant716-footer-style">
+
+/* Hide original footer only on research workspaces */
+
+html:is(
+    [data-q713-tab="compare"],
+    [data-q713-tab="historical"],
+    [data-q713-tab="research"]
+) body [data-q716-original] {
+    display:none !important;
+}
+
+/* Footer stays in normal page flow */
+
+#q716Footer {
+    display:none !important;
+    position:static !important;
+    width:100%;
+    box-sizing:border-box;
+    clear:both;
+    margin:20px auto 0 !important;
+    padding:16px 20px 20px !important;
+    text-align:center;
+    border-top:1px solid rgba(143,164,194,.12);
+}
+
+html:is(
+    [data-q713-tab="compare"],
+    [data-q713-tab="historical"],
+    [data-q713-tab="research"]
+) #q716Footer {
+    display:block !important;
+}
+
+#q716Footer [data-q716-copy="credit"] {
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    margin:8px 0 12px !important;
+    color:#9caec5;
+    font-size:12px;
+}
+
+#q716Footer .developer-name {
+    color:#d8b66c !important;
+    font-weight:650;
+}
+
+#q716Footer [data-q716-copy="disclaimer"] {
+    display:block !important;
+    color:#8190a3;
+    font-size:11px;
+    line-height:1.6;
+    max-width:1300px;
+    margin:0 auto !important;
+}
+
+@media(max-width:800px) {
+
+    #q716Footer {
+        padding:12px 14px 18px !important;
+    }
+}
+
+</style>
+<script id="quant716-footer-engine">
+(() => {
+
+    "use strict";
+
+    let dock = null;
+    let pending = false;
+
+    function apply() {
+
+        const credit = document.querySelector(
+            ".developed-by"
+        );
+
+        const disclaimer = document.querySelector(
+            "p.disclaimer"
+        );
+
+        if(!credit || !disclaimer)
+            return;
+
+        if(!dock || !dock.isConnected) {
+
+            dock = document.createElement("footer");
+            dock.id = "q716Footer";
+
+            for(const [name,source] of [
+                ["credit",credit],
+                ["disclaimer",disclaimer]
+            ]) {
+
+                const copy = source.cloneNode(true);
+
+                copy.removeAttribute("class");
+                copy.removeAttribute("style");
+                copy.removeAttribute("id");
+                copy.removeAttribute("data-q716-original");
+
+                copy.setAttribute(
+                    "data-q716-copy",name
+                );
+
+                dock.appendChild(copy);
+            }
+
+            credit.setAttribute(
+                "data-q716-original","credit"
+            );
+
+            disclaimer.setAttribute(
+                "data-q716-original","disclaimer"
+            );
+
+            document.body.appendChild(dock);
+        }
+
+        // Preserve original footer nodes and their
+        // positions. Only their visibility changes.
+
+        const later = [...document.body.children]
+            .some(el =>
+
+                el !== dock &&
+
+                Boolean(
+                    dock.compareDocumentPosition(el) &
+                    Node.DOCUMENT_POSITION_FOLLOWING
+                ) &&
+
+                !el.matches(
+                    "script,style,link,template"
+                ) &&
+
+                el.getClientRects().length > 0 &&
+
+                !["fixed","absolute"].includes(
+                    getComputedStyle(el).position
+                )
+            );
+
+        if(later)
+            document.body.appendChild(dock);
+    }
+
+    function schedule() {
+
+        if(pending) return;
+
+        pending = true;
+
+        requestAnimationFrame(() => {
+            pending = false;
+            apply();
+        });
+    }
+
+    function start() {
+
+        apply();
+
+        [300,1000,2500].forEach(ms =>
+            setTimeout(apply,ms)
+        );
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                childList:true
+            }
+        );
+    }
+
+    if(document.readyState==="loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",start,{once:true}
+        );
+
+    } else {
+
+        start();
+    }
+
+})();
+</script>
 </body>
 </html>
 
