@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <script src="/static/js/public-data-engine.js?v=1797171519"></script>
@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="/static/css/terminal-v150.css?v=cfb3eb90a67f">
 <script defer src="/static/js/terminal-v150.js?v=0c5fad3e6704"></script>
 <link rel="stylesheet" href="static/css/quant-ai.css?v=df3462dcc476">
-<script defer src="static/js/quant-ai.js?v=1b50711df5b7"></script>
+<script defer src="static/js/quant-ai.js?v=028bda07e357"></script>
 
 <style id="fq173-styles">
 
@@ -464,6 +464,1224 @@
 </style>
 
 <script src="static/js/fundamental-intelligence.js?v=207"></script>
+
+
+<style id="iqGlassFinal">
+
+:root {
+    --iq-glass:rgba(22,31,45,.84);
+    --iq-line:rgba(147,174,211,.16);
+    --iq-gold:#f0c779;
+    --iq-blue:#8dbbff;
+    --iq-purple:#c5a1ff;
+    --iq-muted:#9caec5;
+}
+
+html body {
+    background:
+        radial-gradient(ellipse at 5% 0%,#263b572e,transparent 45%),
+        radial-gradient(ellipse at 95% 15%,#503e6526,transparent 40%),
+        #0b1019!important;
+    background-attachment:fixed!important;
+}
+
+body:before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:radial-gradient(
+        ellipse at 20% 30%,
+        #416da21c,
+        transparent 60%
+    );
+    animation:iqAmbient 20s ease-in-out infinite alternate;
+}
+
+@keyframes iqAmbient {
+    from {opacity:.35;transform:translateX(-3%)}
+    to {opacity:1;transform:translateX(3%)}
+}
+
+/* Brand */
+
+html body #brandHome .logo {
+    width:46px!important;
+    height:46px!important;
+    border-radius:14px!important;
+    background:linear-gradient(
+        145deg,#ffe0a2,#c99a48
+    )!important;
+    box-shadow:
+        inset 0 1px 1px #ffffff55,
+        0 5px 15px #0003!important;
+}
+
+html body #brandHome .brand-name {
+    font-size:24px!important;
+    font-weight:750!important;
+    letter-spacing:-.6px!important;
+}
+
+html body #brandHome .brand-sub {
+    font-size:11px!important;
+    color:var(--iq-muted)!important;
+}
+
+/* Quant AI - signature glass */
+
+html body #iq280Bar {
+    position:relative!important;
+    isolation:isolate;
+    overflow:hidden;
+    margin:5px 0 12px!important;
+    padding:12px!important;
+    border:1px solid #9b7d4b88!important;
+    border-radius:16px!important;
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            #b78b3920,
+            transparent 55%
+        ),
+        linear-gradient(
+            125deg,
+            #202735d9,
+            #141b27eb
+        )!important;
+    backdrop-filter:blur(18px);
+    box-shadow:
+        inset 0 1px 0 #ffffff0b,
+        0 12px 32px #0002!important;
+}
+
+html body #iq280Bar:before {
+    height:2px!important;
+    width:35%!important;
+    background:linear-gradient(
+        90deg,transparent,#ffe0a2,transparent
+    )!important;
+    animation:iqGlassLight 6s ease-in-out infinite!important;
+}
+
+@keyframes iqGlassLight {
+    0%,100% {left:0%;opacity:.4}
+    50% {left:65%;opacity:1}
+}
+
+html body .iqSignatureOrb {
+    background:radial-gradient(
+        circle,#594321,#242a35
+    )!important;
+    box-shadow:0 0 20px #eac47722;
+    animation:iqOrbPulse 4s ease-in-out infinite;
+}
+
+@keyframes iqOrbPulse {
+    0%,100% {box-shadow:0 0 8px #eac47715}
+    50% {box-shadow:0 0 22px #eac47735}
+}
+
+html body .iqSignatureName {
+    font-size:21px!important;
+    letter-spacing:-.5px!important;
+}
+
+html body #iq280Form {
+    background:#0c121dcc!important;
+    border:1px solid #52607866!important;
+    border-radius:10px!important;
+    transition:border-color .25s,box-shadow .25s;
+}
+
+html body #iq280Form:focus-within {
+    border-color:#f0c779!important;
+    box-shadow:0 0 0 3px #f0c77915!important;
+}
+
+html body #iq280Form button {
+    background:linear-gradient(
+        135deg,#ffe0a0,#dfb15d
+    )!important;
+    box-shadow:inset 0 1px 0 #ffffff55;
+    transition:transform .18s,filter .18s;
+}
+
+html body #iq280Form button:hover {
+    filter:brightness(1.1);
+    transform:translateY(-1px);
+}
+
+/* Research shortcuts */
+
+html body #iq280Bar #iq280Tools {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:7px!important;
+    overflow:visible!important;
+    padding-top:9px!important;
+}
+
+html body #iq280Bar #iq280Tools > button[data-mode] {
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    position:relative!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:33px!important;
+    padding:7px 13px!important;
+    gap:7px!important;
+    border:1px solid #91a7c529!important;
+    border-radius:9px!important;
+    background:linear-gradient(
+        145deg,#ffffff09,#ffffff02
+    )!important;
+    color:#b5c3d7!important;
+    font-size:12px!important;
+    font-weight:550!important;
+    transition:
+        background .2s,
+        border-color .2s,
+        transform .2s,
+        box-shadow .2s;
+}
+
+html body #iq280Bar #iq280Tools
+> button[data-mode]:hover {
+    background:#35445a88!important;
+    border-color:#9fbce455!important;
+    transform:translateY(-1px);
+}
+
+html body #iq280Bar #iq280Tools
+> button[data-mode][aria-pressed="true"] {
+    background:linear-gradient(
+        135deg,#51402a,#28251f
+    )!important;
+    border-color:#c49d59!important;
+    color:#ffdb93!important;
+    box-shadow:
+        inset 0 1px 0 #ffffff12,
+        0 3px 10px #0003!important;
+}
+
+html body #iq280Bar #iq280Tools
+> button[data-mode="market"] {
+    display:none!important;
+}
+
+html body #iq280Bar #iq280Tools
+> button[data-mode="calendar"] {
+    display:inline-flex!important;
+    visibility:visible!important;
+}
+
+.iqNavIcon svg {
+    width:15px;
+    height:15px;
+    display:block;
+}
+
+#iqGlassBack {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border:0;
+    background:transparent;
+    color:#a8b9cf;
+    font-size:12px;
+    cursor:pointer;
+    padding:7px 0;
+}
+
+#iqGlassBack[hidden] {
+    display:none!important;
+}
+
+/* APPROVED MARKET TOOLBAR */
+
+html body .dashboard .current-gmp-head,
+html body .dashboard .current-gmp-head.iq161-head {
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex-wrap:wrap!important;
+    gap:12px!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    min-height:0!important;
+    height:auto!important;
+    padding:13px 15px!important;
+    margin:0!important;
+    background:linear-gradient(
+        120deg,#1c2b3dcc,#151e2be8
+    )!important;
+    border-bottom:1px solid #35465c!important;
+    backdrop-filter:blur(12px);
+}
+
+html body .dashboard .current-gmp-head
+.current-gmp-title-area {
+    display:flex!important;
+    flex:0 1 auto!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    gap:10px!important;
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    position:static!important;
+    transform:none!important;
+    text-align:left!important;
+}
+
+#iqMarketIdentity {
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    width:auto;
+}
+
+#iqMarketIcon {
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    color:#8dbbff;
+    background:#284057;
+    box-shadow:inset 0 1px 0 #ffffff10;
+}
+
+#iqMarketIcon svg {
+    width:25px;
+    height:25px;
+}
+
+#iqMarketIdentity .card-title {
+    font-size:23px!important;
+    line-height:1.2!important;
+    font-weight:750!important;
+    letter-spacing:-.6px!important;
+    text-align:left!important;
+    margin:0!important;
+    padding:0!important;
+    color:#f2f5fa!important;
+}
+
+#iqMarketCount {
+    display:block;
+    color:#aab9cd;
+    font-size:12px;
+    margin-top:4px;
+}
+
+html body .dashboard .current-gmp-head
+.market-filter {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:8px!important;
+    width:auto!important;
+    padding:0!important;
+    margin:0!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+}
+
+html body .dashboard .current-gmp-head
+.market-filter button {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:72px!important;
+    min-height:34px!important;
+    height:auto!important;
+    padding:7px 15px!important;
+    border:1px solid #344459!important;
+    border-radius:9px!important;
+    background:#1b2635!important;
+    font-size:12px!important;
+    font-weight:650!important;
+    text-transform:none!important;
+    transition:background .2s,border-color .2s,transform .2s;
+}
+
+html body #allMarketBtn {
+    color:#f0c779!important;
+}
+
+html body #mainboardMarketBtn {
+    color:#8dbbff!important;
+}
+
+html body #smeMarketBtn {
+    color:#c5a1ff!important;
+}
+
+html body #allMarketBtn.active {
+    background:#3c3020!important;
+    border-color:#eac477!important;
+}
+
+html body #mainboardMarketBtn.active {
+    background:#203c5d!important;
+    border-color:#8dbbff!important;
+}
+
+html body #smeMarketBtn.active {
+    background:#38294e!important;
+    border-color:#c5a1ff!important;
+}
+
+html body .dashboard .market-filter button:hover {
+    transform:translateY(-1px);
+}
+
+html body .dashboard .current-gmp-head
+:is(.iq153-stats,.stats,.section-subtitle) {
+    display:none!important;
+}
+
+/* Actual existing market controls */
+
+html body #iv7MarketToolbar {
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    align-self:center!important;
+    gap:8px!important;
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    flex:0 1 auto!important;
+    margin:0!important;
+    padding:0!important;
+    position:static!important;
+    transform:none!important;
+    background:transparent!important;
+    border:0!important;
+}
+
+html body #iv7MarketToolbar > * {
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    flex:0 1 auto!important;
+}
+
+html body #iv7MarketToolbar
+:is(input,select,button) {
+    min-height:35px!important;
+    border-radius:8px!important;
+    background:#101925!important;
+    border:1px solid #3a4c63!important;
+    color:#d1dcec!important;
+    padding:7px 10px!important;
+    font-size:12px!important;
+    transition:border-color .2s;
+}
+
+html body #iv7MarketToolbar input {
+    width:210px!important;
+    max-width:100%!important;
+}
+
+html body #iv7MarketToolbar input:focus {
+    border-color:#8dbbff!important;
+}
+
+html body #iv7MarketToolbar .iqResetHidden {
+    display:none!important;
+}
+
+/* Table */
+
+html body .dashboard .card:has(#recentTable) {
+    background:var(--iq-glass)!important;
+    border:1px solid var(--iq-line)!important;
+    border-radius:13px!important;
+    box-shadow:0 8px 25px #0002!important;
+    overflow:hidden;
+}
+
+html body #recentTable tr {
+    transition:background .18s;
+}
+
+html body #recentTable td {
+    padding-top:7px!important;
+    padding-bottom:7px!important;
+    font-variant-numeric:tabular-nums;
+}
+
+html body #recentTable tr:hover {
+    background:#26374b!important;
+}
+
+html body #recentTable .company-link {
+    font-weight:600!important;
+    letter-spacing:-.1px!important;
+}
+
+html body #recentTable .iq280AskCompany {
+    display:inline-flex!important;
+    background:#eac4770d!important;
+    border:1px solid #a5874d66!important;
+    color:#eac477!important;
+    padding:3px 6px!important;
+    font-size:10px!important;
+    transition:background .2s,color .2s;
+}
+
+/* Historical and other workspaces */
+
+html body #iv7HistoricalExplorer,
+html body [data-iv8-workspace]:not(.iv8-workspace-hidden):not(.stats) {
+    border-color:var(--iq-line);
+}
+
+html body #iv7HistoricalExplorer {
+    background:var(--iq-glass)!important;
+    border-radius:13px!important;
+    backdrop-filter:blur(12px);
+}
+
+.iqHistoryAI {
+    background:linear-gradient(
+        120deg,#302b24,#1a2432
+    )!important;
+    border-color:#a5874d88!important;
+    border-radius:11px!important;
+}
+
+.iqGlassEnter {
+    animation:iqWorkspaceEnter .28s ease-out;
+}
+
+@keyframes iqWorkspaceEnter {
+    from {opacity:.5;transform:translateY(5px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+html body #quantAiPanel {
+    backdrop-filter:blur(18px);
+    background:#121b28f5!important;
+}
+
+html body #quantAiPanel .qa-message {
+    animation:iqWorkspaceEnter .2s ease-out;
+}
+
+/* Mobile */
+
+@media(max-width:767px) {
+
+    html body #brandHome .logo {
+        width:38px!important;
+        height:38px!important;
+    }
+
+    html body #brandHome .brand-name {
+        font-size:20px!important;
+    }
+
+    html body #brandHome .brand-sub {
+        font-size:9px!important;
+    }
+
+    html body #iq280Bar {
+        padding:9px!important;
+        border-radius:12px!important;
+        backdrop-filter:none;
+    }
+
+    html body .iqSignatureName {
+        font-size:17px!important;
+    }
+
+    html body #iq280Bar #iq280Tools {
+        flex-wrap:nowrap!important;
+        overflow-x:auto!important;
+        scrollbar-width:thin;
+        padding-bottom:3px!important;
+    }
+
+    html body #iq280Bar #iq280Tools
+    > button[data-mode] {
+        font-size:10px!important;
+        padding:6px 9px!important;
+        min-height:30px!important;
+    }
+
+    html body .dashboard .current-gmp-head,
+    html body .dashboard .current-gmp-head.iq161-head {
+        padding:9px!important;
+        gap:8px!important;
+        backdrop-filter:none;
+    }
+
+    #iqMarketIcon {
+        width:34px;
+        height:34px;
+        flex-basis:34px;
+    }
+
+    #iqMarketIcon svg {
+        width:20px;
+        height:20px;
+    }
+
+    #iqMarketIdentity .card-title {
+        font-size:18px!important;
+    }
+
+    #iqMarketCount {
+        font-size:10px;
+    }
+
+    html body .dashboard .current-gmp-head
+    .market-filter button {
+        min-height:30px!important;
+        min-width:60px!important;
+        padding:5px 10px!important;
+        font-size:11px!important;
+    }
+
+    html body #iv7MarketToolbar {
+        justify-content:flex-start!important;
+        width:100%!important;
+        gap:5px!important;
+    }
+
+    html body #iv7MarketToolbar input {
+        width:145px!important;
+    }
+
+    html body #iv7MarketToolbar
+    :is(input,select,button) {
+        min-height:30px!important;
+        font-size:11px!important;
+    }
+
+    html body #recentTable td {
+        padding-top:6px!important;
+        padding-bottom:6px!important;
+    }
+
+    html body #recentTable .iq280AskCompany {
+        font-size:9px!important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    body:before,
+    #iq280Bar:before,
+    .iqSignatureOrb,
+    .iqSignatureOrb:after,
+    .iqGlassEnter,
+    #quantAiPanel .qa-message {
+        animation:none!important;
+    }
+
+    #iq280Bar *,
+    .current-gmp-head * {
+        transition:none!important;
+    }
+}
+
+</style>
+<style id="iqFinalLayout">
+
+/* =========================================
+   IPO QUANT - FINAL LAYOUT SYSTEM
+   ========================================= */
+
+:root {
+    --iq-final-gold:#f1c879;
+    --iq-final-blue:#8dbbff;
+    --iq-final-purple:#c5a1ff;
+    --iq-final-text:#f0f4fa;
+    --iq-final-muted:#9caec4;
+}
+
+/* Ambient glass background */
+
+html body {
+    background:
+        radial-gradient(ellipse at 8% 0%,#253d5c55,transparent 48%),
+        radial-gradient(ellipse at 96% 20%,#40335440,transparent 45%),
+        #0b1018!important;
+    background-attachment:fixed!important;
+}
+
+/* Quant AI */
+
+html body #iq280Bar {
+    background:linear-gradient(
+        115deg,
+        rgba(48,43,34,.82),
+        rgba(30,42,60,.82) 55%,
+        rgba(21,29,42,.94)
+    )!important;
+    border:1px solid #ad8d565e!important;
+    border-radius:16px!important;
+    box-shadow:
+        inset 0 1px 0 #ffffff15,
+        0 12px 35px #0003!important;
+    padding:12px 14px!important;
+    margin-bottom:14px!important;
+}
+
+html body #iq280Identity {
+    gap:12px!important;
+}
+
+html body .iqSignatureName {
+    font-size:23px!important;
+    font-weight:750!important;
+    letter-spacing:-.5px!important;
+}
+
+html body .iqSignatureSubtitle {
+    font-size:12px!important;
+}
+
+html body .iqSignatureLanguage {
+    font-size:11px!important;
+    color:#bdcbe0!important;
+}
+
+html body .iqSignatureOrb {
+    width:40px!important;
+    height:40px!important;
+    flex-basis:40px!important;
+    background:radial-gradient(circle,#65512d,#272b35)!important;
+    box-shadow:0 0 24px #eac47730!important;
+}
+
+html body #iq280Form {
+    border-radius:12px!important;
+    background:#0c1420c9!important;
+    border:1px solid #91a7c536!important;
+    padding:6px!important;
+}
+
+html body #iq280Prompt {
+    font-size:15px!important;
+    min-height:38px!important;
+}
+
+html body #iq280Form button {
+    min-width:126px!important;
+    height:38px!important;
+    border-radius:9px!important;
+    font-size:13px!important;
+}
+
+/* Navigation */
+
+html body #iq280Bar #iq280Tools {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:9px!important;
+    padding-top:10px!important;
+}
+
+html body #iq280Bar #iq280Tools
+> button.iqFinalNav {
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    position:relative!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:35px!important;
+    padding:8px 15px!important;
+    margin:0!important;
+    border:1px solid #ffffff18!important;
+    border-radius:9px!important;
+    background:#ffffff08!important;
+    color:#c0cde0!important;
+    font-size:13px!important;
+    font-weight:550!important;
+    gap:8px!important;
+    cursor:pointer!important;
+    transition:
+        background .2s,
+        transform .2s,
+        border-color .2s,
+        box-shadow .2s!important;
+}
+
+html body #iq280Bar #iq280Tools
+> button.iqFinalNav:hover {
+    background:#ffffff15!important;
+    transform:translateY(-2px);
+    border-color:#b9cbe34d!important;
+}
+
+html body #iq280Bar #iq280Tools
+> button.iqFinalNav.iqFinalSelected {
+    background:#352c20!important;
+    border-color:#cba463!important;
+    color:#ffda92!important;
+    box-shadow:
+        inset 0 1px 0 #ffffff10,
+        0 3px 12px #0003!important;
+}
+
+html body #iq280Tools
+> button[data-mode="market"] {
+    display:none!important;
+}
+
+.iqFinalNav svg {
+    width:16px;
+    height:16px;
+    flex:0 0 16px;
+    color:#eac477;
+}
+
+/* Approved market toolbar */
+
+html body .iqFinalMarketHead {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    justify-items:start!important;
+    justify-content:stretch!important;
+    align-content:start!important;
+    gap:9px 16px!important;
+    width:100%!important;
+    max-width:none!important;
+    min-height:0!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    padding:13px 16px!important;
+    margin:0!important;
+    background:linear-gradient(
+        110deg,#1d3045,#182332 55%,#151e2b
+    )!important;
+    border-bottom:1px solid #43546b66!important;
+    border-radius:12px 12px 0 0!important;
+}
+
+html body .iqFinalMarketHead > .iqFinalIdentity {
+    display:flex!important;
+    grid-column:1/-1!important;
+    grid-row:1!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    justify-self:start!important;
+    gap:11px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    position:static!important;
+    transform:none!important;
+    text-align:left!important;
+}
+
+html body .iqFinalMarketIcon {
+    display:grid!important;
+    place-items:center!important;
+    width:43px!important;
+    height:43px!important;
+    flex:0 0 43px!important;
+    background:#29435b!important;
+    color:#8dbbff!important;
+    border-radius:11px!important;
+}
+
+.iqFinalMarketIcon svg {
+    width:25px;
+    height:25px;
+}
+
+html body .iqFinalMarketTitle {
+    display:block!important;
+    font-size:24px!important;
+    line-height:1.15!important;
+    font-weight:750!important;
+    letter-spacing:-.6px!important;
+    color:#f3f5fa!important;
+    margin:0!important;
+    padding:0!important;
+    text-align:left!important;
+}
+
+html body .iqFinalMarketCount {
+    display:block!important;
+    font-size:12px!important;
+    font-weight:400!important;
+    color:#b5c2d5!important;
+    margin-top:4px!important;
+}
+
+/* Real existing category buttons */
+
+html body .iqFinalMarketHead > .iqFinalCategories {
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:2!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    justify-self:start!important;
+    flex-wrap:wrap!important;
+    gap:9px!important;
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    padding:0!important;
+    margin:0!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    position:static!important;
+    transform:none!important;
+}
+
+html body .iqFinalCategories > button {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:76px!important;
+    min-height:38px!important;
+    height:auto!important;
+    padding:8px 18px!important;
+    margin:0!important;
+    border:1px solid #394b61!important;
+    border-radius:10px!important;
+    background:#1c2838!important;
+    font-size:14px!important;
+    font-weight:650!important;
+    text-transform:none!important;
+    letter-spacing:0!important;
+    transition:background .2s,transform .2s!important;
+}
+
+html body .iqFinalCategories > button.iqCategoryAll {
+    color:#f1c879!important;
+}
+
+html body .iqFinalCategories > button.iqCategoryMain {
+    color:#8dbbff!important;
+}
+
+html body .iqFinalCategories > button.iqCategorySME {
+    color:#c5a1ff!important;
+}
+
+html body .iqFinalCategories > button.iqCategoryAll:is(
+    .active,.selected,[aria-pressed="true"]
+) {
+    background:#3b3021!important;
+    border-color:#eac477!important;
+}
+
+html body .iqFinalCategories > button.iqCategoryMain:is(
+    .active,.selected,[aria-pressed="true"]
+) {
+    background:#203b5b!important;
+    border-color:#8dbbff!important;
+}
+
+html body .iqFinalCategories > button.iqCategorySME:is(
+    .active,.selected,[aria-pressed="true"]
+) {
+    background:#38294e!important;
+    border-color:#c5a1ff!important;
+}
+
+html body .iqFinalCategories > button:hover {
+    transform:translateY(-1px);
+}
+
+/* Search and status controls */
+
+html body .iqFinalMarketHead > #iv7MarketToolbar {
+    display:flex!important;
+    grid-column:2!important;
+    grid-row:2!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    justify-self:end!important;
+    align-self:center!important;
+    gap:7px!important;
+    width:auto!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    background:transparent!important;
+    border:0!important;
+    position:static!important;
+    transform:none!important;
+}
+
+html body #iv7MarketToolbar
+.iqFinalControlGroup {
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    gap:7px!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+}
+
+html body .iqFinalMarketHead #iv7MarketToolbar input {
+    width:220px!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:36px!important;
+    padding:7px 11px!important;
+    border-radius:8px!important;
+    font-size:12px!important;
+    background:#101a28!important;
+}
+
+html body .iqFinalMarketHead #iv7MarketToolbar
+:is(select,button) {
+    width:auto!important;
+    height:36px!important;
+    min-height:36px!important;
+    padding:7px 11px!important;
+    border-radius:8px!important;
+    font-size:12px!important;
+}
+
+html body .iqFinalDuplicateCount,
+html body .iqFinalMarketHead .iqResetHidden,
+html body .iqFinalMarketHead .iqFinalOldIdentity,
+html body .iqFinalMarketHead .iqFinalOldStats {
+    display:none!important;
+}
+
+/* Compact company rows */
+
+html body table.iqFinalTable {
+    border-collapse:collapse!important;
+    border-spacing:0!important;
+}
+
+html body table.iqFinalTable tbody tr {
+    height:auto!important;
+    min-height:0!important;
+    transition:background .18s!important;
+}
+
+html body table.iqFinalTable tbody td {
+    height:auto!important;
+    min-height:0!important;
+    padding-top:7px!important;
+    padding-bottom:7px!important;
+    vertical-align:middle!important;
+    border-bottom:1px solid #283344!important;
+    font-variant-numeric:tabular-nums;
+}
+
+html body table.iqFinalTable tbody tr:hover td {
+    background:#233348!important;
+}
+
+html body .iqFinalCompanyLine {
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:5px!important;
+    margin:0!important;
+    padding:0!important;
+    min-height:0!important;
+}
+
+html body .iqFinalCompanyLine .company-link {
+    display:inline!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:0!important;
+    margin:0!important;
+    font-size:13px!important;
+    font-weight:600!important;
+    line-height:1.35!important;
+}
+
+html body .iqFinalCompanyLine .iq280AskCompany {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    height:auto!important;
+    min-width:0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:2px 5px!important;
+    border-radius:5px!important;
+    border:1px solid #a5874d55!important;
+    background:#eac4770c!important;
+    color:#eac477!important;
+    font-size:10px!important;
+    font-weight:500!important;
+    line-height:1.3!important;
+    white-space:nowrap!important;
+}
+
+html body .iqFinalCompanyLine .iq280AskCompany:hover {
+    background:#eac477!important;
+    color:#111720!important;
+}
+
+html body table.iqFinalTable
+.current-gmp-badges {
+    margin-top:3px!important;
+    gap:4px!important;
+}
+
+/* Mobile */
+
+@media(max-width:767px) {
+
+    html body #iq280Bar {
+        padding:9px!important;
+        border-radius:12px!important;
+    }
+
+    html body .iqSignatureName {
+        font-size:18px!important;
+    }
+
+    html body .iqSignatureSubtitle,
+    html body .iqSignatureLanguage {
+        font-size:9px!important;
+    }
+
+    html body .iqSignatureOrb {
+        width:31px!important;
+        height:31px!important;
+        flex-basis:31px!important;
+    }
+
+    html body #iq280Prompt {
+        font-size:12px!important;
+    }
+
+    html body #iq280Form button {
+        min-width:70px!important;
+        font-size:11px!important;
+    }
+
+    html body #iq280Bar #iq280Tools {
+        flex-wrap:wrap!important;
+        gap:5px!important;
+    }
+
+    html body #iq280Bar #iq280Tools
+    > button.iqFinalNav {
+        min-height:30px!important;
+        padding:6px 9px!important;
+        font-size:10px!important;
+        gap:4px!important;
+    }
+
+    html body .iqFinalMarketHead {
+        grid-template-columns:minmax(0,1fr)!important;
+        grid-template-rows:auto auto auto!important;
+        padding:10px!important;
+        gap:8px!important;
+    }
+
+    html body .iqFinalMarketTitle {
+        font-size:19px!important;
+    }
+
+    html body .iqFinalMarketCount {
+        font-size:10px!important;
+    }
+
+    html body .iqFinalMarketIcon {
+        width:35px!important;
+        height:35px!important;
+        flex-basis:35px!important;
+    }
+
+    html body .iqFinalCategories > button {
+        font-size:12px!important;
+        min-height:32px!important;
+        min-width:60px!important;
+        padding:6px 12px!important;
+    }
+
+    html body .iqFinalMarketHead > #iv7MarketToolbar {
+        grid-column:1!important;
+        grid-row:3!important;
+        justify-content:flex-start!important;
+        justify-self:start!important;
+        width:100%!important;
+    }
+
+    html body .iqFinalMarketHead
+    #iv7MarketToolbar input {
+        width:140px!important;
+        font-size:11px!important;
+    }
+
+    html body .iqFinalCompanyLine .company-link {
+        font-size:11px!important;
+    }
+
+    html body .iqFinalCompanyLine .iq280AskCompany {
+        font-size:9px!important;
+    }
+
+    html body table.iqFinalTable tbody td {
+        padding-top:6px!important;
+        padding-bottom:6px!important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html body #iq280Bar *,
+    html body .iqFinalMarketHead *,
+    html body .iqFinalTable * {
+        animation:none!important;
+        transition:none!important;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -489,7 +1707,7 @@
 <section class="hero">
 
   <div class="eyebrow">
-    Live GMP · Subscription · Dates · Analytics
+    Live GMP Â· Subscription Â· Dates Â· Analytics
   </div>
 
   <h1>Know the IPO<br>before the listing.</h1>
@@ -504,7 +1722,7 @@
       <input
         type="text"
         id="companyInput"
-        placeholder="Search IPO — e.g. ESDS"
+        placeholder="Search IPO â€” e.g. ESDS"
         autocomplete="off"
         aria-autocomplete="list"
         aria-controls="searchSuggestions"
@@ -519,7 +1737,7 @@
   </div>
 
   <p class="hint">
-    Live scraping may take around 20–25 seconds.
+    Live scraping may take around 20â€“25 seconds.
   </p>
 
 </section>
@@ -527,7 +1745,7 @@
 
 <div class="status" id="statusBox">
   <span class="spinner"></span>
-  <span>Fetching live IPO data…</span>
+  <span>Fetching live IPO dataâ€¦</span>
 </div>
 
 <div class="error" id="errorBox"></div>
@@ -622,7 +1840,7 @@
       </div>
       <div class="cache-freshness" id="cacheFreshness" aria-live="polite">
         <span class="cache-freshness-dot"></span>
-        <span>Checking data freshness…</span>
+        <span>Checking data freshnessâ€¦</span>
       </div>
     </div>
   </div>
@@ -632,25 +1850,25 @@
 
     <div class="stat">
       <div class="stat-label">Open</div>
-      <div class="stat-value" id="openCount">—</div>
+      <div class="stat-value" id="openCount">â€”</div>
 
     </div>
 
     <div class="stat">
       <div class="stat-label">Upcoming</div>
-      <div class="stat-value" id="upcomingCount">—</div>
+      <div class="stat-value" id="upcomingCount">â€”</div>
 
     </div>
 
     <div class="stat">
       <div class="stat-label">Closing Soon</div>
-      <div class="stat-value" id="closingCount">—</div>
+      <div class="stat-value" id="closingCount">â€”</div>
 
     </div>
 
     <div class="stat">
       <div class="stat-label">Closed</div>
-      <div class="stat-value" id="closedCount">—</div>
+      <div class="stat-value" id="closedCount">â€”</div>
 
     </div>
 
@@ -690,10 +1908,10 @@
             <th>GMP</th>
             <th>RATING</th>
             <th>SUB</th>
-            <th>PRICE (₹)</th>
+            <th>PRICE (â‚¹)</th>
             <th>IPO SIZE</th>
             <th>LOT</th>
-            <th>OPEN → CLOSE</th>
+            <th>OPEN â†’ CLOSE</th>
             <th>ALLOTMENT DATE</th>
             <th>LISTING</th>
             <th>LAST UPDATED</th>
@@ -718,12 +1936,12 @@
     <div class="card">
 
       <div class="card-head">
-        <div class="card-title">🔥 GMP Leaders</div>
+        <div class="card-title">ðŸ”¥ GMP Leaders</div>
         <div class="card-tag">Top 5</div>
       </div>
 
       <div class="card-body" id="leadersBox">
-        <div class="empty">Loading…</div>
+        <div class="empty">Loadingâ€¦</div>
       </div>
 
     </div>
@@ -732,12 +1950,12 @@
     <div class="card">
 
       <div class="card-head">
-        <div class="card-title">📉 Lowest GMP</div>
+        <div class="card-title">ðŸ“‰ Lowest GMP</div>
         <div class="card-tag">Bottom 5</div>
       </div>
 
       <div class="card-body" id="losersBox">
-        <div class="empty">Loading…</div>
+        <div class="empty">Loadingâ€¦</div>
       </div>
 
     </div>
@@ -751,47 +1969,47 @@
   <div class="weekly-gmp" id="weeklyGmpSection">
     <div class="weekly-head">
       <div>
-        <h3 class="weekly-title">📊 GMP Intelligence — This Week</h3>
+        <h3 class="weekly-title">ðŸ“Š GMP Intelligence â€” This Week</h3>
         <div class="weekly-subtitle">Current weekly leaders, losers and the biggest GMP moves from Monday to today.</div>
       </div>
-      <div class="weekly-period" id="weeklyPeriod">Loading…</div>
+      <div class="weekly-period" id="weeklyPeriod">Loadingâ€¦</div>
     </div>
 
     <div class="weekly-kpis">
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Average Grey Market Premium</div>
-        <div class="weekly-kpi-value" id="weeklyAverage">—</div>
+        <div class="weekly-kpi-value" id="weeklyAverage">â€”</div>
         <div class="weekly-kpi-note">Latest weekly GMP per IPO</div>
       </div>
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Median Grey Market Premium</div>
-        <div class="weekly-kpi-value" id="weeklyMedian">—</div>
+        <div class="weekly-kpi-value" id="weeklyMedian">â€”</div>
         <div class="weekly-kpi-note">Equal weight per IPO</div>
       </div>
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Highest Observed</div>
-        <div class="weekly-kpi-value" id="weeklyHigh">—</div>
-        <div class="weekly-kpi-note" id="weeklyHighNote">—</div>
+        <div class="weekly-kpi-value" id="weeklyHigh">â€”</div>
+        <div class="weekly-kpi-note" id="weeklyHighNote">â€”</div>
       </div>
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Lowest Observed</div>
-        <div class="weekly-kpi-value" id="weeklyLow">—</div>
-        <div class="weekly-kpi-note" id="weeklyLowNote">—</div>
+        <div class="weekly-kpi-value" id="weeklyLow">â€”</div>
+        <div class="weekly-kpi-note" id="weeklyLowNote">â€”</div>
       </div>
     </div>
 
     <div class="weekly-breadth" id="weeklyBreadth">
       <div class="weekly-breadth-item">
         <span class="weekly-breadth-label">Rising</span>
-        <strong id="weeklyRising">—</strong>
+        <strong id="weeklyRising">â€”</strong>
       </div>
       <div class="weekly-breadth-item">
         <span class="weekly-breadth-label">Falling</span>
-        <strong id="weeklyFalling">—</strong>
+        <strong id="weeklyFalling">â€”</strong>
       </div>
       <div class="weekly-breadth-item">
         <span class="weekly-breadth-label">Unchanged</span>
-        <strong id="weeklyUnchanged">—</strong>
+        <strong id="weeklyUnchanged">â€”</strong>
       </div>
       <div class="weekly-breadth-item">
         <span class="weekly-breadth-label">Insufficient Data</span>
@@ -800,48 +2018,48 @@
 
       <div class="weekly-breadth-item">
         <span class="weekly-breadth-label">Weekly snapshots</span>
-        <strong id="weeklySnapshots">—</strong>
+        <strong id="weeklySnapshots">â€”</strong>
       </div>
     </div>
 
     <div class="weekly-grid">
       <div class="weekly-panel">
         <div class="weekly-panel-head">
-          <div class="weekly-panel-title">🔥 Best GMP</div>
+          <div class="weekly-panel-title">ðŸ”¥ Best GMP</div>
           <div class="weekly-panel-tag">Latest weekly snapshot</div>
         </div>
         <div class="weekly-list" id="weeklyLeaders">
-          <div class="weekly-empty">Loading…</div>
+          <div class="weekly-empty">Loadingâ€¦</div>
         </div>
       </div>
 
       <div class="weekly-panel">
         <div class="weekly-panel-head">
-          <div class="weekly-panel-title">📉 Worst GMP</div>
+          <div class="weekly-panel-title">ðŸ“‰ Worst GMP</div>
           <div class="weekly-panel-tag">Latest weekly snapshot</div>
         </div>
         <div class="weekly-list" id="weeklyLosers">
-          <div class="weekly-empty">Loading…</div>
+          <div class="weekly-empty">Loadingâ€¦</div>
         </div>
       </div>
 
       <div class="weekly-panel">
         <div class="weekly-panel-head">
-          <div class="weekly-panel-title">🚀 Biggest GMP Rise</div>
-          <div class="weekly-panel-tag">First → latest this week</div>
+          <div class="weekly-panel-title">ðŸš€ Biggest GMP Rise</div>
+          <div class="weekly-panel-tag">First â†’ latest this week</div>
         </div>
         <div class="weekly-list" id="weeklyMoversUp">
-          <div class="weekly-empty">Loading…</div>
+          <div class="weekly-empty">Loadingâ€¦</div>
         </div>
       </div>
 
       <div class="weekly-panel">
         <div class="weekly-panel-head">
-          <div class="weekly-panel-title">⚠️ Biggest GMP Fall</div>
-          <div class="weekly-panel-tag">First → latest this week</div>
+          <div class="weekly-panel-title">âš ï¸ Biggest GMP Fall</div>
+          <div class="weekly-panel-tag">First â†’ latest this week</div>
         </div>
         <div class="weekly-list" id="weeklyMoversDown">
-          <div class="weekly-empty">Loading…</div>
+          <div class="weekly-empty">Loadingâ€¦</div>
         </div>
       </div>
     </div>
@@ -850,15 +2068,15 @@
       <div class="weekly-observed-card">
         <div class="weekly-observed-label">Week high</div>
         <div class="weekly-observed-main">
-          <div class="weekly-observed-company" id="weeklyHighCompany">—</div>
-          <div class="weekly-observed-value" id="weeklyHighObserved">—</div>
+          <div class="weekly-observed-company" id="weeklyHighCompany">â€”</div>
+          <div class="weekly-observed-value" id="weeklyHighObserved">â€”</div>
         </div>
       </div>
       <div class="weekly-observed-card">
         <div class="weekly-observed-label">Week low</div>
         <div class="weekly-observed-main">
-          <div class="weekly-observed-company" id="weeklyLowCompany">—</div>
-          <div class="weekly-observed-value" id="weeklyLowObserved">—</div>
+          <div class="weekly-observed-company" id="weeklyLowCompany">â€”</div>
+          <div class="weekly-observed-value" id="weeklyLowObserved">â€”</div>
         </div>
       </div>
     </div>
@@ -871,39 +2089,39 @@
   <div class="subscription-intel" id="subscriptionIntelSection">
     <div class="subscription-intel-head">
       <div>
-        <div class="subscription-intel-title">📈 Subscription Intelligence — This Week</div>
+        <div class="subscription-intel-title">ðŸ“ˆ Subscription Intelligence â€” This Week</div>
         <div class="subscription-intel-subtitle">Overall subscription leaders, market demand breadth and the strongest changes captured in this week's snapshots.</div>
       </div>
-      <div class="weekly-period" id="subscriptionAvailable">Loading…</div>
+      <div class="weekly-period" id="subscriptionAvailable">Loadingâ€¦</div>
     </div>
     <div class="weekly-kpis subscription-kpis">
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Average Subscription</div>
-        <div class="weekly-kpi-value" id="subscriptionAverage">—</div>
+        <div class="weekly-kpi-value" id="subscriptionAverage">â€”</div>
         <div class="weekly-kpi-note">Across IPOs with usable data</div>
       </div>
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Median Subscription</div>
-        <div class="weekly-kpi-value" id="subscriptionMedian">—</div>
+        <div class="weekly-kpi-value" id="subscriptionMedian">â€”</div>
         <div class="weekly-kpi-note">Less affected by extreme demand</div>
       </div>
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Oversubscribed</div>
-        <div class="weekly-kpi-value" id="subscriptionAbove1">—</div>
-        <div class="weekly-kpi-note">Subscription ≥ 1x</div>
+        <div class="weekly-kpi-value" id="subscriptionAbove1">â€”</div>
+        <div class="weekly-kpi-note">Subscription â‰¥ 1x</div>
       </div>
       <div class="weekly-kpi">
         <div class="weekly-kpi-label">Overall Investor Demand</div>
-        <div class="weekly-kpi-value" id="subscriptionDemandRead" style="font-size:1.25rem">—</div>
+        <div class="weekly-kpi-value" id="subscriptionDemandRead" style="font-size:1.25rem">â€”</div>
         <div class="weekly-kpi-note" id="subscriptionDemandNote">Market-level read</div>
       </div>
     </div>
 
     <div class="subscription-intel-grid">
-      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">🔥 Highest Subscription</div><div class="weekly-panel-tag">Latest</div></div><div class="weekly-list" id="subscriptionLeaders"><div class="weekly-empty">Loading…</div></div></div>
-      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">📉 Lowest Subscription</div><div class="weekly-panel-tag">Latest</div></div><div class="weekly-list" id="subscriptionLosers"><div class="weekly-empty">Loading…</div></div></div>
-      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">🚀 Biggest Demand Rise</div><div class="weekly-panel-tag">First → latest</div></div><div class="weekly-list" id="subscriptionRisers"><div class="weekly-empty">Loading…</div></div></div>
-      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">⚠️ Biggest Demand Fall</div><div class="weekly-panel-tag">First → latest</div></div><div class="weekly-list" id="subscriptionFalls"><div class="weekly-empty">Loading…</div></div></div>
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">ðŸ”¥ Highest Subscription</div><div class="weekly-panel-tag">Latest</div></div><div class="weekly-list" id="subscriptionLeaders"><div class="weekly-empty">Loadingâ€¦</div></div></div>
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">ðŸ“‰ Lowest Subscription</div><div class="weekly-panel-tag">Latest</div></div><div class="weekly-list" id="subscriptionLosers"><div class="weekly-empty">Loadingâ€¦</div></div></div>
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">ðŸš€ Biggest Demand Rise</div><div class="weekly-panel-tag">First â†’ latest</div></div><div class="weekly-list" id="subscriptionRisers"><div class="weekly-empty">Loadingâ€¦</div></div></div>
+      <div class="subscription-intel-panel"><div class="weekly-panel-head"><div class="weekly-panel-title">âš ï¸ Biggest Demand Fall</div><div class="weekly-panel-tag">First â†’ latest</div></div><div class="weekly-list" id="subscriptionFalls"><div class="weekly-empty">Loadingâ€¦</div></div></div>
     </div>
   </div>
 
@@ -950,7 +2168,7 @@
 <script src="/static/js/research-v6.js?v=b083324b2ad9"></script>
 <script src="/static/js/research-tabs.js?v=87ad00172583"></script>
 <script src="/static/js/layout-cleanup.js?v=b00af8ff2a7d"></script>
-<script src="/static/js/historical-explorer.js?v=829519568117"></script>
+<script src="/static/js/historical-explorer.js?v=21e081ce424e"></script>
 <script src="/static/js/watchlist.js?v=1797099501"></script>
 <script src="/static/js/financial-comparison.js?v=856917ea0d1e"></script>
 <script src="/static/js/workspace-navigation.js?v=9e4827ee72b3"></script>
@@ -5224,275 +6442,11 @@ html body.iq315-company-open #resultBox .iv7-navigation{
 </script>
 
 
-<style id="iq218-mobile-fix">
-@media screen and (max-width: 767px) {
 
-    table:has(th:nth-child(5)):has([class*="gmp"]) {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        table-layout: fixed !important;
-        border-collapse: collapse !important;
-    }
 
-    table:has([class*="gmp"]) th:nth-child(1),
-    table:has([class*="gmp"]) td:nth-child(1) {
-        width: 39% !important;
-        text-align: left !important;
-    }
 
-    table:has([class*="gmp"]) th:nth-child(2),
-    table:has([class*="gmp"]) td:nth-child(2) {
-        width: 18% !important;
-        text-align: center !important;
-    }
 
-    table:has([class*="gmp"]) th:nth-child(3),
-    table:has([class*="gmp"]) td:nth-child(3) {
-        width: 12% !important;
-        text-align: center !important;
-    }
 
-    table:has([class*="gmp"]) th:nth-child(4),
-    table:has([class*="gmp"]) td:nth-child(4) {
-        width: 12% !important;
-        text-align: center !important;
-    }
-
-    table:has([class*="gmp"]) th:nth-child(5),
-    table:has([class*="gmp"]) td:nth-child(5) {
-        width: 19% !important;
-        text-align: center !important;
-    }
-
-    table:has([class*="gmp"]) th {
-        padding: 9px 3px !important;
-        font-size: 9px !important;
-        white-space: normal !important;
-    }
-
-    table:has([class*="gmp"]) td {
-        padding: 10px 4px !important;
-        height: auto !important;
-        min-height: 0 !important;
-        vertical-align: middle !important;
-        font-size: 11px !important;
-        box-sizing: border-box !important;
-    }
-
-    table:has([class*="gmp"]) tr {
-        height: auto !important;
-        min-height: 0 !important;
-    }
-
-    table td:first-child [class*="company"] {
-        min-width: 0 !important;
-        max-width: 100% !important;
-    }
-
-    table td:first-child [class*="company-name"] {
-        font-size: 12px !important;
-        line-height: 1.35 !important;
-        white-space: normal !important;
-        overflow-wrap: anywhere !important;
-        text-overflow: clip !important;
-        max-height: none !important;
-    }
-
-    table td:first-child [class*="logo"] {
-        width: 27px !important;
-        height: 27px !important;
-        min-width: 27px !important;
-        max-width: 27px !important;
-        flex: 0 0 27px !important;
-        align-self: flex-start !important;
-        object-fit: contain !important;
-        border-radius: 7px !important;
-        margin-top: 2px !important;
-    }
-
-    table td:first-child [class*="company-cell"] {
-        align-items: flex-start !important;
-        gap: 6px !important;
-        min-width: 0 !important;
-    }
-
-    table td:first-child [class*="badges"],
-    table td:first-child [class*="tags"] {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 3px !important;
-        max-width: 100% !important;
-        overflow: visible !important;
-        white-space: normal !important;
-    }
-
-    table td:first-child [class*="badge"],
-    table td:first-child [class*="tag"] {
-        font-size: 8px !important;
-        padding: 2px 4px !important;
-        line-height: 1.3 !important;
-        white-space: nowrap !important;
-        max-width: 100% !important;
-        text-overflow: clip !important;
-    }
-
-    table td:nth-child(2) [class*="gmp"] {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 3px !important;
-        padding: 4px 2px !important;
-        width: fit-content !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        margin: auto !important;
-        font-size: 10px !important;
-        white-space: nowrap !important;
-        word-break: normal !important;
-        overflow-wrap: normal !important;
-    }
-
-    table td:nth-child(2) [class*="gmp"] span {
-        white-space: nowrap !important;
-        word-break: normal !important;
-        overflow-wrap: normal !important;
-        font-size: 10px !important;
-        max-width: 100% !important;
-        padding: 1px 2px !important;
-    }
-
-    table:has([class*="gmp"]) td:nth-child(3) {
-        font-size: 10px !important;
-        overflow-wrap: anywhere !important;
-        line-height: 1.4 !important;
-    }
-
-    table:has([class*="gmp"]) td:nth-child(5) {
-        font-size: 10px !important;
-        line-height: 1.4 !important;
-        white-space: normal !important;
-    }
-
-    .current-gmp-category-btn {
-        white-space: nowrap !important;
-        font-size: 10px !important;
-        padding: 7px 8px !important;
-    }
-
-    #quantAiLauncher,
-    #quantAiToggle,
-    .qa-launcher,
-    .quant-ai-launcher {
-        right: 8px !important;
-        bottom: calc(74px + env(safe-area-inset-bottom)) !important;
-        max-width: 105px !important;
-        font-size: 11px !important;
-        padding: 9px 12px !important;
-    }
-
-    body {
-        padding-bottom: calc(85px + env(safe-area-inset-bottom)) !important;
-    }
-}
-</style>
-
-<script id="iq218-mobile-layout">
-(function () {
-    const mobile = window.matchMedia("(max-width: 767px)");
-
-    function update() {
-        document.querySelectorAll("table").forEach(table => {
-            const headers = Array.from(table.querySelectorAll("th"))
-                .map(x => x.textContent.trim().toUpperCase());
-
-            if (!headers.some(x => x.includes("GMP")) ||
-                !headers.some(x => x.includes("RATING")) ||
-                !headers.some(x => x.includes("PRICE"))) return;
-
-            table.classList.toggle("iq218-market-table", mobile.matches);
-
-            if (!mobile.matches) return;
-
-            table.querySelectorAll("tbody tr").forEach(tr => {
-                const cell = tr.cells[0];
-                if (!cell) return;
-
-                cell.querySelectorAll("div,span").forEach(el => {
-                    const cls = String(el.className || "");
-
-                    if (/badge|tag/i.test(cls) &&
-                        el.children.length >= 2) {
-                        el.classList.add("iq218-badge-group");
-                    }
-                });
-            });
-        });
-    }
-
-    let queued = false;
-
-    function schedule() {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => {
-            queued = false;
-            update();
-        });
-    }
-
-    function start() {
-        update();
-        new MutationObserver(schedule).observe(document.body, {
-            childList: true,
-            subtree: true
-        });
-        mobile.addEventListener("change", schedule);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", start);
-    } else {
-        start();
-    }
-})();
-</script>
-
-<style id="iq218-final-alignment">
-@media screen and (max-width: 767px) {
-
-    .iq218-market-table {
-        width: 100% !important;
-        min-width: 0 !important;
-        table-layout: fixed !important;
-    }
-
-    .iq218-market-table .iq218-badge-group {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 3px !important;
-        overflow: visible !important;
-        white-space: normal !important;
-    }
-
-    .iq218-market-table td:first-child {
-        overflow: hidden !important;
-    }
-
-    .iq218-market-table td:first-child img {
-        width: 27px !important;
-        height: 27px !important;
-        flex-shrink: 0 !important;
-        align-self: flex-start !important;
-        object-fit: contain !important;
-    }
-
-    .iq218-market-table td:nth-child(2) {
-        white-space: nowrap !important;
-    }
-}
-</style>
 
 
 
@@ -5671,65 +6625,3373 @@ html body.iq315-company-open #resultBox .iv7-navigation{
 </style>
 
 
-<style id="iq220-mobile-plain-gmp">
-@media screen and (max-width:767px) {
 
-    table.iq219-market td:nth-child(2),
-    table.iq218-market-table td:nth-child(2) {
-        text-align: center !important;
-        vertical-align: middle !important;
+
+
+
+
+
+
+
+<style id="iq280-style">
+
+:root {
+    --iq-bg:#0c1017;
+    --iq-surface:#131923;
+    --iq-border:#283240;
+    --iq-gold:#eac477;
+    --iq-text:#edf1f7;
+    --iq-muted:#96a4b7;
+}
+
+html body {
+    background:var(--iq-bg)!important;
+    color:var(--iq-text);
+}
+
+/* BRAND IDENTITY */
+
+html body .wrap > header {
+    padding:12px 0!important;
+    margin-bottom:4px!important;
+    min-height:0!important;
+    align-items:center!important;
+}
+
+html body #brandHome {
+    display:flex!important;
+    align-items:center!important;
+    gap:12px!important;
+}
+
+html body #brandHome .logo {
+    width:46px!important;
+    height:46px!important;
+    border-radius:13px!important;
+    background:linear-gradient(145deg,#f4d795,#d5a64e)!important;
+    color:#15181d!important;
+    font-size:19px!important;
+    font-weight:800!important;
+    box-shadow:0 3px 12px #0003!important;
+}
+
+html body #brandHome .brand-name {
+    font-size:23px!important;
+    font-weight:750!important;
+    letter-spacing:-.65px!important;
+    line-height:1.15!important;
+}
+
+html body #brandHome .brand-sub {
+    font-size:11px!important;
+    font-weight:400!important;
+    color:var(--iq-muted)!important;
+    margin-top:4px!important;
+}
+
+/* QUANT AI SIGNATURE CONSOLE */
+
+html body #iq280Bar {
+    position:relative;
+    isolation:isolate;
+    margin:5px 0 14px!important;
+    padding:12px!important;
+    border:1px solid #6d5937;
+    border-radius:14px;
+    background:
+        radial-gradient(ellipse at 0% 0%,#b58b3515,transparent 55%),
+        #131923;
+    box-shadow:0 8px 24px #0002;
+}
+
+#iq280Bar:before {
+    content:"";
+    position:absolute;
+    top:-1px;
+    left:12%;
+    width:32%;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#f4d795,transparent);
+    animation:iqSignatureLight 7s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes iqSignatureLight {
+    0%,100% {left:8%;opacity:.5}
+    50% {left:58%;opacity:1}
+}
+
+#iq280Identity {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.iqSignatureOrb {
+    position:relative;
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:1px solid #8a7047;
+    background:#28251f;
+    color:var(--iq-gold);
+    font-size:23px;
+}
+
+.iqSignatureOrb:after {
+    content:"";
+    position:absolute;
+    inset:3px;
+    border:1px dashed #eac47788;
+    border-radius:50%;
+    animation:iqOrbRotate 18s linear infinite;
+}
+
+@keyframes iqOrbRotate {
+    to {transform:rotate(360deg)}
+}
+
+.iqSignatureName {
+    font-size:19px;
+    font-weight:700;
+    color:var(--iq-gold);
+    letter-spacing:-.4px;
+    line-height:1.2;
+}
+
+.iqSignatureSubtitle {
+    font-size:11px;
+    color:var(--iq-muted);
+    margin-top:3px;
+}
+
+.iqSignatureLanguage {
+    margin-left:auto;
+    font-size:11px;
+    color:var(--iq-muted);
+    text-align:right;
+}
+
+html body #iq280Form {
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:5px!important;
+    margin:0!important;
+    background:#0c1119!important;
+    border:1px solid #364150!important;
+    border-radius:9px!important;
+}
+
+html body #iq280Form:focus-within {
+    border-color:var(--iq-gold)!important;
+    box-shadow:0 0 0 2px #eac47712!important;
+}
+
+html body #iq280Prompt {
+    flex:1!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:36px!important;
+    background:transparent!important;
+    border:0!important;
+    outline:none!important;
+    box-shadow:none!important;
+    padding:8px 10px!important;
+    color:var(--iq-text)!important;
+    font-size:14px!important;
+    font-weight:400!important;
+}
+
+#iq280Prompt::placeholder {
+    color:#8796aa!important;
+}
+
+html body #iq280Form button {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:8px!important;
+    width:auto!important;
+    min-width:112px!important;
+    height:36px!important;
+    padding:0 14px!important;
+    background:var(--iq-gold)!important;
+    color:#15191f!important;
+    border:0!important;
+    border-radius:7px!important;
+    font-size:12px!important;
+    font-weight:700!important;
+    cursor:pointer;
+}
+
+/* INTEGRATED NAVIGATION */
+
+html body #iq280Tools {
+    display:grid!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    gap:5px!important;
+    padding:8px 0 0!important;
+    margin:0!important;
+    overflow:visible!important;
+}
+
+html body #iq280Tools > button {
+    display:flex!important;
+    visibility:visible!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:7px!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:32px!important;
+    padding:6px 4px!important;
+    margin:0!important;
+    background:transparent!important;
+    color:#aab7c9!important;
+    border:1px solid transparent!important;
+    border-radius:6px!important;
+    font-size:12px!important;
+    font-weight:500!important;
+    white-space:nowrap!important;
+    cursor:pointer;
+}
+
+html body #iq280Tools > button:hover {
+    background:#222b38!important;
+    color:#fff!important;
+}
+
+html body #iq280Tools > button[aria-pressed=true] {
+    background:#242d39!important;
+    border-color:#354150!important;
+    color:#f2f4f8!important;
+}
+
+.iqNavIcon {
+    color:var(--iq-gold);
+    font-size:14px;
+}
+
+#iq280Status {
+    display:block;
+    color:var(--iq-muted);
+    font-size:12px;
+    padding-top:5px;
+}
+
+#iq280Status:empty {
+    display:none;
+}
+
+html body #iv7MainNavigation.iq280LegacyNav,
+html body #quantAiLauncher,
+html body #iq236Launcher {
+    display:none!important;
+}
+
+/* MARKET TOOLBAR */
+
+html body .dashboard .current-gmp-head,
+html body .dashboard .current-gmp-head.iq161-head {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:8px 14px!important;
+    padding:11px 14px!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:0!important;
+    background:var(--iq-surface)!important;
+    border-bottom:1px solid var(--iq-border)!important;
+}
+
+html body .dashboard .current-gmp-head .current-gmp-title-area {
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:12px!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+}
+
+html body .dashboard .current-gmp-head .card-title {
+    font-size:17px!important;
+    font-weight:650!important;
+    letter-spacing:-.4px!important;
+    margin:0!important;
+    white-space:nowrap!important;
+}
+
+html body .dashboard .current-gmp-head .section-subtitle {
+    display:none!important;
+}
+
+html body .dashboard .current-gmp-head
+:is(.market-filter,.current-gmp-category-filter) {
+    display:flex!important;
+    align-items:center!important;
+    gap:3px!important;
+    width:auto!important;
+    min-width:0!important;
+    padding:3px!important;
+    background:#0d121a!important;
+    border:1px solid #283240!important;
+    border-radius:7px!important;
+}
+
+html body .dashboard .current-gmp-head
+:is(.market-filter,.current-gmp-category-filter) button {
+    width:auto!important;
+    min-width:0!important;
+    min-height:26px!important;
+    height:auto!important;
+    padding:5px 10px!important;
+    border:0!important;
+    border-radius:5px!important;
+    background:transparent!important;
+    color:var(--iq-muted)!important;
+    font-size:11px!important;
+    font-weight:550!important;
+}
+
+html body .dashboard .current-gmp-head
+:is(.market-filter,.current-gmp-category-filter) button.active {
+    background:#303b4a!important;
+    color:#f1f4f9!important;
+}
+
+html body .dashboard .current-gmp-head
+:is(.iq153-stats,.stats) {
+    display:none!important;
+}
+
+html body .dashboard .current-gmp-head
+:is(.view-toggle,.iq153-view-toggle) {
+    display:none!important;
+}
+
+html body .dashboard .current-gmp-head #iv7MarketToolbar {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:6px!important;
+    width:auto!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+}
+
+html body .dashboard .current-gmp-head
+:is(input,select) {
+    min-height:30px!important;
+    height:30px!important;
+    padding:4px 8px!important;
+    background:#0e141d!important;
+    border:1px solid #303b4a!important;
+    border-radius:6px!important;
+    color:#c8d1df!important;
+    font-size:11px!important;
+}
+
+html body .dashboard .current-gmp-head
+input:is([type=search],[type=text]) {
+    width:180px!important;
+    max-width:100%!important;
+}
+
+html body .dashboard .current-gmp-head .current-gmp-toolbar:has(.view-toggle) {
+    display:none!important;
+}
+
+/* MARKET TABLE */
+
+html body .dashboard .card:has(#recentTable) {
+    background:var(--iq-surface)!important;
+    border:1px solid var(--iq-border)!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+    margin-top:0!important;
+}
+
+html body .current-gmp-table thead th {
+    background:#1a2330!important;
+    color:#9fadc0!important;
+    font-size:10px!important;
+    font-weight:600!important;
+    letter-spacing:.25px!important;
+    padding-top:11px!important;
+    padding-bottom:11px!important;
+}
+
+html body #recentTable tr {
+    height:auto!important;
+    min-height:0!important;
+    background:#131923!important;
+}
+
+html body #recentTable tr:nth-child(even) {
+    background:#151c26!important;
+}
+
+html body #recentTable tr:hover {
+    background:#202a38!important;
+}
+
+html body #recentTable td {
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+    height:auto!important;
+    min-height:0!important;
+    font-size:12px!important;
+    font-variant-numeric:tabular-nums;
+    border-bottom:1px solid #222c39!important;
+    vertical-align:middle!important;
+}
+
+html body #recentTable .company-link {
+    font-size:13px!important;
+    font-weight:600!important;
+    line-height:1.4!important;
+    letter-spacing:-.15px!important;
+    text-align:left!important;
+    padding:0!important;
+    min-height:0!important;
+    height:auto!important;
+    width:auto!important;
+    display:inline!important;
+}
+
+html body #recentTable .current-gmp-badges {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    gap:4px!important;
+    margin-top:3px!important;
+}
+
+html body #recentTable .current-gmp-badge {
+    font-size:9px!important;
+    padding:1px 4px!important;
+    line-height:1.35!important;
+}
+
+html body #recentTable .gmp-cell,
+html body #recentTable .gmp-cell *,
+html body #recentTable .gmp-pct {
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    font-variant-numeric:tabular-nums;
+}
+
+html body #recentTable .gmp-pct {
+    font-size:10px!important;
+}
+
+html body #recentTable .current-gmp-business {
+    color:var(--iq-muted)!important;
+    font-size:10px!important;
+    line-height:1.3!important;
+}
+
+/* COMPANY-SPECIFIC AI */
+
+html body #recentTable .iq280AskCompany {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:3px!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    min-width:0!important;
+    padding:2px 5px!important;
+    margin:0 0 0 5px!important;
+    background:#eac4770b!important;
+    color:var(--iq-gold)!important;
+    border:1px solid #655536!important;
+    border-radius:4px!important;
+    font-size:9px!important;
+    font-weight:500!important;
+    line-height:1.3!important;
+    white-space:nowrap!important;
+    vertical-align:middle!important;
+    cursor:pointer;
+}
+
+html body #recentTable .iq280AskCompany:hover {
+    background:#eac477!important;
+    color:#10151d!important;
+}
+
+/* CHAT WORKSPACE */
+
+html body #quantAiPanel:not([hidden]) {
+    position:fixed!important;
+    top:12px!important;
+    bottom:12px!important;
+    right:12px!important;
+    left:auto!important;
+    width:min(550px,48vw)!important;
+    height:auto!important;
+    max-height:none!important;
+    z-index:2147483000!important;
+    border-radius:14px!important;
+    background:#111720!important;
+    box-shadow:0 12px 40px #0008!important;
+}
+
+html body #quantAiPanel .qa-message {
+    line-height:1.65!important;
+    font-size:13px!important;
+    overflow-wrap:anywhere!important;
+}
+
+html body #quantAiPanel .qa-message:not(.user) {
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+}
+
+html body #quantAiPanel .qa-tools {
+    gap:5px!important;
+    flex-wrap:wrap!important;
+}
+
+html body #quantAiPanel .qa-messages {
+    min-height:0!important;
+    overflow:auto!important;
+}
+
+/* MOBILE */
+
+@media(max-width:767px) {
+
+    html body #brandHome .logo {
+        width:39px!important;
+        height:39px!important;
+        font-size:16px!important;
     }
 
-    table.iq219-market td:nth-child(2) *,
-    table.iq218-market-table td:nth-child(2) * {
-        background: transparent !important;
-        background-color: transparent !important;
-        background-image: none !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        outline: none !important;
-        min-height: 0 !important;
+    html body #brandHome .brand-name {
+        font-size:20px!important;
     }
 
-    table.iq219-market td:nth-child(2) [class*="gmp"],
-    table.iq218-market-table td:nth-child(2) [class*="gmp"] {
-        padding: 0 !important;
-        gap: 3px !important;
-        font-size: 12px !important;
-        font-weight: 600 !important;
-        line-height: 1.35 !important;
-        white-space: nowrap !important;
+    html body #brandHome .brand-sub {
+        font-size:9px!important;
     }
 
-    table.iq219-market td:nth-child(2) span,
-    table.iq218-market-table td:nth-child(2) span {
-        padding: 0 !important;
-        margin: 0 !important;
-        font-size: 11px !important;
-        line-height: 1.35 !important;
-        white-space: nowrap !important;
+    html body #iq280Bar {
+        margin:5px 6px 9px!important;
+        padding:9px!important;
     }
 
-    table.iq219-market .iq219-name {
-        font-size: 11.5px !important;
-        line-height: 1.35 !important;
+    .iqSignatureName {
+        font-size:16px;
     }
 
-    table.iq219-market .iq219-sector {
-        font-size: 9px !important;
-        line-height: 1.3 !important;
-        color: #969da9 !important;
-        text-transform: uppercase !important;
+    .iqSignatureSubtitle,
+    .iqSignatureLanguage {
+        font-size:9px;
     }
 
-    table.iq219-market tbody td,
-    table.iq218-market-table tbody td {
-        padding-top: 7px !important;
-        padding-bottom: 7px !important;
+    .iqSignatureOrb {
+        width:29px;
+        height:29px;
+        flex-basis:29px;
+    }
+
+    html body #iq280Prompt {
+        font-size:12px!important;
+        padding:5px!important;
+    }
+
+    html body #iq280Form button {
+        min-width:64px!important;
+        font-size:10px!important;
+        padding:0 8px!important;
+    }
+
+    html body #iq280Tools {
+        grid-template-columns:repeat(3,minmax(0,1fr))!important;
+        gap:3px!important;
+    }
+
+    html body #iq280Tools > button {
+        min-height:27px!important;
+        font-size:10px!important;
+        padding:4px 2px!important;
+    }
+
+    html body .dashboard .current-gmp-head,
+    html body .dashboard .current-gmp-head.iq161-head {
+        grid-template-columns:minmax(0,1fr)!important;
+        padding:8px!important;
+        gap:5px!important;
+    }
+
+    html body .dashboard .current-gmp-head .current-gmp-title-area {
+        gap:6px!important;
+        justify-content:space-between!important;
+    }
+
+    html body .dashboard .current-gmp-head .card-title {
+        font-size:14px!important;
+    }
+
+    html body .dashboard .current-gmp-head
+    :is(.market-filter,.current-gmp-category-filter) button {
+        font-size:9px!important;
+        padding:4px 6px!important;
+    }
+
+    html body .dashboard .current-gmp-head #iv7MarketToolbar {
+        justify-content:flex-start!important;
+    }
+
+    html body #recentTable .name-col img,
+    html body #recentTable .name-col [class*=logo],
+    html body #recentTable .name-col [class*=avatar] {
+        display:none!important;
+    }
+
+    html body #recentTable .company-link {
+        font-size:11px!important;
+        white-space:normal!important;
+        overflow-wrap:anywhere!important;
+    }
+
+    html body #recentTable td {
+        padding-top:6px!important;
+        padding-bottom:6px!important;
+        font-size:11px!important;
+    }
+
+    html body #recentTable .current-gmp-badge {
+        font-size:8px!important;
+    }
+
+    html body #recentTable .iq280AskCompany {
+        font-size:8px!important;
+        margin-left:3px!important;
+    }
+
+    html body #quantAiPanel:not([hidden]) {
+        inset:0!important;
+        width:100%!important;
+        border-radius:0!important;
+        padding-bottom:env(safe-area-inset-bottom)!important;
     }
 }
+
+@media(prefers-reduced-motion:reduce) {
+    #iq280Bar:before,
+    .iqSignatureOrb:after {
+        animation:none!important;
+    }
+}
+
+</style>
+<script id="iq280-script">
+
+(()=>{
+    const $ = s => document.querySelector(s);
+
+    function start(){
+
+        const header = $('.wrap > header') || $('.wrap header');
+
+        if(!header || $('#iq280Bar')) return;
+
+        const bar = document.createElement('section');
+
+        bar.id = 'iq280Bar';
+
+        bar.innerHTML = `
+            <div id="iq280Identity">
+                <span class="iqSignatureOrb" aria-hidden="true">&#10022;</span>
+                <div>
+                    <div class="iqSignatureName">Quant AI</div>
+                    <div class="iqSignatureSubtitle">
+                        Every IPO. Deeper understanding.
+                    </div>
+                </div>
+                <div class="iqSignatureLanguage">
+                    Ask in your language
+                </div>
+            </div>
+
+            <form id="iq280Form">
+                <input
+                    id="iq280Prompt"
+                    aria-label="Ask Quant AI"
+                    placeholder="Explore IPOs, financials and companies..."
+                    maxlength="300"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">
+                    Ask Quant <span aria-hidden="true">&#8599;</span>
+                </button>
+            </form>
+
+            <nav id="iq280Tools" aria-label="Research tools">
+                <button type="button" data-mode="market">
+                    <span class="iqNavIcon">&#9638;</span> Markets
+                </button>
+                <button type="button" data-mode="analytics">
+                    <span class="iqNavIcon">&#8767;</span> Market Pulse
+                </button>
+                <button type="button" data-mode="comparison">
+                    <span class="iqNavIcon">&#8644;</span> Compare
+                </button>
+                <button type="button" data-mode="historical">
+                    <span class="iqNavIcon">&#8634;</span> Historical
+                </button>
+                <button type="button" data-mode="research">
+                    <span class="iqNavIcon">&#8981;</span> Deep Research
+                </button>
+                <button type="button" data-mode="calendar">
+                    <span class="iqNavIcon">&#9635;</span> Calendar
+                </button>
+            </nav>
+
+            <small id="iq280Status" role="status"></small>
+        `;
+
+        header.after(bar);
+
+        const input = $('#iq280Prompt');
+        const status = $('#iq280Status');
+
+        function send(question){
+
+            question = String(question || '').trim();
+
+            if(!question) return false;
+
+            if(!window.IPOQuantChat){
+                status.textContent = 'Research assistant is loading.';
+                return false;
+            }
+
+            if(!window.IPOQuantChat.send(question)){
+                status.textContent = 'Please wait for the current answer.';
+                return false;
+            }
+
+            status.textContent = '';
+
+            return true;
+        }
+
+        $('#iq280Form').onsubmit = e => {
+            e.preventDefault();
+
+            if(send(input.value)){
+                input.value = '';
+            }
+        };
+
+        const suggestions = [
+            'Show upcoming IPOs',
+            'Compare two companies',
+            'Explain P/E and ROIC',
+            'Upcoming IPO batao',
+            'Kisi company ke financials samjhao',
+            'Show upcoming allotment dates',
+            'Explain historical listing performance'
+        ];
+
+        let suggestionIndex = 0;
+
+        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+            setInterval(()=>{
+                if(
+                    !document.hidden &&
+                    document.activeElement !== input &&
+                    !input.value
+                ){
+                    suggestionIndex =
+                        (suggestionIndex + 1) % suggestions.length;
+
+                    input.placeholder = suggestions[suggestionIndex];
+                }
+            },4500);
+        }
+
+        bar.querySelectorAll('[data-mode]').forEach(button=>{
+
+            button.onclick = ()=>{
+
+                const mode = button.dataset.mode;
+
+                if(window.IPOVerdictWorkspace?.navigate){
+                    window.IPOVerdictWorkspace.navigate(mode);
+                    status.textContent = '';
+                }else{
+                    status.textContent = 'Research workspace is loading.';
+                    return;
+                }
+
+                bar.querySelectorAll('[data-mode]').forEach(b=>{
+                    b.setAttribute(
+                        'aria-pressed',
+                        String(b === button)
+                    );
+                });
+            };
+        });
+
+        document.addEventListener('click',e=>{
+
+            const button = e.target.closest('.iq280AskCompany');
+
+            if(!button) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const company = button.dataset.company;
+
+            if(company){
+                send('Show financial overview of ' + company);
+            }
+
+        },true);
+
+        function refresh(){
+
+            const nav = $('#iv7MainNavigation');
+
+            if(nav){
+                nav.classList.add('iq280LegacyNav');
+            }
+
+            const mode = document.body.dataset.iqPage || 'market';
+
+            bar.querySelectorAll('[data-mode]').forEach(button=>{
+                button.setAttribute(
+                    'aria-pressed',
+                    String(button.dataset.mode === mode)
+                );
+            });
+
+            document.querySelectorAll(
+                '#recentTable .company-link'
+            ).forEach(link=>{
+
+                const cell = link.closest('td');
+
+                if(!cell) return;
+
+                if(cell.querySelector('.iq280AskCompany')) return;
+
+                const company =
+                    link.dataset.company ||
+                    link.textContent.trim();
+
+                if(!company) return;
+
+                const ask = document.createElement('button');
+
+                ask.type = 'button';
+                ask.className = 'iq280AskCompany';
+                ask.dataset.company = company;
+
+                ask.textContent = '\u2726 Ask AI';
+
+                ask.title = 'Research ' + company + ' with Quant AI';
+
+                ask.setAttribute('aria-label',ask.title);
+
+                link.after(ask);
+            });
+        }
+
+        let pending = false;
+
+        new MutationObserver(()=>{
+
+            if(pending) return;
+
+            pending = true;
+
+            requestAnimationFrame(()=>{
+                pending = false;
+                refresh();
+            });
+
+        }).observe(document.body,{
+            childList:true,
+            subtree:true
+        });
+
+        refresh();
+    }
+
+    if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded',start);
+    }else{
+        start();
+    }
+
+})();
+
+</script>
+
+
+<script id="iqFinalLayout">
+
+(()=>{
+    const $ = (s,r=document)=>r.querySelector(s);
+    const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+
+    const important = (el,key,value)=>{
+        if(el.style.getPropertyValue(key)!==value ||
+           el.style.getPropertyPriority(key)!=='important'){
+            el.style.setProperty(key,value,'important');
+        }
+    };
+
+    const visible = el=>Boolean(
+        el && el.getClientRects().length &&
+        getComputedStyle(el).visibility!=='hidden'
+    );
+
+    const icons = {
+        analytics:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+        comparison:'<path d="M3 7h17l-4-4M21 17H4l4 4"/>',
+        historical:'<path d="M3 3v18h18M7 15l5-5 4 3 5-7"/>',
+        research:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+        calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
+        market:'<path d="M3 20v-6M8 20V10M13 20v-8M18 20V5M3 10l6-6 4 4 8-7"/>'
+    };
+
+    function svg(key){
+        return '<svg viewBox="0 0 24 24" fill="none" '+
+        'stroke="currentColor" stroke-width="1.8" '+
+        'stroke-linecap="round" stroke-linejoin="round" '+
+        'aria-hidden="true">'+icons[key]+'</svg>';
+    }
+
+    const modes = [
+        ['analytics','Market Pulse'],
+        ['comparison','Compare'],
+        ['historical','Historical'],
+        ['research','Deep Research'],
+        ['calendar','Calendar']
+    ];
+
+    const aliases = {
+        markets:'market',
+        ipos:'market',
+        compare:'comparison',
+        history:'historical',
+        'deep-research':'research',
+        'market-pulse':'analytics'
+    };
+
+    function normalize(value){
+        value = String(value||'').toLowerCase().trim();
+        return aliases[value]||value;
+    }
+
+    function legacyButton(mode){
+
+        const nav = $('#iv7MainNavigation');
+
+        if(!nav) return null;
+
+        const names = {
+            market:/^(markets?|ipos)$/i,
+            analytics:/analytics|market pulse/i,
+            comparison:/compare|comparison/i,
+            historical:/historical|history/i,
+            research:/research/i,
+            calendar:/calendar/i
+        };
+
+        return $$('button,a,[role="tab"]',nav).find(b=>
+            normalize(
+                b.dataset.tab ||
+                b.dataset.mode ||
+                b.dataset.page
+            )===mode ||
+            names[mode]?.test(b.textContent.trim())
+        )||null;
+    }
+
+    let requestedMode = '';
+
+    function navigate(mode){
+
+        const legacy = legacyButton(mode);
+
+        try{
+
+            if(legacy){
+                legacy.click();
+            }else if(window.IPOVerdictWorkspace?.navigate){
+                window.IPOVerdictWorkspace.navigate(mode);
+            }else{
+                throw new Error('Workspace navigation unavailable');
+            }
+
+            requestedMode = mode;
+
+            requestAnimationFrame(update);
+
+            setTimeout(update,150);
+
+        }catch(e){
+
+            const status = $('#iq280Status');
+
+            if(status){
+                status.textContent =
+                    'Unable to open this section. '+e.message;
+            }
+
+            console.error('IPO Quant navigation:',e);
+        }
+    }
+
+    function currentMode(){
+
+        const legacy = $('#iv7MainNavigation');
+
+        if(legacy){
+
+            const selected = $(
+                '[aria-current="page"],'+
+                '[aria-selected="true"],'+
+                'button.active,button.selected',
+                legacy
+            );
+
+            if(selected){
+
+                for(const mode of [
+                    'market',...modes.map(x=>x[0])
+                ]){
+                    if(legacyButton(mode)===selected){
+                        return mode;
+                    }
+                }
+            }
+        }
+
+        const workspace = $$('[data-iv8-workspace]')
+            .find(visible);
+
+        if(workspace){
+            return normalize(workspace.dataset.iv8Workspace);
+        }
+
+        return normalize(
+            document.body.dataset.iqPage ||
+            requestedMode ||
+            'market'
+        );
+    }
+
+    function navigation(){
+
+        const tools = $('#iq280Tools');
+
+        if(!tools) return;
+
+        if(!tools.dataset.iqFinalReady){
+
+            tools.replaceChildren();
+
+            for(const [mode,label] of modes){
+
+                const b = document.createElement('button');
+
+                b.type = 'button';
+                b.className = 'iqFinalNav';
+
+                // Separate attribute avoids older navigation CSS.
+                b.dataset.iqFinalMode = mode;
+
+                b.innerHTML =
+                    svg(mode)+'<span>'+label+'</span>';
+
+                b.onclick = ()=>navigate(mode);
+
+                tools.appendChild(b);
+            }
+
+            tools.dataset.iqFinalReady = '1';
+        }
+
+        const active = currentMode();
+
+        for(const b of $$('.iqFinalNav',tools)){
+
+            if(b.hidden) b.hidden = false;
+
+            important(b,'display','inline-flex');
+            important(b,'visibility','visible');
+            important(b,'opacity','1');
+
+            const selected =
+                b.dataset.iqFinalMode===active;
+
+            b.classList.toggle(
+                'iqFinalSelected',selected
+            );
+
+            b.setAttribute(
+                'aria-pressed',String(selected)
+            );
+
+            if(selected){
+                b.setAttribute('aria-current','page');
+            }else{
+                b.removeAttribute('aria-current');
+            }
+        }
+
+        let back = $('#iqGlassBack');
+
+        if(!back){
+
+            back = document.createElement('button');
+            back.type = 'button';
+            back.id = 'iqGlassBack';
+            back.textContent = '\u2190 Back to IPO Market';
+
+            $('#iq280Bar').after(back);
+        }
+
+        back.onclick = ()=>navigate('market');
+        back.hidden = active==='market';
+
+        const brand = $('#brandHome');
+
+        if(brand && !brand.dataset.iqFinalHome){
+
+            brand.addEventListener('click',e=>{
+
+                e.preventDefault();
+                navigate('market');
+
+            });
+
+            brand.dataset.iqFinalHome = '1';
+        }
+    }
+
+    function market(){
+
+        const head = $('.current-gmp-head');
+
+        if(!head) return;
+
+        const toolbar = $('#iv7MarketToolbar');
+
+        if(!head.dataset.iqFinalReady){
+
+            const oldArea = $(
+                '.current-gmp-title-area',head
+            );
+
+            const candidates = $$('button',head);
+
+            const all = candidates.find(b=>
+                /^(all|all ipos)$/i.test(
+                    b.textContent.trim()
+                )
+            );
+
+            const main = candidates.find(b=>
+                /^mainboard$/i.test(
+                    b.textContent.trim()
+                )
+            );
+
+            const sme = candidates.find(b=>
+                /^sme$/i.test(
+                    b.textContent.trim()
+                )
+            );
+
+            if(!all||!main||!sme) return;
+
+            const categories = document.createElement('div');
+            categories.className = 'iqFinalCategories';
+
+            // Move the existing category container where possible.
+            const parent = all.parentElement;
+
+            let categoryNode;
+
+            if(parent.contains(main) &&
+               parent.contains(sme) &&
+               parent!==head &&
+               parent!==oldArea){
+
+                categoryNode = parent;
+                categoryNode.classList.add('iqFinalCategories');
+
+            }else{
+
+                categories.append(all,main,sme);
+                categoryNode = categories;
+            }
+
+            all.classList.add('iqCategoryAll');
+            main.classList.add('iqCategoryMain');
+            sme.classList.add('iqCategorySME');
+
+            all.textContent = 'All IPOs';
+            main.textContent = 'Mainboard';
+            sme.textContent = 'SME';
+
+            const identity = document.createElement('div');
+
+            identity.className = 'iqFinalIdentity';
+
+            identity.innerHTML = `
+                <span class="iqFinalMarketIcon">
+                    ${svg('market')}
+                </span>
+                <div>
+                    <div class="iqFinalMarketTitle">
+                        IPO Market
+                    </div>
+                    <small class="iqFinalMarketCount">
+                        Explore IPO companies
+                    </small>
+                </div>
+            `;
+
+            // Physically reposition the original controls.
+            head.prepend(identity);
+            head.append(categoryNode);
+
+            if(toolbar){
+                head.append(toolbar);
+            }
+
+            if(oldArea && oldArea!==categoryNode){
+                oldArea.classList.add('iqFinalOldIdentity');
+            }
+
+            for(const node of $$(
+                '.iq153-stats,.stats,.view-toggle,.iq153-view-toggle',
+                head
+            )){
+                node.classList.add('iqFinalOldStats');
+            }
+
+            head.classList.add('iqFinalMarketHead');
+            head.dataset.iqFinalReady = '1';
+        }
+
+                const identity = $('.iqFinalIdentity',head);
+        const categories = $('.iqFinalCategories',head);
+        const view = $('.view-toggle,.iq153-view-toggle',head);
+
+        if(!identity || !categories || !toolbar) return;
+
+        head.append(identity,categories);
+
+        if(view){
+            head.append(view);
+            view.classList.remove('iqFinalOldStats');
+        }
+
+        head.append(toolbar);
+
+        function layout(el,rules){
+            if(!el) return;
+            for(const [k,v] of Object.entries(rules)){
+                important(el,k,v);
+            }
+        }
+
+        layout(head,{
+            'display':'flex',
+            'flex-direction':'row',
+            'flex-wrap':'wrap',
+            'align-items':'center',
+            'justify-content':'space-between',
+            'padding':'12px 16px',
+            'gap':'12px',
+            'height':'auto',
+            'min-height':'0',
+            'grid-template-columns':'none'
+        });
+
+        for(const el of [identity,categories,view,toolbar]){
+            layout(el,{
+                'display':'flex',
+                'flex-direction':'row',
+                'align-items':'center',
+                'visibility':'visible',
+                'opacity':'1',
+                'position':'static',
+                'transform':'none',
+                'width':'auto',
+                'height':'auto',
+                'min-height':'0',
+                'margin':'0',
+                'flex':'0 0 auto',
+                'gap':'8px'
+            });
+        }
+
+        layout(identity,{
+            'order':'0',
+            'padding':'0'
+        });
+
+        layout(categories,{
+            'order':'1',
+            'margin':'0 auto'
+        });
+
+        layout(view,{
+            'order':'2'
+        });
+
+        layout(toolbar,{
+            'order':'3',
+            'flex-wrap':'wrap',
+            'justify-content':'flex-end',
+            'padding':'0'
+        });
+
+        head.querySelectorAll('.iqFinalOldIdentity')
+            .forEach(el=>{
+                if(!el.contains(identity) &&
+                   !el.contains(categories) &&
+                   !el.contains(view) &&
+                   !el.contains(toolbar)){
+                    important(el,'display','none');
+                }
+            });
+
+const input = $('input',toolbar);
+        const select = $('select',toolbar);
+
+        const reset = $$('button',toolbar).find(b=>
+            /^reset$/i.test(b.textContent.trim())
+        );
+
+        // Flatten nested toolbar layout without replacing controls.
+        for(const control of [input,select,reset]){
+
+            if(!control) continue;
+
+            let parent = control.parentElement;
+
+            while(parent && parent!==toolbar){
+
+                if(parent.tagName==='LABEL' ||
+                   parent.tagName==='FORM'){
+                    break;
+                }
+
+                parent.classList.add('iqFinalControlGroup');
+                parent = parent.parentElement;
+            }
+        }
+
+        if(reset){
+
+            reset.classList.toggle(
+                'iqResetHidden',
+                !input?.value.trim() &&
+                !(select && select.selectedIndex>0)
+            );
+        }
+
+        const count = $('.iqFinalMarketCount',head);
+
+        const match = toolbar.textContent.match(
+            /(\d+)\s+of\s+(\d+)\s+IPOs?/i
+        );
+
+        if(match && count){
+
+            const label = match[1]===match[2]
+                ? match[2]+' companies to explore'
+                : match[1]+' of '+match[2]+' companies';
+
+            if(count.textContent!==label){
+                count.textContent = label;
+            }
+        }
+
+        // Hide only the duplicate count label.
+        for(const el of $$('span,small,div',toolbar)){
+
+            if(el.children.length) continue;
+
+            if(/^\s*\d+\s+of\s+\d+\s+IPOs?\s*$/i.test(
+                el.textContent
+            )){
+                el.classList.add('iqFinalDuplicateCount');
+            }
+        }
+    
+        // Compact premium market toolbar.
+
+        const groups = [
+            identity,
+            categories,
+            toolbar,
+            view
+        ].filter(Boolean);
+
+        for(const el of groups){
+
+            if(el.parentElement !== head){
+                head.append(el);
+            }
+
+            const rules = {
+                'display':'flex',
+                'flex-direction':'row',
+                'flex-wrap':'nowrap',
+                'align-items':'center',
+                'justify-content':'flex-start',
+                'position':'static',
+                'transform':'none',
+                'width':'auto',
+                'max-width':'none',
+                'min-width':'0px',
+                'height':'auto',
+                'min-height':'0px',
+                'margin':'0px',
+                'gap':'8px',
+                'visibility':'visible',
+                'opacity':'1',
+                'flex':'0 0 auto'
+            };
+
+            for(const [k,v] of Object.entries(rules)){
+                important(el,k,v);
+            }
+        }
+
+        const compactRules = {
+            'display':'flex',
+            'flex-direction':'row',
+            'flex-wrap':'wrap',
+            'align-items':'center',
+            'justify-content':'flex-start',
+            'align-content':'center',
+            'width':'100%',
+            'height':'auto',
+            'min-height':'64px',
+            'padding':'12px 16px',
+            'gap':'16px',
+            'box-sizing':'border-box',
+            'grid-template-columns':'none',
+            'grid-template-rows':'none'
+        };
+
+        for(const [k,v] of Object.entries(compactRules)){
+            important(head,k,v);
+        }
+
+        important(identity,'order','0');
+        important(categories,'order','1');
+        important(toolbar,'order','2');
+        important(toolbar,'flex','1 1 280px');
+
+        if(view){
+            important(view,'order','3');
+        }
+
+        for(const control of [input,select,reset]){
+
+            if(!control) continue;
+
+            let parent = control.parentElement;
+
+            while(parent && parent!==toolbar){
+
+                important(parent,'display','flex');
+                important(parent,'flex-direction','row');
+                important(parent,'width','auto');
+                important(parent,'margin','0px');
+                important(parent,'padding','0px');
+                important(parent,'min-width','0px');
+
+                parent = parent.parentElement;
+            }
+        }
+
+        if(input){
+            important(input,'width','100%');
+            important(input,'min-width','140px');
+            important(input,'max-width','none');
+            important(input,'height','38px');
+            important(input,'flex','1 1 auto');
+
+            if(input.parentElement!==toolbar){
+                important(input.parentElement,'flex','1 1 auto');
+            }
+        }
+
+        if(select){
+            important(select,'width','130px');
+            important(select,'height','38px');
+        }
+
+        important(toolbar,'justify-content','flex-end');
+}
+
+
+    function rows(){
+
+        const recent = $('#recentTable');
+
+        if(!recent) return;
+
+        const table = recent.closest('table') ||
+            $('table',recent);
+
+        if(table){
+            table.classList.add('iqFinalTable');
+        }
+
+        for(const link of $$('.company-link',recent)){
+
+            const cell = link.closest('td');
+
+            if(!cell) continue;
+
+            const ask = $('.iq280AskCompany',cell);
+
+            if(!ask) continue;
+
+            if(link.parentElement.classList.contains(
+                'iqFinalCompanyLine'
+            )) continue;
+
+            const line = document.createElement('div');
+
+            line.className = 'iqFinalCompanyLine';
+
+            link.before(line);
+
+            // Preserve original company and Ask AI click handlers.
+            line.append(link,ask);
+        }
+    }
+
+    function update(){
+
+        navigation();
+        market();
+        rows();
+    }
+
+    let pending = false;
+
+    function schedule(){
+
+        if(pending) return;
+
+        pending = true;
+
+        requestAnimationFrame(()=>{
+
+            pending = false;
+            update();
+        });
+    }
+
+    function start(){
+
+        update();
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                childList:true,
+                subtree:true
+            }
+        );
+
+        new MutationObserver(schedule).observe(
+            document.body,{
+                attributes:true,
+                attributeFilter:['data-iq-page']
+            }
+        );
+
+        document.addEventListener('input',schedule);
+        document.addEventListener('change',schedule);
+        window.addEventListener('resize',schedule);
+
+        console.info('IPO Quant final layout initialized');
+    }
+
+    if(document.readyState==='loading'){
+        document.addEventListener('DOMContentLoaded',start);
+    }else{
+        start();
+    }
+
+})();
+
+</script>
+
+
+<style id="iqUnifiedDesign">
+
+:root {
+    --iq-motion: 220ms;
+    --iq-gold: #eac477;
+    --iq-blue: #8abaff;
+}
+
+/* Market header */
+
+html body .iqFinalMarketHead {
+    background:
+        linear-gradient(
+            115deg,
+            #182331,
+            #131923 65%
+        ) !important;
+    border-bottom: 1px solid #8abaff18 !important;
+}
+
+html body .iqFinalIdentity {
+    white-space: nowrap !important;
+}
+
+html body .iqFinalMarketIcon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    background: linear-gradient(
+        135deg,#29465f,#1b3044
+    ) !important;
+    border-radius: 10px !important;
+    color: #8abaff !important;
+}
+
+html body .iqFinalMarketIcon svg {
+    width: 23px !important;
+    height: 23px !important;
+}
+
+html body .iqFinalMarketTitle {
+    font-size: 21px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+}
+
+html body .iqFinalMarketCount {
+    display: block !important;
+    color: #a9b8cc !important;
+    font-size: 12px !important;
+    margin-top: 4px !important;
+}
+
+html body .iqFinalCategories {
+    background: #0d131c !important;
+    border: 1px solid #ffffff16 !important;
+    border-radius: 9px !important;
+}
+
+html body .iqFinalCategories button {
+    min-height: 34px !important;
+    padding: 6px 14px !important;
+    white-space: nowrap !important;
+    font-weight: 600 !important;
+}
+
+html body .iqFinalCategories button.active,
+html body .iqFinalCategories button[aria-pressed="true"] {
+    background: #eac47724 !important;
+    color: #f4d58c !important;
+    box-shadow: inset 0 1px 0 #eac47730 !important;
+}
+
+html body .iqResetHidden,
+html body .iqFinalDuplicateCount {
+    display: none !important;
+}
+
+/* Search controls */
+
+html body .iqFinalMarketHead #iv7MarketToolbar
+:is(input,select) {
+    background: #101925 !important;
+    border: 1px solid #ffffff18 !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+}
+
+/* Website-wide interactions */
+
+html body button,
+html body input,
+html body select,
+html body a {
+    transition:
+        background-color var(--iq-motion) ease,
+        border-color var(--iq-motion) ease,
+        box-shadow var(--iq-motion) ease,
+        color var(--iq-motion) ease,
+        transform var(--iq-motion) ease;
+}
+
+html body button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+html body button:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+html body input:focus,
+html body select:focus {
+    border-color: #8abaff88 !important;
+    box-shadow: 0 0 0 3px #8abaff12 !important;
+}
+
+/* Navigation */
+
+html body #iv7MainNavigation button {
+    position: relative;
+    transition: all .22s ease;
+}
+
+html body #iv7MainNavigation button.active,
+html body #iv7MainNavigation button[aria-selected="true"],
+html body #iv7MainNavigation button[aria-pressed="true"] {
+    background: #eac47718 !important;
+    color: #eac477 !important;
+    box-shadow: inset 0 -2px 0 #eac477 !important;
+}
+
+/* IPO table */
+
+html body .current-gmp-table tbody tr {
+    transition: background-color .2s ease;
+}
+
+html body .current-gmp-table tbody tr:hover {
+    background: #8abaff0b !important;
+}
+
+html body .current-gmp-table tbody tr:hover td:first-child {
+    box-shadow: inset 2px 0 0 #eac477;
+}
+
+html body #recentTable .company-link {
+    transition: color .2s ease;
+}
+
+html body #recentTable .company-link:hover {
+    color: #eac477 !important;
+}
+
+/* Glass surfaces */
+
+html body .dashboard .card {
+    border-color: #a9bfd31c;
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+html body .dashboard .card:hover {
+    border-color: #a9bfd333;
+}
+
+/* Subtle animated page background */
+
+@keyframes iqAmbient {
+    0%,100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+html body {
+    background-image:
+        radial-gradient(
+            ellipse at 15% 0%,
+            #17233455,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 90% 10%,
+            #eac47708,
+            transparent 45%
+        ) !important;
+    background-size: 150% 150% !important;
+    animation: iqAmbient 25s ease infinite;
+}
+
+/* Respect reduced-motion preferences */
+
+@media(prefers-reduced-motion:reduce) {
+
+    html body {
+        animation: none !important;
+    }
+
+    html body *,
+    html body *::before,
+    html body *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 </style>
 
+<style id="iqPremiumHeader">
+.iqFinalMarketHead .iqFinalIdentity {
+    gap: 10px !important;
+}
+
+.iqFinalMarketHead .iqFinalCategories {
+    border: 1px solid #344154 !important;
+    border-radius: 10px !important;
+    padding: 4px !important;
+    background: #101722 !important;
+}
+
+.iqFinalMarketHead .iqFinalCategories button,
+.iqFinalMarketHead .view-toggle button,
+.iqFinalMarketHead .iq153-view-toggle button {
+    padding: 8px 14px !important;
+    border-radius: 7px !important;
+    white-space: nowrap !important;
+    transition: background .2s, box-shadow .2s;
+}
+
+.iqFinalMarketHead .iqFinalCategories button:hover {
+    background: #ffffff12 !important;
+}
+
+.iqFinalMarketHead #iv7MarketToolbar,
+.iqFinalMarketHead .iqFinalControlGroup {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: auto !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.iqFinalMarketHead #iv7MarketToolbar input {
+    width: 200px !important;
+    max-width: 100% !important;
+}
+
+.iqFinalMarketHead #iv7MarketToolbar select {
+    width: 130px !important;
+}
+
+.iqFinalMarketHead .iqFinalDuplicateCount,
+.iqFinalMarketHead .iqResetHidden {
+    display: none !important;
+}
+</style>
+<style id="iqCompactPremiumToolbar">
+
+html body .iqFinalMarketHead {
+    background: linear-gradient(
+        110deg,#182331,#131923 75%
+    ) !important;
+}
+
+html body .iqFinalMarketHead .iqFinalIdentity {
+    white-space: nowrap !important;
+}
+
+html body .iqFinalMarketHead .iqFinalMarketTitle {
+    font-size: 20px !important;
+    font-weight: 750 !important;
+}
+
+html body .iqFinalMarketHead .iqFinalMarketCount {
+    font-size: 11px !important;
+    color: #9eafc5 !important;
+}
+
+html body .iqFinalMarketHead .iqFinalCategories,
+html body .iqFinalMarketHead .view-toggle,
+html body .iqFinalMarketHead .iq153-view-toggle {
+    background: #0d141e !important;
+    border: 1px solid #ffffff18 !important;
+    border-radius: 9px !important;
+    padding: 3px !important;
+}
+
+html body .iqFinalMarketHead button {
+    min-height: 34px !important;
+    white-space: nowrap !important;
+    transition:
+        background .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease !important;
+}
+
+html body .iqFinalMarketHead button:hover {
+    box-shadow: 0 0 12px #8abaff15;
+}
+
+html body .iqFinalMarketHead input:focus {
+    border-color: #8abaff !important;
+    box-shadow: 0 0 0 3px #8abaff15 !important;
+}
+
+@media(prefers-reduced-motion:reduce){
+    html body .iqFinalMarketHead * {
+        transition: none !important;
+    }
+}
+
+</style>
+<style id="iqLiquidGlassTheme">
+
+/* ========================================
+   IPO QUANT - LIQUID GLASS DESIGN SYSTEM
+   Visual styling only
+   ======================================== */
+
+:root {
+    --lg-bg: #080e19;
+    --lg-surface: #111c2c;
+    --lg-glass: rgba(22,35,54,.72);
+    --lg-gold: #f2cc86;
+    --lg-blue: #91bdff;
+    --lg-purple: #c5a7ff;
+    --lg-green: #56e6b0;
+    --lg-red: #ff8298;
+    --lg-text: #edf3ff;
+    --lg-muted: #9aacc4;
+    --lg-border: rgba(156,187,230,.16);
+    --lg-speed: .28s;
+}
+
+/* ========================================
+   ANIMATED BACKGROUND
+   ======================================== */
+
+html body {
+    background-color: #080e19 !important;
+
+    background-image:
+        radial-gradient(
+            ellipse at 12% 15%,
+            rgba(39,86,160,.17),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 88% 10%,
+            rgba(148,99,206,.10),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(214,167,87,.07),
+            transparent 48%
+        ) !important;
+
+    background-size: 160% 160% !important;
+
+    color: var(--lg-text);
+
+    animation: lgAurora 22s ease-in-out infinite !important;
+}
+
+@keyframes lgAurora {
+    0%,100% {
+        background-position: 0% 20%;
+    }
+    50% {
+        background-position: 100% 80%;
+    }
+}
+
+/* ========================================
+   GLASS PANELS
+   ======================================== */
+
+html body :is(
+    .card,
+    .panel,
+    .dashboard-card,
+    .stat-card,
+    .research-card,
+    .compare-card,
+    .history-card,
+    .chart-card
+) {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(29,44,65,.83),
+            rgba(13,23,38,.94)
+        ) !important;
+
+    border-color: var(--lg-border) !important;
+
+    box-shadow:
+        0 8px 28px rgba(0,0,0,.16),
+        inset 0 1px 0 rgba(255,255,255,.045);
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease,
+        background-color .35s ease;
+}
+
+html body :is(
+    .card,
+    .panel,
+    .dashboard-card,
+    .research-card,
+    .compare-card
+):hover {
+    border-color: rgba(145,189,255,.27) !important;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.20),
+        0 0 22px rgba(100,150,255,.035);
+}
+
+/* ========================================
+   PREMIUM TYPOGRAPHY
+   ======================================== */
+
+html body :is(h1,h2,h3,.card-title) {
+    color: #f0f5ff;
+    letter-spacing: -.025em;
+}
+
+html body :is(
+    .subtitle,
+    .muted,
+    .section-subtitle
+) {
+    color: var(--lg-muted) !important;
+}
+
+/* ========================================
+   QUANT AI
+   ======================================== */
+
+html body :is(
+    .quant-ai,
+    .quant-ai-card,
+    .quant-ai-panel,
+    .quant-ai-shell,
+    .iq-ai-card,
+    [class*="QuantHero"],
+    [class*="QuantPanel"]
+) {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(75,54,35,.70),
+            rgba(31,47,73,.88),
+            rgba(27,31,57,.92),
+            rgba(75,54,35,.70)
+        ) !important;
+
+    background-size: 300% 300% !important;
+
+    border-color: rgba(242,204,134,.32) !important;
+
+    animation: lgQuantFlow 12s ease infinite;
+
+    box-shadow:
+        0 8px 35px rgba(0,0,0,.24),
+        0 0 25px rgba(242,204,134,.045),
+        inset 0 1px 0 rgba(255,230,180,.09);
+}
+
+@keyframes lgQuantFlow {
+    0%,100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ========================================
+   MARKET HEADER
+   NO POSITION OR SIZE CHANGES
+   ======================================== */
+
+html body .iqFinalMarketHead {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(32,49,71,.95),
+            rgba(17,28,44,.95),
+            rgba(28,32,55,.92)
+        ) !important;
+
+    border-color: rgba(145,189,255,.16) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 5px 20px rgba(0,0,0,.12);
+}
+
+html body .iqFinalMarketTitle {
+    color: #f3f7ff !important;
+
+    text-shadow:
+        0 0 18px rgba(145,189,255,.13);
+}
+
+html body .iqFinalMarketCount {
+    color: #a1b4ce !important;
+}
+
+html body .iqFinalMarketIcon {
+    background:
+        linear-gradient(
+            135deg,
+            #355d8b,
+            #1b304e
+        ) !important;
+
+    color: #b0d4ff !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.17),
+        0 0 18px rgba(96,165,250,.12);
+
+    animation: lgIconGlow 5s ease-in-out infinite;
+}
+
+@keyframes lgIconGlow {
+    0%,100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.22);
+    }
+}
+
+/* ========================================
+   CATEGORY AND VIEW CONTROLS
+   ======================================== */
+
+html body :is(
+    .iqFinalCategories,
+    .market-filter,
+    .view-toggle,
+    .iq153-view-toggle
+) {
+    background: rgba(7,15,27,.65) !important;
+
+    border-color: rgba(155,185,225,.17) !important;
+
+    box-shadow:
+        inset 0 2px 8px rgba(0,0,0,.18);
+}
+
+html body .iqCategoryAll {
+    color: var(--lg-gold) !important;
+}
+
+html body .iqCategoryMain {
+    color: var(--lg-blue) !important;
+}
+
+html body .iqCategorySME {
+    color: var(--lg-purple) !important;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+html body button {
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        filter .25s ease,
+        transform .18s ease !important;
+}
+
+html body button:hover:not(:disabled) {
+    filter: brightness(1.18);
+
+    box-shadow:
+        0 0 16px rgba(145,189,255,.10),
+        inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+html body button:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+html body button:is(
+    .active,
+    .selected,
+    [aria-selected="true"],
+    [aria-pressed="true"]
+) {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(242,204,134,.24),
+            rgba(242,204,134,.09)
+        ) !important;
+
+    color: #ffda98 !important;
+
+    border-color: rgba(242,204,134,.32) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,225,170,.14),
+        0 0 15px rgba(242,204,134,.06);
+}
+
+/* ========================================
+   GOLD PRIMARY BUTTONS
+   ======================================== */
+
+html body :is(
+    .btn-primary,
+    .primary-btn,
+    .ask-quant,
+    .ask-quant-btn,
+    [class*="AskQuant"]
+) {
+    background:
+        linear-gradient(
+            115deg,
+            #d6a75e,
+            #ffe0a2,
+            #e8bc73,
+            #d6a75e
+        ) !important;
+
+    background-size: 250% 250% !important;
+
+    color: #111827 !important;
+
+    border-color: rgba(255,222,162,.45) !important;
+
+    box-shadow:
+        0 4px 18px rgba(232,188,115,.14);
+
+    animation: lgGoldFlow 6s ease infinite;
+}
+
+@keyframes lgGoldFlow {
+    0%,100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ========================================
+   SEARCH AND INPUT CONTROLS
+   ======================================== */
+
+html body :is(input,select,textarea) {
+    background-color: rgba(8,17,30,.82) !important;
+
+    color: #eaf1ff !important;
+
+    border-color: rgba(145,189,255,.17) !important;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease !important;
+
+    color-scheme: dark;
+}
+
+html body :is(input,textarea)::placeholder {
+    color: #8195b2 !important;
+}
+
+html body :is(input,select,textarea):focus {
+    background-color: rgba(16,29,47,.96) !important;
+
+    border-color: rgba(145,189,255,.65) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(145,189,255,.08),
+        0 0 22px rgba(145,189,255,.07) !important;
+}
+
+html body :is(button,a,input,select):focus-visible {
+    outline: 2px solid #91bdff !important;
+    outline-offset: 2px;
+}
+
+/* ========================================
+   PREMIUM TABLE
+   ======================================== */
+
+html body table {
+    color: #e6edf9;
+}
+
+html body table thead {
+    background:
+        linear-gradient(
+            110deg,
+            #243b59,
+            #1b2b43
+        ) !important;
+}
+
+html body table thead th {
+    color: #b3c6e1 !important;
+
+    background-color: transparent !important;
+
+    border-color: rgba(145,189,255,.10) !important;
+
+    letter-spacing: .055em;
+}
+
+html body table tbody tr {
+    transition:
+        background-color .25s ease,
+        box-shadow .25s ease;
+}
+
+html body table tbody tr:nth-child(odd) {
+    background-color: rgba(22,35,53,.48);
+}
+
+html body table tbody tr:nth-child(even) {
+    background-color: rgba(29,43,63,.38);
+}
+
+html body table tbody td {
+    border-color: rgba(145,189,255,.075) !important;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease;
+}
+
+html body table tbody tr:hover td {
+    background-color: rgba(100,150,230,.065) !important;
+}
+
+html body table tbody tr:hover td:first-child {
+    box-shadow:
+        inset 3px 0 0 #eac477;
+}
+
+/* ========================================
+   COMPANY NAMES AND LOGOS
+   ======================================== */
+
+html body .company-link {
+    color: #eef4ff !important;
+
+    transition:
+        color .25s ease,
+        text-shadow .25s ease;
+}
+
+html body .company-link:hover {
+    color: #f6d18b !important;
+
+    text-shadow:
+        0 0 14px rgba(246,209,139,.25);
+}
+
+html body :is(
+    .company-logo,
+    .ipo-logo,
+    .company-avatar
+) {
+    transition:
+        filter .3s ease,
+        box-shadow .3s ease;
+}
+
+html body :is(
+    .company-logo,
+    .ipo-logo,
+    .company-avatar
+):hover {
+    filter: brightness(1.18);
+
+    box-shadow:
+        0 0 16px rgba(145,189,255,.22);
+}
+
+/* ========================================
+   FINANCIAL DATA COLOURS
+   ======================================== */
+
+html body :is(
+    .positive,
+    .text-success,
+    .gmp-positive,
+    .profit
+) {
+    color: #56e6b0 !important;
+
+    text-shadow:
+        0 0 12px rgba(86,230,176,.13);
+}
+
+html body :is(
+    .negative,
+    .text-danger,
+    .gmp-negative,
+    .loss
+) {
+    color: #ff8298 !important;
+
+    text-shadow:
+        0 0 12px rgba(255,130,152,.10);
+}
+
+/* ========================================
+   BADGES
+   ======================================== */
+
+html body :is(
+    .badge,
+    .status-badge,
+    .category-badge
+) {
+    border-color: rgba(145,189,255,.19);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+html body :is(
+    nav,
+    .navigation,
+    .navbar,
+    #iv7MainNavigation
+) button {
+    transition:
+        color .25s ease,
+        background-color .25s ease,
+        box-shadow .25s ease;
+}
+
+html body :is(
+    nav,
+    .navigation,
+    .navbar,
+    #iv7MainNavigation
+) button:hover {
+    background-color: rgba(145,189,255,.09);
+}
+
+html body :is(
+    nav,
+    .navigation,
+    .navbar,
+    #iv7MainNavigation
+) button:is(
+    .active,
+    [aria-selected="true"]
+) {
+    color: #f4d395 !important;
+
+    box-shadow:
+        inset 0 -2px 0 #eac477,
+        0 0 15px rgba(234,196,119,.07);
+}
+
+/* ========================================
+   DIALOGS AND DROPDOWNS
+   ======================================== */
+
+html body :is(
+    .modal-content,
+    .dropdown-menu,
+    .popover,
+    [role="dialog"]
+) {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27,42,63,.97),
+            rgba(12,22,37,.98)
+        ) !important;
+
+    backdrop-filter: blur(18px);
+
+    border-color: rgba(145,189,255,.23) !important;
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.40),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ========================================
+   LOADING SHIMMER
+   ======================================== */
+
+html body :is(
+    .skeleton,
+    .skeleton-loader,
+    .loading-placeholder
+) {
+    background:
+        linear-gradient(
+            100deg,
+            #142237 20%,
+            #293e5c 45%,
+            #142237 70%
+        ) !important;
+
+    background-size: 250% 100% !important;
+
+    animation: lgShimmer 1.8s linear infinite;
+}
+
+@keyframes lgShimmer {
+    from {
+        background-position: 150% 0;
+    }
+    to {
+        background-position: -150% 0;
+    }
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b1422;
+}
+
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            #3b5274,
+            #26374f
+        );
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #526e96;
+}
+
+::selection {
+    background: #eac477;
+    color: #101827;
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html body,
+    html body *,
+    html body *::before,
+    html body *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+
+<style id="quant68-signature">
+
+:root {
+    --q68-gold:#d8b66c;
+    --q68-text:#edf2fa;
+    --q68-muted:#9caec5;
+    --q68-grid:rgba(142,166,199,.19);
+    --q68-rowline:rgba(142,166,199,.17);
+    --q68-row:#141c28;
+    --q68-alternate:#17202c;
+}
+
+/* Original navy and gold identity */
+
+html body {
+    background-color:#0b101c !important;
+    background-image:
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(49,78,125,.19),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(31,53,87,.10),
+            transparent 50%
+        ) !important;
+}
+
+/* Uniform market toolbar */
+
+html body [data-q68-market]
+.current-gmp-head {
+    background:transparent !important;
+    box-shadow:none !important;
+}
+
+html body [data-q68-market]
+#iv7MarketToolbar {
+    background:transparent !important;
+    background-image:none !important;
+    box-shadow:none !important;
+}
+
+html body [data-q68-market]
+[data-q66-host] {
+    background-color:#151e2c !important;
+}
+
+/* Consistent table headings */
+
+html body #currentGmpTableView table {
+    border-spacing:0 !important;
+}
+
+html body #currentGmpTableView thead th {
+    background:#1b293e !important;
+    color:#afbed2 !important;
+
+    box-shadow:
+        inset 0 -1px 0 var(--q68-grid),
+        inset -1px 0 0 var(--q68-grid)
+        !important;
+}
+
+/* Continuous row and column separators */
+
+html body #currentGmpTableView tbody td {
+    background:var(--q68-row) !important;
+
+    box-shadow:
+        inset 0 -1px 0 var(--q68-rowline),
+        inset -1px 0 0 var(--q68-grid)
+        !important;
+
+    border-bottom-color:transparent !important;
+
+    vertical-align:middle !important;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+html body #currentGmpTableView
+tbody tr:nth-child(even) td {
+    background:var(--q68-alternate) !important;
+}
+
+html body #currentGmpTableView
+:is(thead th,tbody td):last-child {
+    box-shadow:
+        inset 0 -1px 0 var(--q68-rowline)
+        !important;
+}
+
+/* Preserve native table geometry */
+
+@media(min-width:1000px) {
+
+    html body #currentGmpTableView
+    td[data-q68-cell-fix] {
+        display:table-cell !important;
+    }
+
+    html body #currentGmpTableView
+    tbody td:first-child {
+        text-align:left !important;
+        vertical-align:middle !important;
+    }
+}
+
+/* Company names */
+
+html body #currentGmpTableView
+[data-q68-company] {
+    font-weight:650 !important;
+    color:var(--q68-text) !important;
+    line-height:1.25 !important;
+
+    transition:color 180ms ease;
+}
+
+/* Uniform badge alignment */
+
+html body #currentGmpTableView
+[data-q68-badges],
+html body #currentGmpTableView
+.iv4611-labels {
+    margin-left:0 !important;
+    padding-left:0 !important;
+    justify-content:flex-start !important;
+    align-items:center !important;
+    gap:4px !important;
+}
+
+html body #currentGmpTableView
+[data-q68-badge] {
+    border-radius:4px !important;
+    margin-left:0 !important;
+    line-height:1.2 !important;
+    font-weight:600 !important;
+}
+
+/* Text-only Ask AI */
+
+html body #currentGmpTableView
+[data-q68-ask][data-q68-ask] {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:auto !important;
+    min-width:0 !important;
+
+    padding:2px 7px !important;
+
+    border:1px solid
+        rgba(216,182,108,.38) !important;
+
+    border-radius:5px !important;
+
+    color:#dfc28b !important;
+    background:rgba(216,182,108,.055) !important;
+
+    font-size:10px !important;
+    font-weight:600 !important;
+    line-height:1.2 !important;
+
+    white-space:nowrap !important;
+    vertical-align:middle !important;
+
+    box-shadow:none !important;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 120ms ease;
+}
+
+html body #currentGmpTableView
+[data-q68-ask]::before,
+html body #currentGmpTableView
+[data-q68-ask]::after {
+    content:none !important;
+    display:none !important;
+}
+
+html body [data-q68-decoration] {
+    display:none !important;
+}
+
+/* Main Quant AI orbit */
+
+html body [data-q68-orbit] {
+    color:transparent !important;
+    background-image:none !important;
+}
+
+html body [data-q68-orbit]::before,
+html body [data-q68-orbit]::after {
+    content:none !important;
+    display:none !important;
+}
+
+html body [data-q68-orbit] >
+:not(.q68-orbit-svg) {
+    visibility:hidden !important;
+}
+
+html body [data-q68-orbit] >
+.q68-orbit-svg {
+    position:absolute !important;
+    inset:10% !important;
+    width:80% !important;
+    height:80% !important;
+
+    display:block !important;
+    visibility:visible !important;
+
+    pointer-events:none !important;
+    overflow:visible !important;
+}
+
+.q68-orbital-path {
+    transform-origin:20px 20px;
+}
+
+.q68-orbital-core {
+    transform-origin:20px 20px;
+}
+
+@keyframes q68-rotation {
+    from {transform:rotate(0deg);}
+    to {transform:rotate(360deg);}
+}
+
+@keyframes q68-core-pulse {
+    0%,100% {
+        opacity:1;
+        transform:scale(1);
+    }
+    50% {
+        opacity:.7;
+        transform:scale(.85);
+    }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+
+    .q68-orbital-path {
+        animation:
+            q68-rotation 8s linear infinite;
+    }
+
+    .q68-orbital-core {
+        animation:
+            q68-core-pulse 3s ease-in-out infinite;
+    }
+}
+
+/* Premium navigation interactions */
+
+html body #iv7MainNavigation :is(
+    button,a
+) {
+    transition:
+        color 200ms ease,
+        background-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+html body #iv7MainNavigation :is(
+    .active,
+    [aria-selected="true"],
+    [aria-current="page"]
+) {
+    box-shadow:
+        inset 0 -2px 0 rgba(216,182,108,.75)
+        !important;
+}
+
+/* Tactile, restrained hover effects */
+
+@media(hover:hover) and (pointer:fine) {
+
+    html body #currentGmpTableView
+    tbody tr:hover td {
+        background:#202d40 !important;
+    }
+
+    html body #currentGmpTableView
+    tbody tr:hover td:first-child {
+        box-shadow:
+            inset 2px 0 0 var(--q68-gold),
+            inset 0 -1px 0 var(--q68-rowline),
+            inset -1px 0 0 var(--q68-grid)
+            !important;
+    }
+
+    html body #currentGmpTableView
+    tbody tr:hover [data-q68-company] {
+        color:#f2d7a3 !important;
+    }
+
+    html body #currentGmpTableView
+    [data-q68-ask]:hover {
+        background:
+            rgba(216,182,108,.14) !important;
+
+        border-color:
+            rgba(216,182,108,.80) !important;
+
+        box-shadow:
+            0 0 12px rgba(216,182,108,.12)
+            !important;
+    }
+
+    html body #iv7MainNavigation
+    :is(button,a):hover {
+        color:#e9ce9a !important;
+        background-color:
+            rgba(216,182,108,.055) !important;
+    }
+
+    html body :is(
+        [data-q65-mini],
+        [data-q66-kpi]
+    ):hover {
+        border-color:
+            rgba(216,182,108,.40) !important;
+    }
+}
+
+html body #currentGmpTableView
+[data-q68-ask]:active {
+    transform:scale(.96);
+}
+
+html body #currentGmpTableView
+[data-q68-ask]:focus-visible {
+    outline:2px solid var(--q68-gold);
+    outline-offset:2px;
+}
+
+@media(max-width:800px) {
+
+    html body #currentGmpTableView
+    [data-q68-ask] {
+        font-size:10px !important;
+        padding:2px 5px !important;
+    }
+
+    .q68-orbital-path,
+    .q68-orbital-core {
+        animation:none !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .q68-orbital-path,
+    .q68-orbital-core,
+    [data-q68-ask],
+    #currentGmpTableView tbody td,
+    #iv7MainNavigation :is(button,a) {
+        animation:none !important;
+        transition:none !important;
+    }
+}
+
+</style>
+<script id="quant68-engine">
+(() => {
+
+    "use strict";
+
+    const text = el =>
+        (el.textContent || "")
+            .replace(/\s+/g," ")
+            .trim();
+
+    const visible = el =>
+        el && el.getClientRects().length > 0;
+
+    function mark(el,name){
+
+        if(el && !el.hasAttribute("data-q68-"+name))
+            el.setAttribute("data-q68-"+name,"");
+    }
+
+    const orbitSvg = `
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="q68-orbit-svg"
+            viewBox="0 0 40 40"
+            aria-hidden="true">
+
+            <circle
+                cx="20" cy="20" r="18"
+                fill="none"
+                stroke="#d8b66c"
+                stroke-opacity=".14"/>
+
+            <g class="q68-orbital-path">
+
+                <ellipse
+                    cx="20" cy="20"
+                    rx="17" ry="8"
+                    transform="rotate(-40 20 20)"
+                    fill="none"
+                    stroke="#d8b66c"
+                    stroke-width="1.6"/>
+
+                <circle
+                    cx="32" cy="10" r="2.5"
+                    fill="#f7deaa"/>
+
+            </g>
+
+            <circle
+                class="q68-orbital-core"
+                cx="20" cy="20" r="5"
+                fill="#d8b66c"/>
+
+        </svg>
+    `;
+
+    function installOrbit(){
+
+        if(document.querySelector(
+            "[data-q68-orbit] .q68-orbit-svg"
+        )) return;
+
+        const title = Array.from(
+            document.querySelectorAll(
+                "h1,h2,h3,h4,div,span,strong"
+            )
+        ).find(el =>
+            !el.children.length &&
+            visible(el) &&
+            text(el)==="Quant AI"
+        );
+
+        if(!title) return;
+
+        const titleRect =
+            title.getBoundingClientRect();
+
+        let target = null;
+        let parent = title.parentElement;
+
+        // Inspect the actual title neighbourhood
+        // for the original decorative AI logo.
+
+        for(let depth=0;parent && depth<5;depth++){
+
+            const matches = Array.from(
+                parent.querySelectorAll(
+                    "div,span,i"
+                )
+            ).filter(el => {
+
+                if(
+                    el.contains(title) ||
+                    !visible(el) ||
+                    el.closest("button,a,input") ||
+                    el.querySelector("button,a,input") ||
+                    /[a-z0-9]/i.test(text(el))
+                ) return false;
+
+                const r =
+                    el.getBoundingClientRect();
+
+                return (
+                    r.width>=18 &&
+                    r.width<=90 &&
+                    r.height>=18 &&
+                    r.height<=90 &&
+                    r.width/r.height>.65 &&
+                    r.width/r.height<1.5 &&
+                    r.right<=titleRect.left+8 &&
+                    Math.abs(
+                        r.top+r.height/2 -
+                        titleRect.top-titleRect.height/2
+                    )<40
+                );
+            });
+
+            if(matches.length){
+
+                matches.sort((a,b) => {
+
+                    const ar=a.getBoundingClientRect();
+                    const br=b.getBoundingClientRect();
+
+                    return br.width*br.height -
+                           ar.width*ar.height;
+                });
+
+                target=matches[0];
+                break;
+            }
+
+            parent=parent.parentElement;
+        }
+
+        if(!target) return;
+
+        mark(target,"orbit");
+
+        if(getComputedStyle(target).position==="static"){
+            target.style.position="relative";
+        }
+
+        target.insertAdjacentHTML(
+            "beforeend",orbitSvg
+        );
+    }
+
+    function cleanAsk(button){
+
+        if(!button) return;
+
+        mark(button,"ask");
+
+        // Preserve the actual button and its handlers.
+        // Remove only decorative star characters.
+
+        const walker = document.createTreeWalker(
+            button,
+            NodeFilter.SHOW_TEXT
+        );
+
+        const nodes=[];
+
+        while(walker.nextNode())
+            nodes.push(walker.currentNode);
+
+        nodes.forEach(node => {
+
+            const current=node.nodeValue;
+
+            const updated=current.replace(
+                /[\u2726\u2727\u2728\u2605\u2606\uFE0F]/g,
+                ""
+            );
+
+            if(updated!==current)
+                node.nodeValue=updated;
+        });
+
+        button.querySelectorAll(
+            "svg,i,img,span"
+        ).forEach(el => {
+
+            if(
+                !/ask\s*ai/i.test(text(el)) &&
+                (
+                    el.matches("svg,i,img") ||
+                    !/[a-z0-9]/i.test(text(el))
+                )
+            ){
+                mark(el,"decoration");
+            }
+        });
+    }
+
+    function companyCell(cell){
+
+        if(!cell) return;
+
+        const ask=Array.from(
+            cell.querySelectorAll(
+                "button,a,[role=button]"
+            )
+        ).find(el =>
+            /ask\s*ai/i.test(text(el))
+        );
+
+        if(!ask) return;
+
+        cleanAsk(ask);
+
+        const company=Array.from(
+            cell.querySelectorAll(
+                ".company-link,.ipo-name,a,button,strong"
+            )
+        ).find(el =>
+            el!==ask &&
+            !el.contains(ask) &&
+            !ask.contains(el) &&
+            /[a-z]/i.test(text(el)) &&
+            !/ask\s*ai/i.test(text(el)) &&
+            !/^(SME|MAINBOARD|OPEN|UPCOMING|CLOSED|LISTED)$/i
+                .test(text(el))
+        );
+
+        mark(company,"company");
+
+        const labels = Array.from(
+            cell.querySelectorAll(
+                "span,small,div"
+            )
+        ).filter(el =>
+            !el.children.length &&
+            /^(SME|MAINBOARD|OPEN|UPCOMING|CLOSING SOON|CLOSED|LISTED|REIT|INVIT)$/i
+                .test(text(el))
+        );
+
+        labels.forEach(el=>mark(el,"badge"));
+
+        if(labels.length>=2){
+
+            let group=labels[0].parentElement;
+
+            while(group && group!==cell){
+
+                if(group.contains(ask))
+                    break;
+
+                if(company && group.contains(company))
+                    break;
+
+                if(labels.every(el=>group.contains(el))){
+                    mark(group,"badges");
+                    break;
+                }
+
+                group=group.parentElement;
+            }
+        }
+
+        if(
+            innerWidth>=1000 &&
+            /^(flex|grid|inline-flex|inline-grid)$/
+                .test(getComputedStyle(cell).display)
+        ){
+            mark(cell,"cell-fix");
+        }
+    }
+
+    function setup(){
+
+        installOrbit();
+
+        const host=document.getElementById(
+            "currentGmpTableView"
+        );
+
+        const market=host?.closest(".card");
+
+        mark(market,"market");
+
+        if(!host) return;
+
+        host.querySelectorAll(
+            "tbody tr"
+        ).forEach(row => {
+
+            if(row.cells.length>=5)
+                companyCell(row.cells[0]);
+        });
+    }
+
+    let pending=false;
+
+    function schedule(){
+
+        if(pending) return;
+
+        pending=true;
+
+        requestAnimationFrame(() => {
+
+            pending=false;
+            setup();
+        });
+    }
+
+    function start(){
+
+        setup();
+
+        [250,1000,2500].forEach(ms =>
+            setTimeout(setup,ms)
+        );
+
+        // Refresh styling when real market rows
+        // are regenerated by the existing application.
+
+        new MutationObserver(records => {
+
+            if(records.some(record => {
+
+                const target=record.target;
+
+                return target.nodeType===1 &&
+                    (
+                        target.closest(
+                            "#currentGmpTableView"
+                        ) ||
+                        Array.from(record.addedNodes)
+                        .some(node =>
+                            node.nodeType===1 &&
+                            (
+                                node.matches(
+                                    "#currentGmpTableView"
+                                ) ||
+                                node.querySelector(
+                                    "#currentGmpTableView"
+                                )
+                            )
+                        )
+                    );
+
+            })) schedule();
+
+        }).observe(document.body,{
+            childList:true,
+            subtree:true
+        });
+    }
+
+    if(document.readyState==="loading"){
+
+        document.addEventListener(
+            "DOMContentLoaded",start,{once:true}
+        );
+
+    }else{
+
+        start();
+    }
+
+})();
+</script>
 </body>
 </html>
+
+
