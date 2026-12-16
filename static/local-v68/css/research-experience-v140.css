@@ -1,0 +1,288 @@
+
+/* IPO QUANT V140 - RESEARCH EXPERIENCE */
+
+:root {
+    --iq140-gold: #e0bb78;
+    --iq140-border: rgba(145,165,195,.16);
+    --iq140-muted: #97a5ba;
+}
+
+/* Dedicated analytical workspaces */
+
+#iv62Terminal,
+#iv77Distribution,
+#iv83Sector,
+#iv7AdvancedComparison,
+#iv33Calendar,
+#iv6CompanyResearch {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 16px 0 !important;
+    padding: clamp(16px,2vw,28px) !important;
+    border: 1px solid var(--iq140-border) !important;
+    border-radius: 16px !important;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(105,130,180,.07),
+            transparent 55%
+        ),
+        #101722 !important;
+}
+
+/* Editorial financial headings */
+
+:is(
+    #iv62Terminal,
+    #iv77Distribution,
+    #iv83Sector,
+    #iv7AdvancedComparison,
+    #iv33Calendar,
+    #iv6CompanyResearch
+) :is(h2,h3) {
+    letter-spacing: -.035em;
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+:is(
+    #iv62Terminal,
+    #iv77Distribution,
+    #iv83Sector,
+    #iv7AdvancedComparison
+) h2 {
+    font-size: clamp(22px,2vw,30px);
+}
+
+/* Company research */
+
+.analysis-hero {
+    border-radius: 18px !important;
+    padding: clamp(18px,2.5vw,34px) !important;
+    background:
+        radial-gradient(
+            ellipse at 95% 0%,
+            rgba(224,187,120,.10),
+            transparent 55%
+        ),
+        #101722 !important;
+    border: 1px solid var(--iq140-border) !important;
+}
+
+.result-header h2 {
+    font-size: clamp(24px,3vw,40px) !important;
+    letter-spacing: -.045em;
+}
+
+.ipo-info-strip {
+    border-radius: 12px !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.analysis-v2-grid {
+    gap: 16px !important;
+}
+
+.decision-panel,
+.history-card {
+    border-radius: 14px !important;
+    border-color: var(--iq140-border) !important;
+}
+
+/* Research tables */
+
+:is(
+    #iv62Terminal,
+    #iv77Distribution,
+    #iv83Sector,
+    #iv7AdvancedComparison,
+    .analysis-v2-grid
+) table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+:is(
+    #iv62Terminal,
+    #iv77Distribution,
+    #iv83Sector,
+    #iv7AdvancedComparison
+) th {
+    color: var(--iq140-muted);
+    font-size: 11px;
+    letter-spacing: .025em;
+    font-weight: 600;
+}
+
+:is(
+    #iv62Terminal,
+    #iv77Distribution,
+    #iv83Sector,
+    #iv7AdvancedComparison
+) tbody tr:hover {
+    background: rgba(150,170,200,.06);
+}
+
+/* Financial comparison */
+
+#iv7AdvancedComparison input {
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 9px !important;
+}
+
+#iv7AdvancedComparison button {
+    min-height: 44px;
+    border-radius: 9px !important;
+}
+
+/* Calendar interaction */
+
+#iv33Calendar button {
+    transition:
+        background-color .18s,
+        border-color .18s,
+        transform .18s;
+}
+
+#iv33Calendar button:hover {
+    transform: translateY(-2px);
+    border-color: var(--iq140-gold);
+}
+
+/* Metric explanations */
+
+.iq140-info {
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    margin-left: 6px;
+    padding: 0;
+    vertical-align: middle;
+    border-radius: 50%;
+    border: 1px solid rgba(150,170,200,.35);
+    background: transparent;
+    color: #a7b7cf;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: help;
+}
+
+.iq140-info:hover,
+.iq140-info:focus-visible {
+    color: var(--iq140-gold);
+    border-color: var(--iq140-gold);
+}
+
+/* Chart controls */
+
+.iq140-chart-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin: 4px 0 8px;
+}
+
+.iq140-chart-tools button {
+    padding: 6px 12px;
+    background: rgba(150,170,200,.06);
+    border: 1px solid var(--iq140-border);
+    border-radius: 7px;
+    color: #c7d3e5;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Research modal */
+
+#iq140Dialog {
+    width: min(1100px,92vw);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 24px;
+    color: #e8edf6;
+    background: #111925;
+    border: 1px solid #35445b;
+    border-radius: 18px;
+    box-shadow: 0 30px 100px rgba(0,0,0,.45);
+}
+
+#iq140Dialog::backdrop {
+    background: rgba(3,7,14,.8);
+    backdrop-filter: blur(8px);
+}
+
+#iq140Dialog[open] {
+    animation: iq140Reveal .24s ease-out;
+}
+
+#iq140Dialog.iq140-definition {
+    width: min(440px,88vw);
+}
+
+#iq140Dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+#iq140Dialog header button {
+    background: #202c3e;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: white;
+    cursor: pointer;
+}
+
+#iq140Dialog h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+#iq140Dialog p {
+    line-height: 1.75;
+    color: #bac7da;
+}
+
+#iq140Dialog svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+}
+
+@keyframes iq140Reveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media(max-width:700px) {
+    #iq140Dialog {
+        padding: 14px;
+    }
+
+    .analysis-v2-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #iq140Dialog,
+    #iv33Calendar button {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

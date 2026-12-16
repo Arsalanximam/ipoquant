@@ -1,0 +1,23 @@
+
+/* Small spacing refinement: slightly lower + more separated sections */
+.wrap{padding-top:34px !important;}
+header{margin-bottom:48px !important;}
+.hero{margin-bottom:46px !important;}
+.dashboard{margin-top:28px !important;}
+.section-head{margin-bottom:19px !important;}
+.stats{margin-bottom:24px !important;}
+.weekly-gmp{margin-bottom:38px !important;}
+.current-gmp-section,.current-gmp-card,.current-gmp{margin-top:10px !important;}
+.current-gmp-table th,.current-gmp-table td{
+  padding-top:11px !important;
+  padding-bottom:11px !important;
+}
+@media(max-width:650px){
+  .wrap{padding-top:20px !important;}
+  header{margin-bottom:34px !important;}
+  .hero{margin-bottom:34px !important;}
+  .dashboard{margin-top:20px !important;}
+  .section-head{margin-bottom:16px !important;}
+  .stats{margin-bottom:20px !important;}
+  .weekly-gmp{margin-bottom:30px !important;}
+}

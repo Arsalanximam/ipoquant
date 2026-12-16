@@ -1,0 +1,6 @@
+
+.market-filter{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.market-filter button{border:1px solid var(--border,#2a3038);background:transparent;color:var(--muted,#9aa3ad);border-radius:7px;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer}
+.market-filter button.active{background:rgba(82,139,255,.14);border-color:var(--gold,#528bff);color:var(--gold,#528bff)}
+.current-gmp-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:650px){.market-filter{width:100%;justify-content:flex-end}.market-filter button{padding:5px 7px;font-size:9px}}

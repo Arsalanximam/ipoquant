@@ -1,0 +1,165 @@
+
+#iv6Workspace,
+.iv6-panel {
+    box-sizing: border-box;
+    background: #131d30;
+    color: #e5edf8;
+    border: 1px solid #263650;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+    min-width: 0;
+}
+
+#iv6Workspace {
+    width: 100%;
+}
+
+.iv6-title {
+    color: #f1f5f9;
+    font-size: 18px;
+    font-weight: 650;
+    margin: 0 0 6px;
+}
+
+.iv6-subtitle {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 4px 0 12px;
+}
+
+.iv6-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.iv6-metric {
+    background: #192638;
+    border: 1px solid #263650;
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.iv6-label {
+    color: #9cacc1;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.iv6-value {
+    color: #edf4ff;
+    font-size: 19px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.iv6-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.iv6-input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #40516a;
+    border-radius: 8px;
+    background: #0c1523;
+    color: #f1f5f9;
+}
+
+.iv6-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #253c59;
+    color: #e4efff;
+    border: 1px solid #3b577b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.iv6-button:hover {
+    background: #304d70;
+}
+
+.iv6-message {
+    color: #a9b8cc;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 10px;
+    margin: 8px 0;
+    border-left: 2px solid #526b8a;
+    background: #162234;
+    overflow-wrap: anywhere;
+}
+
+.iv6-document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+    margin: 10px 0;
+    background: #192638;
+    border-radius: 9px;
+}
+
+.iv6-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.iv6-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.iv6-table th,
+.iv6-table td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid #263650;
+    overflow-wrap: anywhere;
+}
+
+.iv6-table th {
+    color: #9eb3ce;
+}
+
+.iv6-stack,
+.iv6-slot {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    #iv6Workspace,
+    .iv6-panel {
+        padding: 12px;
+    }
+
+    .iv6-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .iv6-value {
+        font-size: 16px;
+    }
+
+    .iv6-controls > button {
+        flex: 1 1 100%;
+    }
+}

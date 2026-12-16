@@ -1,0 +1,92 @@
+
+/* V133 - Workspace structure and alignment */
+
+.iq133-hidden,
+.iv8-workspace-hidden {
+    display: none !important;
+}
+
+body[data-iq-page] .wrap {
+    width: 100% !important;
+    max-width: 1800px !important;
+    margin: 0 auto !important;
+    padding: 16px 24px !important;
+    box-sizing: border-box !important;
+}
+
+body[data-iq-page] .dashboard {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+body[data-iq-page] .wrap > [data-iv8-workspace] {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+body[data-iq-page="market"] .dashboard .stats {
+    width: 100% !important;
+    grid-column: 1 / -1 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+body[data-iq-page]:not([data-iq-page="market"]) .dashboard .stats {
+    display: none !important;
+}
+
+body[data-iq-page]:not([data-iq-page="market"]) .dashboard > .section-head {
+    display: none !important;
+}
+
+/* Consistent comparison panels */
+
+#ipoComparison,
+#iv7AdvancedComparison {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 16px 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Developer credit and disclaimer */
+
+body[data-iq-page] .developed-by {
+    width: 100% !important;
+    margin: 32px 0 10px !important;
+    padding: 18px 0 0 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    border-top: 1px solid rgba(150,160,180,.15);
+}
+
+body[data-iq-page] .disclaimer {
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 10px auto !important;
+    text-align: center !important;
+    line-height: 1.6;
+    opacity: .85;
+}
+
+/* Keep horizontal navigation */
+
+#iv7MainNavigation {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+}
+
+@media(max-width:800px) {
+    body[data-iq-page] .wrap {
+        padding: 10px 12px !important;
+    }
+}

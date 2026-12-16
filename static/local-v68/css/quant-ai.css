@@ -1,0 +1,803 @@
+
+#quantAiLauncher {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: 1px solid #e4c17c;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#f6dda0,#c99c49);
+    color: #17130c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 25px #0005;
+}
+
+#quantAiPanel {
+    position: fixed;
+    right: 18px;
+    bottom: 76px;
+    width: min(440px,calc(100vw - 36px));
+    height: min(620px,calc(100dvh - 100px));
+    z-index: 9001;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+        145deg,#243246f5,#101822fa
+    );
+    backdrop-filter: blur(28px);
+    border: 1px solid #8296b044;
+    border-radius: 17px;
+    box-shadow: 0 24px 80px #0008;
+    color: #e7edf6;
+    overflow: hidden;
+    animation: quantAiEnter .25s ease both;
+}
+
+#quantAiPanel[hidden] {
+    display: none !important;
+}
+
+@keyframes quantAiEnter {
+    from {opacity:0;transform:translateY(12px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.qa-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:17px;
+    border-bottom:1px solid #ffffff12;
+}
+
+.qa-title {
+    font-size:16px;
+    font-weight:600;
+    color:#e5c17c;
+}
+
+.qa-subtitle {
+    font-size:11px;
+    color:#a1afc2;
+    margin-top:4px;
+}
+
+.qa-close {
+    background:transparent;
+    border:0;
+    color:#c4cfdd;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.qa-messages {
+    flex:1;
+    overflow:auto;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.qa-message {
+    padding:12px;
+    border:1px solid #ffffff10;
+    border-radius:10px;
+    background:#ffffff06;
+    font-size:13px;
+    line-height:1.65;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.qa-message.user {
+    background:#d5b36b15;
+    border-color:#d5b36b30;
+    align-self:flex-end;
+}
+
+.qa-suggestions {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+}
+
+.qa-suggestions button {
+    padding:9px;
+    border:1px solid #9fb3cf25;
+    border-radius:8px;
+    background:#ffffff05;
+    color:#c9d4e4;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.qa-suggestions button:hover {
+    border-color:#e5c17c88;
+    background:#e5c17c0a;
+}
+
+.qa-form {
+    display:flex;
+    gap:8px;
+    padding:12px;
+    border-top:1px solid #ffffff12;
+}
+
+.qa-form input {
+    flex:1;
+    min-width:0;
+    padding:11px;
+    border:1px solid #ffffff20;
+    border-radius:8px;
+    background:#0d1520;
+    color:#edf2fa;
+    font-size:13px;
+}
+
+.qa-form button {
+    border:0;
+    border-radius:8px;
+    padding:0 15px;
+    background:#e5c17c;
+    color:#17130c;
+    cursor:pointer;
+}
+
+.qa-footer {
+    padding:0 12px 12px;
+    font-size:10px;
+    color:#9daec2;
+    text-align:center;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #quantAiPanel {animation:none}
+}
+
+
+/* V164 Chat Workspace */
+
+html body #quantAiPanel {
+    width: min(510px,calc(100vw - 30px)) !important;
+    height: min(680px,calc(100dvh - 95px)) !important;
+    background: linear-gradient(
+        145deg,#1e2a39f5,#0d141ffb
+    ) !important;
+    border-color:#9bb2cc35 !important;
+    box-shadow:0 25px 90px #0008 !important;
+}
+
+html body #quantAiPanel.qa-expanded {
+    width:min(850px,calc(100vw - 30px)) !important;
+    height:calc(100dvh - 95px) !important;
+}
+
+#quantAiPanel .qa-header {
+    padding:14px 17px !important;
+}
+
+#quantAiPanel .qa-tools {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 14px;
+    border-bottom:1px solid #ffffff0d;
+}
+
+#quantAiPanel .qa-tools button {
+    background:#ffffff07 !important;
+    border:1px solid #ffffff15 !important;
+    color:#b8c7db !important;
+    border-radius:7px !important;
+    padding:6px 10px !important;
+    font-size:11px !important;
+    cursor:pointer;
+}
+
+#quantAiPanel #qaEnableAI {
+    color:#e5c17c !important;
+    border-color:#e5c17c40 !important;
+}
+
+#quantAiPanel .qa-message {
+    font-size:13px !important;
+    line-height:1.65 !important;
+    padding:10px 12px !important;
+    background:transparent !important;
+    border:0 !important;
+    flex-shrink:0;
+}
+
+#quantAiPanel .qa-message.user {
+    max-width:85%;
+    background:#29374a !important;
+    border:1px solid #ffffff0b !important;
+    border-radius:14px 14px 4px 14px !important;
+}
+
+#quantAiPanel .qa-messages {
+    gap:10px !important;
+    min-height:0 !important;
+}
+
+#quantAiPanel .qa-form {
+    margin:8px 12px !important;
+    padding:7px !important;
+    background:#182332 !important;
+    border:1px solid #9db4cf30 !important;
+    border-radius:12px !important;
+}
+
+#quantAiPanel .qa-form input {
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    font-size:13px !important;
+}
+
+#quantAiPanel .qa-form button {
+    background:linear-gradient(
+        135deg,#f3d697,#c99c49
+    ) !important;
+}
+
+#quantAiPanel .qa-footer {
+    font-size:10px !important;
+    line-height:1.4;
+}
+
+
+
+/* V166 Premium Conversation Workspace */
+
+html body #quantAiPanel {
+    width:min(570px,calc(100vw - 24px)) !important;
+    border-radius:20px !important;
+    background:linear-gradient(
+        155deg,
+        rgba(29,42,58,.97),
+        rgba(11,17,26,.98)
+    ) !important;
+    backdrop-filter:blur(30px) saturate(140%);
+}
+
+#quantAiPanel .qa-header {
+    background:linear-gradient(
+        110deg,#d7b36b0b,transparent
+    );
+}
+
+#quantAiPanel .qa-title {
+    font-size:18px !important;
+    letter-spacing:-.4px;
+    font-weight:600 !important;
+}
+
+#quantAiPanel .qa-message {
+    font-size:14px !important;
+    font-weight:400 !important;
+    line-height:1.65 !important;
+    letter-spacing:0 !important;
+    max-width:100%;
+    text-align:left !important;
+}
+
+#quantAiPanel .qa-message:not(.user) {
+    padding:12px 15px !important;
+    border-left:2px solid #c5a46665 !important;
+    background:#ffffff03 !important;
+    border-radius:0 10px 10px 0 !important;
+}
+
+#quantAiPanel .qa-message.user {
+    max-width:80%;
+    background:linear-gradient(
+        135deg,#2c3b4e,#202b39
+    ) !important;
+    border-radius:15px 15px 4px 15px !important;
+}
+
+#quantAiPanel .qa-suggestions {
+    gap:6px !important;
+}
+
+#quantAiPanel .qa-suggestions button {
+    font-size:12px !important;
+    min-height:36px !important;
+    padding:7px !important;
+    font-weight:500 !important;
+}
+
+#quantAiPanel .qa-form {
+    border-radius:15px !important;
+    padding:7px !important;
+}
+
+#quantAiPanel .qa-form input {
+    font-size:14px !important;
+    font-weight:400 !important;
+}
+
+#quantAiPanel .qa-form button {
+    border-radius:10px !important;
+    min-width:58px;
+}
+
+#quantAiPanel .qa-message {
+    animation:qaMessageEnter .18s ease both;
+}
+
+@keyframes qaMessageEnter {
+    from {opacity:0;transform:translateY(5px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:600px){
+
+    html body #quantAiPanel,
+    html body #quantAiPanel.qa-expanded {
+        right:8px !important;
+        bottom:65px !important;
+        width:calc(100vw - 16px) !important;
+        height:calc(100dvh - 85px) !important;
+    }
+
+    #quantAiPanel .qa-form input {
+        font-size:16px !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    #quantAiPanel .qa-message {
+        animation:none !important;
+    }
+}
+
+
+
+/* V168 Seamless AI Workspace */
+
+#quantAiPanel .qa-tools {
+    flex-wrap:wrap !important;
+    gap:6px !important;
+    padding:9px 14px !important;
+}
+
+#quantAiPanel #qaEnableAI {
+    background:#d9b77412 !important;
+    color:#e5c17c !important;
+    border-color:#d9b77435 !important;
+}
+
+#quantAiPanel .qa-tools button:disabled {
+    opacity:.55;
+    cursor:default;
+}
+
+#quantAiPanel #qaStopGeneration:not(:disabled) {
+    color:#f3b2b2 !important;
+    border-color:#f3b2b240 !important;
+}
+
+#quantAiPanel .qa-form {
+    align-items:flex-end !important;
+    background:linear-gradient(
+        145deg,#233044,#17212e
+    ) !important;
+    padding:9px !important;
+}
+
+#quantAiPanel .qa-form textarea {
+    flex:1;
+    min-width:0;
+    min-height:38px;
+    max-height:120px;
+    resize:none;
+    padding:10px;
+    background:transparent !important;
+    border:0 !important;
+    outline:none !important;
+    box-shadow:none !important;
+    color:#edf2fa !important;
+    font:inherit;
+    font-size:14px !important;
+    line-height:1.5;
+}
+
+#quantAiPanel .qa-form textarea::placeholder {
+    color:#8d9db2;
+}
+
+#quantAiPanel .qa-form button {
+    min-height:38px;
+    flex-shrink:0;
+}
+
+#quantAiPanel .qa-footer {
+    min-height:22px;
+    color:#9aacc0 !important;
+    font-size:10px !important;
+}
+
+#quantAiPanel .qa-messages {
+    scrollbar-width:thin;
+    scrollbar-color:#45566b transparent;
+    overscroll-behavior:contain;
+}
+
+#quantAiPanel .qa-message.user {
+    box-shadow:0 3px 12px #00000015;
+}
+
+#quantAiPanel .qa-message:not(.user) {
+    background:transparent !important;
+    border-left-color:#d9b77440 !important;
+}
+
+#quantAiPanel .qa-close:hover {
+    color:#ffffff !important;
+}
+
+@media(max-width:600px){
+
+    #quantAiPanel .qa-form textarea {
+        font-size:16px !important;
+    }
+
+    #quantAiPanel .qa-tools button {
+        min-height:32px;
+    }
+}
+
+
+
+/* V170 Interactive Research Workspace */
+
+#quantAiPanel .qa-research-workspace[hidden],
+#quantAiPanel .qa-library[hidden] {
+    display:none !important;
+}
+
+#quantAiPanel .qa-research-workspace {
+    padding:8px 12px;
+    flex-shrink:0;
+    max-height:190px;
+    overflow:auto;
+}
+
+#quantAiPanel .qa-company-card {
+    padding:10px;
+    border:1px solid #c6a56730;
+    border-radius:12px;
+    background:linear-gradient(
+        145deg,#263347,#192433
+    );
+}
+
+#quantAiPanel .qa-company-heading {
+    font-size:13px;
+    font-weight:600;
+    color:#e8c681;
+}
+
+#quantAiPanel .qa-company-note {
+    font-size:10px;
+    color:#a3b0c1;
+    margin:3px 0 8px;
+}
+
+#quantAiPanel .qa-company-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px;
+}
+
+#quantAiPanel .qa-metric {
+    min-width:0;
+    background:#ffffff06;
+    padding:8px;
+    border-radius:7px;
+}
+
+#quantAiPanel .qa-metric small {
+    display:block;
+    color:#a5b3c5;
+    font-size:10px;
+    margin-bottom:5px;
+}
+
+#quantAiPanel .qa-metric strong {
+    display:block;
+    font-size:13px;
+    color:#f0f3f8;
+    overflow-wrap:anywhere;
+}
+
+#quantAiPanel .qa-followups {
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding-top:8px;
+}
+
+#quantAiPanel .qa-followups button,
+#quantAiPanel .qa-library button {
+    border:1px solid #42536b;
+    background:#1c293a;
+    color:#dce5f1;
+    border-radius:8px;
+    font-size:11px;
+    padding:7px 10px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+#quantAiPanel .qa-followups button:hover,
+#quantAiPanel .qa-library button:hover {
+    border-color:#d9b774;
+    color:#e8c681;
+}
+
+#quantAiPanel .qa-library {
+    padding:12px;
+    max-height:220px;
+    overflow:auto;
+    background:#172232;
+    border-bottom:1px solid #344359;
+}
+
+#quantAiPanel .qa-library > strong {
+    display:block;
+    font-size:12px;
+    color:#e8c681;
+    margin-bottom:10px;
+}
+
+#quantAiPanel .qa-library-row {
+    display:flex;
+    gap:5px;
+    margin:6px 0;
+}
+
+#quantAiPanel .qa-library-row button:first-child {
+    flex:1;
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    text-align:left;
+}
+
+#quantAiPanel .qa-library-row button:last-child {
+    color:#e9a5a5;
+}
+
+@media(max-width:600px){
+
+    #quantAiPanel .qa-company-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    #quantAiPanel .qa-research-workspace {
+        max-height:155px;
+    }
+}
+
+
+
+/* V171 Research Intelligence Pro */
+
+#quantAiPanel .qa-visual {
+    margin-top:12px;
+    padding:12px;
+    border:1px solid #405168;
+    background:#172232;
+    border-radius:12px;
+    white-space:normal;
+    min-width:0;
+}
+
+#quantAiPanel .qa-table-scroll {
+    overflow-x:auto;
+    max-height:380px;
+}
+
+#quantAiPanel .qa-compare-table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+    text-align:left;
+}
+
+#quantAiPanel .qa-compare-table th {
+    color:#e0bd78;
+    background:#263447;
+    font-weight:600;
+    position:sticky;
+    top:0;
+}
+
+#quantAiPanel .qa-compare-table td,
+#quantAiPanel .qa-compare-table th {
+    padding:10px 8px;
+    border-bottom:1px solid #ffffff12;
+    min-width:85px;
+    overflow-wrap:anywhere;
+}
+
+#quantAiPanel .qa-compare-table tr:nth-child(even) {
+    background:#ffffff03;
+}
+
+#quantAiPanel .qa-chart-title {
+    display:block;
+    color:#e0bd78;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+#quantAiPanel .qa-chart-controls {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:10px;
+}
+
+#quantAiPanel .qa-chart-controls select {
+    min-width:0;
+    background:#233146;
+    color:#dce5f0;
+    border:1px solid #405168;
+    border-radius:7px;
+    padding:6px 8px;
+    font-size:11px;
+}
+
+#quantAiPanel .qa-chart-stats {
+    font-size:11px;
+    line-height:1.7;
+    color:#c8d4e5;
+    padding:6px 0;
+}
+
+#quantAiPanel .qa-history-canvas {
+    display:block;
+    width:100%;
+    height:auto;
+    cursor:crosshair;
+}
+
+#quantAiPanel .qa-chart-tooltip {
+    min-height:20px;
+    color:#e0bd78;
+    font-size:11px;
+    padding:7px;
+    background:#ffffff05;
+    border-radius:7px;
+}
+
+#quantAiPanel .qa-chart-note {
+    display:block;
+    color:#a5b4c8;
+    font-size:10px;
+    margin-top:8px;
+}
+
+#quantAiPanel .qa-timeline-item {
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    padding:8px 12px 16px;
+    margin-left:6px;
+    border-left:2px solid #d9b77460;
+}
+
+#quantAiPanel .qa-timeline-item:before {
+    content:"";
+    position:absolute;
+    left:-5px;
+    top:13px;
+    width:8px;
+    height:8px;
+    background:#e0bd78;
+    border-radius:50%;
+}
+
+#quantAiPanel .qa-timeline-item strong {
+    color:#e0bd78;
+    font-size:12px;
+}
+
+#quantAiPanel .qa-timeline-item span {
+    font-size:13px;
+    color:#dce5f0;
+}
+
+#quantAiPanel .qa-coverage-progress {
+    width:100%;
+    height:7px;
+    accent-color:#d9b774;
+    margin-bottom:10px;
+}
+
+#quantAiPanel .qa-coverage-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    padding:8px 2px;
+    border-bottom:1px solid #ffffff0c;
+}
+
+#quantAiPanel .qa-available {
+    color:#a5d8ba;
+    font-size:11px;
+}
+
+#quantAiPanel .qa-missing {
+    color:#d3b08c;
+    font-size:11px;
+}
+
+#quantAiPanel .qa-followups {
+    scrollbar-width:thin;
+    scrollbar-color:#42536b transparent;
+}
+
+#quantAiPanel .qa-tools button {
+    font-size:11px !important;
+    padding:6px 9px !important;
+}
+
+@media(max-width:600px){
+
+    #quantAiPanel .qa-visual {
+        padding:8px;
+    }
+
+    #quantAiPanel .qa-compare-table {
+        font-size:11px;
+    }
+
+    #quantAiPanel .qa-chart-controls select {
+        font-size:11px;
+    }
+}
+
+
+
+/* V172 Inline Research Layout */
+
+#quantAiPanel .qa-research-workspace {
+    position:static !important;
+    max-height:none !important;
+    overflow:visible !important;
+    padding:6px 0 12px !important;
+    width:100%;
+    box-sizing:border-box;
+}
+
+#quantAiPanel .qa-company-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+#quantAiPanel .qa-company-card {
+    border-radius:12px;
+    padding:12px;
+}
+
+#quantAiPanel .qa-metric {
+    padding:10px;
+}
+
+#quantAiPanel .qa-followups {
+    flex-wrap:wrap;
+    overflow:visible;
+}
