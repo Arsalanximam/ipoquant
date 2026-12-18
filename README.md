@@ -63,6 +63,100 @@ The heatmap follows the market table filters and displays available percentages,
 
 </div>
 
+<!-- IPOQUANT-GALLERY-START -->
+
+## Explore the Platform
+
+Explore the research, comparison and market analysis tools available in IPO Quant. Select any screenshot to view it at full resolution.
+
+### Company Research
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>Company Overview</h4>
+<a href="docs/ipoquant/company.png">
+<img src="docs/ipoquant/company.png" width="100%" alt="Company Overview">
+</a>
+<p>Explore offer details, subscription demand, ownership and use of funds.</p>
+</td>
+<td width="50%" valign="top">
+<h4>Financial Analysis</h4>
+<a href="docs/ipoquant/financials.png">
+<img src="docs/ipoquant/financials.png" width="100%" alt="Financial Analysis">
+</a>
+<p>Review annual revenue, profitability, growth and financial ratios.</p>
+</td>
+</tr>
+</table>
+
+### Valuation and Comparison
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>Valuation Intelligence</h4>
+<a href="docs/ipoquant/valuation.png">
+<img src="docs/ipoquant/valuation.png" width="100%" alt="Valuation Intelligence">
+</a>
+<p>Examine valuation multiples, operating margins and peer benchmarks.</p>
+</td>
+<td width="50%" valign="top">
+<h4>Financial Comparison</h4>
+<a href="docs/ipoquant/compare.png">
+<img src="docs/ipoquant/compare.png" width="100%" alt="Financial Comparison">
+</a>
+<p>Compare company financial metrics across matching financial years.</p>
+</td>
+</tr>
+</table>
+
+### Historical Analytics and Calendar
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>Historical Performance</h4>
+<a href="docs/ipoquant/history.png">
+<img src="docs/ipoquant/history.png" width="100%" alt="Historical Performance">
+</a>
+<p>Explore historical listing returns, market statistics and annual trends.</p>
+</td>
+<td width="50%" valign="top">
+<h4>IPO Calendar</h4>
+<a href="docs/ipoquant/calendar.png">
+<img src="docs/ipoquant/calendar.png" width="100%" alt="IPO Calendar">
+</a>
+<p>Track application openings, closing dates, allotments and listings.</p>
+</td>
+</tr>
+</table>
+
+### Market Intelligence
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>Subscription Intelligence</h4>
+<a href="docs/ipoquant/demand.png">
+<img src="docs/ipoquant/demand.png" width="100%" alt="Subscription Intelligence">
+</a>
+<p>Monitor subscription leaders, demand breadth and market participation.</p>
+</td>
+<td width="50%" valign="top">
+<h4>GMP History</h4>
+<a href="docs/ipoquant/premium.png">
+<img src="docs/ipoquant/premium.png" width="100%" alt="GMP History">
+</a>
+<p>Review recorded unofficial premium movements and historical changes.</p>
+</td>
+</tr>
+</table>
+
+---
+
+<!-- IPOQUANT-GALLERY-END -->
+
 ## Technology Stack
 
 | Layer | Technologies |
