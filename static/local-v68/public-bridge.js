@@ -167,6 +167,48 @@
 
         const endpoint = url.pathname + url.search;
 
+        const detail=url.pathname.match(
+            /^\/api\/ipo\/([^/]+)(?:\/(history|financials))?$/
+        );
+
+        let current=null;
+
+        if(detail){
+
+            const name=decodeURIComponent(
+                detail[1]
+            ).trim();
+
+            current=window.rows75?.get(name)?.item;
+
+            if(!current){
+
+                const list=await jsonFile(
+                    '/data/ipos.json'
+                );
+
+                const exact=(
+                    Array.isArray(list)?list:[]
+                ).filter(x=>x.company===name);
+
+                if(exact.length===1)
+                    current=exact[0];
+            }
+
+            if(current?.notice72===true){
+
+                if(detail[2])
+                    return errorResponse(
+                        "Report not published yet",404
+                    );
+
+                return Response.json({
+                    ...current,
+                    summaryOnly:true
+                });
+            }
+        }
+
         const [snapshot,manifest] = await Promise.all([
             jsonFile("/data/v68-routes.json"),
             jsonFile("/data/manifest.json")
@@ -278,6 +320,9 @@
                 );
             }
         }
+
+        if(current && !detail[2])
+            return Response.json({...current,summaryOnly:true});
 
         return errorResponse(
             "Data unavailable in this public snapshot: "
