@@ -10,15 +10,23 @@
         "Valuation",
         
         "Research",
-        "News",
-        "Data Quality"
-    ];
+        "News"];
 
     let active = "Overview";
     let lastHero = null;
     let scheduled = false;
 
     function classify(el) {
+
+        if(el.dataset.panel83)
+            return el.dataset.panel83
+
+        if(el.matches(".quant61-evidence,.financial-intelligence"))
+            return "Financials"
+
+        if(el.matches(".iv6-valuation-details"))
+            return "Valuation"
+        
 
         if (el.matches(".analysis-hero, .ipo-info-strip, .facts52"))
             return "Overview";

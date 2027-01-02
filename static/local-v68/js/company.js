@@ -2878,7 +2878,41 @@ function renderResult(data, history, financials){
 
 
   const gmp = data.gmp_value;
-  const analytics = history?.analytics || {};
+  
+  const analytics = {...(history?.analytics || {})};
+
+  if(Number.isFinite(gmp)){
+    analytics.current_gmp=gmp
+
+    const a=(data.points81||[])
+      .map(x=>x[1])
+      .filter(Number.isFinite)
+
+    if(
+      a.length &&
+      a.at(-1)===gmp &&
+      !analytics.snapshot_count
+    ){
+      analytics.snapshot_count=a.length
+      analytics.highest_gmp=Math.max(...a)
+      analytics.lowest_gmp=Math.min(...a)
+
+      if(a.length>1){
+        const diff=+(gmp-a.at(-2)).toFixed(2)
+
+        analytics.gmp_change=diff
+        analytics.gmp_change_total=
+          +(gmp-a[0]).toFixed(2)
+
+        analytics.trend=
+          diff>0?'Rising':
+          diff<0?'Falling':'Unchanged'
+      }else{
+        analytics.trend='First quote'
+      }
+    }
+  }
+
   const visibleStatus = getCurrentIPOStatus(data);
   const mechanical = buildMechanicalVerdict(data, history, financials);
   const analysisV2 = buildAnalysisV2(data, history, mechanical);
@@ -2904,8 +2938,11 @@ function renderResult(data, history, financials){
     </div>
   `).join("");
 
-  const estimatedPrice = data.estimated_listing_price;
-  const estimatedPremium = data.estimated_listing_premium;
+  const estimatedPrice =
+       Number.isFinite(gmp)&&Number(data.price)>0
+       ?+(Number(data.price)+gmp).toFixed(2)
+       :data.estimated_listing_price;
+  const estimatedPremium = data.gmp_pct ?? data.estimated_listing_premium;
   const lotInvestment = data.lot_investment;
 
   const pre = visibleStatus === "upcoming";
@@ -3047,7 +3084,7 @@ ${plain(statusDisplay(visibleStatus))}
 </details>
 </div>
 
-${companyFacts52(data,financials,mechanical)}
+${companyFacts52(data,financials,mechanical,history)}
 
 <div class="detail-grid">
       ${gmp !== null && gmp !== undefined ? `
@@ -3065,7 +3102,7 @@ ${companyFacts52(data,financials,mechanical)}
           <div class="gmp-asof">As of ${plain(data.gmp_as_of)} · Anchor: ${data.anchor === true ? "Yes" : data.anchor === false ? "No" : "Unknown"}</div>
         </div>` : ""}
 
-      ${analytics ? `
+      ${(analytics.snapshot_count || Number.isFinite(gmp)) ? `
         <div class="block">
           <p class="block-title">GMP Analytics</p>
           <div class="analytics">
@@ -3085,7 +3122,7 @@ ${companyFacts52(data,financials,mechanical)}
           <div><span style="color:var(--muted)">IPO Size</span><strong style="float:right">${plain(data.ipo_size)}</strong></div>
           <div><span style="color:var(--muted)">Lot Size</span><strong style="float:right">${plain(data.lot_size)}</strong></div>
           <div><span style="color:var(--muted)">Listing Date</span><strong style="float:right">${formatIPODate(data.listing_date)}</strong></div>
-          <div><span style="color:var(--muted)">Estimated Listing</span><strong style="float:right">${money(estimatedPrice)}</strong></div>
+          <div><span style="color:var(--muted)">GMP-based estimate</span><strong style="float:right">${money(estimatedPrice)}</strong></div>
           <div><span style="color:var(--muted)">Estimated Premium</span><strong style="float:right">${estimatedPremium === null || estimatedPremium === undefined ? "—" : `${estimatedPremium}%`}</strong></div>
         </div>
       </div>
@@ -3118,14 +3155,14 @@ ${companyFacts52(data,financials,mechanical)}
       </div>
     ` : ""}
 
-    ${renderMomentumIntelligence(history)}
+    ${history?.analytics?.gmp_momentum ? renderMomentumIntelligence(history) : ""}
 
-    ${renderSubscriptionIntelligence(history,data)}
+    
     <span id="iv78CompanyIdentity"
           data-company="${escapeHTML(data.company || '')}"
           hidden></span>
 
-    ${renderDataIntelligence(data)}
+    
 
     ${renderQuantResearch61(financials,history)}
 
@@ -3139,13 +3176,14 @@ ${renderMarketAnomalies(data)}
 
     ${renderCompanyIntelligence(financials)}
     ${renderDocumentResearch(data)}
-    ${renderNewsIntelligence(data)}
+    
 
     
 
   `;
 
   resultBox.classList.add("show");
+  window.panels83?.(resultBox,data);
 
   const goToDashboard = () => {
     resultBox.classList.remove("show");
@@ -5258,7 +5296,7 @@ function renderFinancialRiskV80(financials){
 }
 
 
-function companyFacts52(d,f,model){
+function companyFacts52(d,f,model,h){
 
  const p=f?.company_intelligence?.sections||{};
  const e=f?.business_document_evidence||{};
@@ -5311,23 +5349,73 @@ const cell=(k,x,u)=>num(x)
   ?row(k,x.toFixed(2)+u):"";
 
 
-const bid=(label,x)=>num(x)&&x>=0
- ?row(
-   label,
-   x.toFixed(2)+'x'+
-   '<meter aria-label="'+label+
-   ' up to 1x" min="0" max="1" value="'+
-   Math.min(x,1)+
-   '" style="display:block;width:100%;height:10px"></meter>'
- ):"";
 
-const demand=
- bid("Overall",d.sub_overall)+
- bid("Institutions (QIB)",d.sub_qib)+
- bid("Non-institutional (NII)",d.sub_nii)+
- bid("Individual (IND)",d.sub_ind)+
- bid("Retail",d.sub_retail);
+const cats=(
+ h?.analytics?.subscription_intelligence||
+ h?.subscription_intelligence
+)?.categories||{};
 
+const keys=[
+ 'overall',
+ 'qib',
+ 'nii',
+ d.sub_ind!=null&&d.categories813?.[2]==null
+ ?'ind':'retail'
+];
+
+const ist=t=>
+ t&&Number.isFinite(Date.parse(t))
+ ?' &middot; '+new Date(t).toLocaleString(
+ 'en-IN',{
+ timeZone:'Asia/Kolkata',
+ day:'2-digit',
+ month:'short',
+ hour:'2-digit',
+ minute:'2-digit',
+ hour12:true
+ })+' IST':'';
+
+const demand=keys.map((k,i)=>{
+
+ const x=d['sub_'+k]??cats[k]?.current;
+ const ok=num(x)&&x>=0;
+
+ const label=[
+  'Overall','QIB','NII',
+  k==='ind'?'IND':'Retail'
+ ][i];
+
+ return '<div style="min-width:0;background:#172235;border-radius:6px;padding:7px 2px;text-align:center">'+
+ '<span style="font-size:11px;color:#bac9dd">'+
+ label+'</span>'+
+ '<strong style="display:block;font-size:13px;overflow-wrap:anywhere">'+
+ (ok?x.toFixed(2)+'x':'&mdash;')+
+ '</strong></div>';
+
+}).join('');
+
+const meta=[
+ d.subscription_source
+ ?'Overall &middot; '+text(d.subscription_source)+
+ ist(d.subscription_retrieved_at):'',
+
+ d.categories813
+ ?'Categories &middot; InvestorGain'+
+ ist(new Date(d.categoryTime813).toISOString()):''
+
+].filter(Boolean).join('<br>');
+const trends=keys.some(
+ k=>cats[k]?.snapshot_count>1 &&
+ validBid(cats[k]?.current)
+)
+ ? '<details style="margin:6px 0;max-width:100%;overflow:auto">'+
+ '<summary style="cursor:pointer;padding:6px 0">'+
+ 'Subscription trends</summary>'+
+ renderSubscriptionIntelligence(h,d).replace(
+ '<p class="block-title">Subscription Intelligence</p>',
+ ''
+ )+'</details>'
+ :'';
 const fin=
  cell("Revenue growth",a.revenue_growth,"%")+
  cell("Profit after tax growth",a.pat_growth,"%")+
@@ -5346,13 +5434,11 @@ let names=text(p.promoters)
 if(/Holding \(post-issue\)/i.test(names))
  names=names.split(/\s+The promoters of the company are /i)[0];
 
-const g=num(d.gmp_value)
- ?row(
-   "Grey market premium (unofficial)",
-   money(d.gmp_value)+
-   (num(d.gmp_pct)?" ("+d.gmp_pct.toFixed(2)+"%)":"")
- ):"";
 
+const notes=[...model.guard,...model.risks]
+ .filter(x=>!/^no category breakdown$/i.test(
+ String(x).trim()
+ ));
 return '<div class="facts52">'+
 '<h3>Offer details</h3><dl>'+
 
@@ -5388,24 +5474,21 @@ return '<div class="facts52">'+
  
 '</dl>'+
 
-(demand?group("Subscription",demand)+
 
-    '<small>1x means bids match the shares offered.'+
 
-    (num(d.sub_overall)&&
-    ![d.sub_qib,d.sub_nii,d.sub_ind,d.sub_retail].some(num)?
-    ' Only overall demand is available.':'')+
+'<h3>Subscription Intelligence</h3>'+
+'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">'+
+demand+'</div>'+
 
-    '</small>':
+(meta?
+'<small style="display:block;margin-top:5px;font-size:11px;line-height:1.5">'+
+meta+'</small>':'')+
 
-    '<h3>Subscription</h3><p>Subscription data is unavailable.</p>')+
-
-    group("Grey market",g)+
-
+trends+
 group("Financials "+text(f?.latest_annual_period),fin)+
- (model.guard.length || model.risks.length ?
- '<p class="review58"><b>Review</b> &middot; '+escapeHTML([...model.guard,...model.risks].join(" / "))+'</p>':"")+
- (d.subscription_source ? '<small>Overall demand source &middot; '+text(d.subscription_source)+' '+text(d.subscription_retrieved_at)+'</small>' : "")+
+ (notes.length ?
+ '<p class="review58"><b>Review</b> &middot; '+escapeHTML(notes.join(" / "))+'</p>':"")+
+
 
 '<div class="stories54">'+
 

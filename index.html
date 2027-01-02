@@ -1914,7 +1914,22 @@ html body #currentGmpTableView table.iv468-ready th{
 
 </style>
 
-</head>
+<style>
+    #currentGmpTableView #recentTable .peer73,
+    #currentGmpGrid .peer73{
+        color:#ebeff5!important;
+        overflow-wrap:anywhere!important;
+    }
+
+    #currentGmpTableView #recentTable .peer73 span,
+    #currentGmpGrid .peer73 span{
+        font-weight:800!important;
+        color:inherit!important;
+        display:inline-block!important;
+        max-width:100%!important;
+        white-space:normal!important;
+    }
+    </style><link rel="stylesheet" href="/static/ui/market.css?v=851"></head>
 
 <body>
 
@@ -2110,9 +2125,9 @@ html body #currentGmpTableView table.iv468-ready th{
 
   <div class="card">
 
-    <div class="card-head current-gmp-head">
+    <small id="feed85" role="status">Checking feeds...</small><div class="card-head current-gmp-head">
       <div class="current-gmp-title-area">
-        <div class="card-title">Current IPO GMP</div>
+        <div class="card-title">GMP snapshots (unofficial)</div>
         <div class="section-subtitle">Latest tracked snapshots</div>
         <div class="market-filter" role="group" aria-label="IPO market filter">
           <button type="button" id="allMarketBtn" class="active">ALL</button>
@@ -2121,13 +2136,14 @@ html body #currentGmpTableView table.iv468-ready th{
         </div>
       </div>
       <div class="current-gmp-toolbar">
-        <div class="view-toggle" role="group" aria-label="Current IPO GMP view">
+        <div class="view-toggle" role="group" aria-label="GMP snapshots (unofficial) view">
           <button type="button" id="tableViewBtn" class="active">TABLE</button>
           <button type="button" id="gridViewBtn">GRID</button>
         </div>
       </div>
     </div>
 
+    
     <div id="currentGmpGrid" class="current-gmp-grid current-gmp-view" hidden></div>
 
     <div id="currentGmpTableView" class="table-wrap current-gmp-view">
@@ -2151,7 +2167,7 @@ html body #currentGmpTableView table.iv468-ready th{
           </tr>
         </thead>
 
-        <tbody id="recentTable">
+        <tbody id="recentTable"><tr><td colspan="12" aria-label="Loading IPOs"><div class="s85"></div><div class="s85"></div><div class="s85"></div></td></tr>
         </tbody>
 
       </table>
@@ -2375,14 +2391,14 @@ html body #currentGmpTableView table.iv468-ready th{
 <script src="/static/local-v68/js/request-manager.js?v=1797099501"></script>
 <script src="/static/local-v68/js/state.js?v=1797099501"></script>
 <script src="/static/local-v68/js/utils.js?v=1797099501"></script>
-<script src="/static/local-v68/js/market.js?v=phone59"></script>
-<script src="/static/local-v68/js/status.js?v=1797099501"></script>
+<script src="/static/local-v68/js/market.js?v=8401"></script>
+<script src="/static/local-v68/js/status.js?v=8301"></script>
 <script src="/static/local-v68/js/search.js?v=1797099501"></script>
 <script src="/static/local-v68/js/weekly.js?v=1797099501"></script>
-<script src="/static/local-v68/js/dashboard.js?v=1797099501"></script>
+<script src="/static/local-v68/js/dashboard.js?v=851"></script>
 <script src="/static/local-v68/js/charts.js?v=ind47-1797099501"></script>
 <script src="/static/local-v68/js/intelligence.js?v=research58"></script>
-<script src="/static/local-v68/js/company.js?v=quant61-no-export-20261216-163103-973395"></script>
+<script src="/static/local-v68/js/company.js?v=813"></script>
 <script src="/static/local-v68/js/app.js?v=1797099501"></script>
 <script src="/static/local-v68/js/historical.js?v=research58"></script>
 <script src="/static/local-v68/js/comparison.js?v=ind47-1797099501"></script>
@@ -2398,7 +2414,7 @@ html body #currentGmpTableView table.iv468-ready th{
 <script src="/static/local-v68/js/professional.js?v=1797099501"></script>
 <script src="/static/local-v68/js/dashboard-layout.js?v=1797099501"></script>
 <script src="/static/local-v68/js/research-v6.js?v=1797099501"></script>
-<script src="/static/local-v68/js/research-tabs.js?v=sub55"></script>
+<script src="/static/local-v68/js/research-tabs.js?v=804"></script>
 <script src="/static/local-v68/js/layout-cleanup.js?v=1797099501"></script>
 <script src="/static/local-v68/js/historical-explorer.js?v=1797099501"></script>
 <script src="/static/local-v68/js/watchlist.js?v=1797099501"></script>
@@ -2422,9 +2438,9 @@ html body #currentGmpTableView table.iv468-ready th{
 <script src="/static/local-v68/js/market-auto-sync.js?v=1797165778"></script>
 <script src="/static/local-v68/js/customer-layout-cleanup.js?v=1797105235"></script>
 
-<script src="/static/local-v68/js/mobile-final-table.js?v=1797105911"></script>
+<script src="/static/local-v68/js/mobile-final-table.js?v=741797536187"></script>
 <script src="/static/local-v68/js/mobile-header.js?v=quant60-20261216-162553-632373"></script>
-<script src="/static/local-v68/js/mobile-compact-market.js?v=quant60-20261216-162553-632373"></script>
+<script src="/static/local-v68/js/mobile-compact-market.js?v=741797536187"></script>
 <script src="/static/local-v68/js/mobile-horizontal-labels.js?v=quant60-20261216-162553-632373"></script>
 <script src="/static/local-v68/js/mobile-space-optimization.js?v=1797106276"></script>
 <script src="/static/local-v68/js/live-market-sync.js?v=ind47-1797166131"></script>
@@ -2436,7 +2452,7 @@ html body #currentGmpTableView table.iv468-ready th{
 <script src="/static/local-v68/js/research-terminal-v62.js?v=1797167828"></script>
 <script src="/static/local-v68/js/financial-charts-v65.js?v=1797168111"></script>
 <script src="/static/local-v68/js/unified-analytics-v66.js?v=1797168162"></script>
-<script src="/static/local-v68/js/market-heatmap-v71.js?v=ind47-reload1-1797168765"></script>
+<script src="/static/local-v68/js/market-heatmap-v71.js?v=771797537171"></script>
 <script src="/static/local-v68/js/research-navigation-v73.js?v=1797168797"></script>
 <script src="/static/local-v68/js/financial-breakdown-v74.js?v=1797168854"></script>
 <script src="/static/local-v68/js/comparison-v75.js?v=1797168904"></script>
@@ -2446,7 +2462,7 @@ html body #currentGmpTableView table.iv468-ready th{
 <script src="/static/local-v68/js/historical-accuracy-v82.js?v=1797169732"></script>
 <script src="/static/local-v68/js/sector-performance-v83.js?v=1797169838"></script>
 <script src="/static/local-v68/js/research-layout-v85.js?v=1797169963"></script>
-<script src="/static/local-v68/js/quant-ai.js?v=research58"></script>
+<script src="/static/local-v68/js/quant-ai.js?v=851"></script>
 <script id="iq280-script">
 
 (()=>{
@@ -2472,7 +2488,7 @@ html body #currentGmpTableView table.iv468-ready th{
                     </div>
                 </div>
                 <div class="iqSignatureLanguage">
-                    Ask in your language
+                    English & Hinglish
                 </div>
             </div>
 
@@ -4847,7 +4863,7 @@ html body #currentGmpTableView [data-q66-badge] {
             )
         ).find(el=>
             !el.children.length &&
-            /^current ipo gmp$/i.test(text(el))
+            /^ipo valuations$/i.test(text(el))
         );
 
         mark(heading,"heading");
@@ -6327,7 +6343,796 @@ html:is(
 
 })();
 </script>
-</body>
+<style id="iq72">
+
+#currentGmpTableView #recentTable td.name-col .company-cell{
+ display:block!important;
+ width:100%!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+ text-align:left!important;
+}
+
+#currentGmpTableView #recentTable td.name-col .iq280AskCompany{
+ display:block!important;
+ width:fit-content!important;
+ margin:4px 0!important;
+ max-width:100%!important;
+}
+
+#currentGmpTableView #recentTable td.name-col
+:is(.current-gmp-badges,.iv4611-labels){
+ display:flex!important;
+ flex-wrap:wrap!important;
+ padding:0!important;
+ gap:3px!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+}
+
+#currentGmpTableView #recentTable td.name-col .current-gmp-badge{
+ margin:0!important;
+ white-space:normal!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+ height:auto!important;
+}
+
+#currentGmpTableView #recentTable .company-cell:after{
+ content:none!important;
+}
+
+</style>
+<style id="news85-style">
+#resultBox .n85{
+ font-size:13px;
+ line-height:1.55;
+}
+#resultBox .n85-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin-top:12px;
+}
+#resultBox .n85-card{
+ padding:15px;
+ background:#121d2d;
+ border:1px solid #2b394d;
+ border-radius:12px;
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+#resultBox .n85 h4{
+ font-size:14px;
+ margin:0 0 10px;
+ font-weight:700;
+}
+#resultBox .n85-green h4{color:#43dfab}
+#resultBox .n85-red h4{color:#ff8585}
+#resultBox .n85-gold h4{color:#f8c65b}
+#resultBox .n85-blue h4{color:#8cbcff}
+#resultBox .n85-item{
+ padding:9px 0;
+ border-bottom:1px solid #293649;
+}
+#resultBox .n85 a{
+ color:#e1eaf6;
+ font-size:13px;
+ display:block;
+ margin:6px 0;
+ text-decoration:none;
+}
+#resultBox .n85 a:hover{
+ color:#ffce72;
+ text-decoration:underline;
+}
+#resultBox .n85 small,
+#resultBox .n85-muted{
+ color:#a4b4c8;
+ font-size:12px;
+ display:block;
+}
+#resultBox .n85-bar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+}
+#resultBox .n85 button{
+ background:#26374c;
+ border:1px solid #41536c;
+ padding:7px 14px;
+ border-radius:8px;
+ color:#f7cf79;
+ cursor:pointer;
+ font-size:12px;
+}
+#resultBox .n85-note{
+ margin-top:12px;
+}
+@media(max-width:720px){
+ #resultBox .n85-grid{
+  grid-template-columns:1fr;
+  gap:8px;
+ }
+ #resultBox .n85-card{
+  padding:12px;
+ }
+}
+</style>
+<script src="/static/local-v68/js/news85.js?v=805"></script>
+<script src="/static/local-v68/js/panels83.js?v=805"></script>
+
+<style id="ipoquant-dashboard-807">
+
+/* Remove unnecessary dashboard controls */
+
+html body :is(#dashboard#dashboard,.dashboard)
+.current-gmp-title-area>
+:is(.card-title,.section-subtitle),
+
+#iv7MarketToolbar#iv7MarketToolbar#iv7MarketToolbar
+>button {
+    display:none!important;
+}
+
+/* Unified market overview */
+
+html body :is(#dashboard#dashboard,.dashboard)
+.stats:has(#openCount) {
+    gap:0!important;
+    background:#131f33!important;
+    border:1px solid #30415a!important;
+    border-radius:12px!important;
+    padding:0!important;
+    overflow:hidden!important;
+    grid-template-columns:
+        1fr 1.2fr 1.45fr 1fr!important;
+}
+
+/* Individual status segments */
+
+html body :is(#dashboard#dashboard,.dashboard)
+.stats:has(#openCount)>.stat {
+    margin:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    border:0!important;
+    border-radius:0!important;
+    min-width:0!important;
+    transform:none!important;
+    cursor:pointer!important;
+    transition:background .18s ease!important;
+}
+
+/* Subtle internal separators */
+
+html body :is(#dashboard#dashboard,.dashboard)
+.stats:has(#openCount)>.stat+.stat {
+    border-left:1px solid #30415a!important;
+}
+
+/* Active and hover states */
+
+html body :is(#dashboard#dashboard,.dashboard)
+.stats:has(#openCount)>.stat:is(
+    :hover,
+    :focus-visible,
+    [aria-pressed=true]
+) {
+    background:#2b3950!important;
+}
+
+html body :is(#dashboard#dashboard,.dashboard)
+.stats:has(#openCount)>.stat[aria-pressed=true]
+.stat-label {
+    color:#ffd078!important;
+}
+
+/* Mobile layout */
+
+@media(max-width:900px){
+
+    html body :is(#dashboard#dashboard,.dashboard)
+    .stats:has(#openCount)>.stat {
+        display:flex!important;
+        flex-direction:column!important;
+        align-items:center!important;
+        justify-content:center!important;
+        gap:3px!important;
+        padding:7px 0!important;
+    }
+
+    html body :is(#dashboard#dashboard,.dashboard)
+    .stats .stat-label {
+        white-space:nowrap!important;
+        font-size:11px!important;
+        text-transform:none!important;
+        letter-spacing:0!important;
+    }
+
+}
+
+</style>
+
+
+<style id="iq808-style">
+
+/* Remove previous overview row after setup */
+
+html.iq808ready body
+:is(#dashboard#dashboard#dashboard,.dashboard)
+.stats.iq808oldStats,
+
+html.iq808ready body .iq808oldTitle {
+    display:none!important;
+}
+
+html.iq808ready body .iq808oldHead {
+    margin:0!important;
+    padding:0!important;
+    min-height:0!important;
+    gap:0!important;
+}
+
+html.iq808ready body .iq808oldHead
+.section-subtitle {
+    display:none!important;
+}
+
+/* Compact heading and market selector */
+
+html body .current-gmp-title-area:has(#iq808heading) {
+    display:flex!important;
+    align-items:center!important;
+    flex-wrap:wrap!important;
+    gap:9px!important;
+    margin:0!important;
+    min-width:0!important;
+}
+
+#iq808heading {
+    font-size:17px!important;
+    line-height:1.25!important;
+    font-weight:700!important;
+    letter-spacing:-0.4px!important;
+    white-space:nowrap!important;
+    color:#edf2fa!important;
+    padding:0!important;
+    margin:0!important;
+}
+
+html body .current-gmp-title-area .market-filter {
+    margin:0!important;
+    padding:3px!important;
+    gap:3px!important;
+}
+
+html body .current-gmp-title-area .market-filter button {
+    font-size:11px!important;
+    padding:7px 11px!important;
+    min-height:30px!important;
+    white-space:nowrap!important;
+}
+
+/* Smaller search and dropdown */
+
+html body #iv7MarketToolbar#iv7MarketToolbar
+input[type=search] {
+    width:145px!important;
+    min-width:110px!important;
+    max-width:145px!important;
+    flex:0 1 145px!important;
+    height:32px!important;
+    font-size:12px!important;
+    padding:5px 9px!important;
+}
+
+html body #iv7MarketToolbar#iv7MarketToolbar select {
+    width:auto!important;
+    min-width:108px!important;
+    max-width:127px!important;
+    height:32px!important;
+    font-size:12px!important;
+    padding:4px 7px!important;
+}
+
+html body #iv7MarketToolbar#iv7MarketToolbar {
+    align-items:center!important;
+    gap:7px!important;
+    min-width:0!important;
+    flex-wrap:wrap!important;
+}
+
+/* Integrated status filters */
+
+#iq808status {
+    display:flex!important;
+    align-items:stretch!important;
+    justify-content:space-between!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    gap:0!important;
+    padding:0!important;
+    margin:0!important;
+    overflow:hidden!important;
+    border:1px solid #304057!important;
+    border-radius:9px!important;
+    background:#101a2a!important;
+}
+
+html body #iq808status#iq808status .iq808item {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:1 1 auto!important;
+    gap:6px!important;
+    padding:6px 11px!important;
+    min-height:32px!important;
+    height:auto!important;
+    width:auto!important;
+    min-width:0!important;
+    color:#b6c4d9!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    font-size:12px!important;
+    font-weight:500!important;
+    white-space:nowrap!important;
+    cursor:pointer!important;
+}
+
+html body #iq808status#iq808status
+.iq808item+.iq808item {
+    border-left:1px solid #304057!important;
+}
+
+#iq808status .iq808item strong {
+    color:#f4f7fc!important;
+    font-size:15px!important;
+    font-weight:700!important;
+    font-variant-numeric:tabular-nums!important;
+}
+
+#iq808status .iq808item i {
+    width:6px!important;
+    height:6px!important;
+    border-radius:50%!important;
+    flex-shrink:0!important;
+}
+
+.iq808-open i {background:#35d49a!important}
+.iq808-upcoming i {background:#65a9ff!important}
+.iq808-closing i {background:#ffb34e!important}
+.iq808-closed i {background:#94a3b8!important}
+
+html body #iq808status#iq808status
+.iq808item:is(:hover,:focus-visible,[aria-pressed=true]) {
+    background:#293950!important;
+    color:#ffce76!important;
+}
+
+html body #iv7MarketCount {
+    font-size:11px!important;
+    color:#98a9c0!important;
+    white-space:nowrap!important;
+}
+
+/* Desktop */
+
+@media(min-width:1200px){
+
+    html.iq808ready body [data-q66-host] {
+        grid-template-columns:max-content minmax(0,1fr)!important;
+        align-items:center!important;
+        gap:5px!important;
+    }
+
+    html.iq808ready body
+    #iv7MarketToolbar#iv7MarketToolbar {
+        display:flex!important;
+    }
+}
+
+/* Tablet and mobile */
+
+@media(max-width:1199px){
+
+    html.iq808ready body [data-q66-host] {
+        grid-template-columns:minmax(0,1fr)!important;
+        row-gap:5px!important;
+    }
+
+    html.iq808ready body [data-q66-host]
+    >[data-q66-left] {
+        grid-column:1/-1!important;
+        grid-row:auto!important;
+    }
+
+    html.iq808ready body [data-q66-host]
+    >[data-q66-right] {
+        grid-column:1/-1!important;
+        grid-row:auto!important;
+    }
+}
+
+@media(max-width:900px){
+
+    #iq808heading {
+        font-size:15px!important;
+    }
+
+    #iq808status {
+        grid-column:1/-1!important;
+        display:grid!important;
+        grid-template-columns:1fr 1.2fr 1.4fr 1fr!important;
+        width:100%!important;
+        box-sizing:border-box!important;
+        margin:4px 0!important;
+    }
+
+    html body #iq808status#iq808status .iq808item {
+        flex-direction:column!important;
+        padding:7px 2px!important;
+        gap:3px!important;
+        font-size:11px!important;
+    }
+
+    #iq808status .iq808item i {
+        display:none!important;
+    }
+
+    #iq808status .iq808item strong {
+        font-size:16px!important;
+    }
+
+    html body .current-gmp-title-area:has(#iq808heading){
+        gap:7px!important;
+        width:100%!important;
+    }
+}
+
+@media(max-width:480px){
+
+    #iq808heading {
+        flex:0 0 100%!important;
+    }
+
+    html body .current-gmp-title-area .market-filter {
+        width:100%!important;
+        display:flex!important;
+        box-sizing:border-box!important;
+    }
+
+    html body .current-gmp-title-area .market-filter button {
+        flex:1!important;
+        padding:6px 5px!important;
+    }
+
+    html body #iv7MarketToolbar#iv7MarketToolbar
+    input[type=search] {
+        flex:1 1 110px!important;
+        min-width:95px!important;
+        max-width:100%!important;
+    }
+}
+
+</style>
+
+<script src="/static/local-v68/js/compact-toolbar-808.js?v=808"></script>
+
+<style id="iq809-mobile">
+
+@media(max-width:900px){
+
+ html body .card.iv4610-market-card:has(#iq808heading){
+    position:relative!important;
+    padding-top:0!important;
+ }
+
+ /* Filters beside heading */
+
+ html body #iv4610FilterButton#iv4610FilterButton{
+    position:absolute!important;
+    right:9px!important;
+    top:5px!important;
+    z-index:5;
+    margin:0!important;
+    padding:3px 9px!important;
+    font-size:11px!important;
+    height:26px!important;
+    min-height:0!important;
+ }
+
+ html body .iv4610-market-card .current-gmp-head{
+    margin:0!important;
+    padding:5px 7px!important;
+ }
+
+ html body .card .current-gmp-title-area:has(#iq808heading){
+    gap:4px!important;
+    margin:0!important;
+    padding:0!important;
+    width:100%!important;
+ }
+
+ #iq808heading#iq808heading{
+    font-size:14px!important;
+    line-height:26px!important;
+    margin:0!important;
+    flex:0 0 100%!important;
+ }
+
+ /* Compact category filters */
+
+ html body .card .current-gmp-title-area .market-filter{
+    display:grid!important;
+    grid-template-columns:1fr 1.4fr 1fr!important;
+    width:100%!important;
+    padding:2px!important;
+    margin:0!important;
+ }
+
+ html body .card .market-filter
+ :is(#allMarketBtn,#mainboardMarketBtn,#smeMarketBtn){
+    padding:2px!important;
+    min-height:26px!important;
+    height:26px!important;
+    font-size:11px!important;
+    width:100%!important;
+ }
+
+ /* Compact status bar */
+
+ #iq808status#iq808status{
+    margin:0!important;
+ }
+
+ html body #iq808status#iq808status#iq808status
+ .iq808item{
+    padding:4px 0!important;
+    min-height:31px!important;
+    gap:4px!important;
+    flex-direction:row!important;
+    font-size:10px!important;
+ }
+
+ #iq808status#iq808status .iq808item strong{
+    font-size:13px!important;
+ }
+
+ /* Company information layout */
+
+ html body #currentGmpTableView
+ #recentTable#recentTable td.name-col{
+    display:grid!important;
+    grid-template-columns:max-content 1fr!important;
+    align-items:center!important;
+    justify-items:start!important;
+    gap:2px 4px!important;
+    padding:5px 3px!important;
+    width:100%!important;
+    border:0!important;
+ }
+
+ /* Company name first */
+
+ #currentGmpTableView #recentTable#recentTable
+ td.name-col .company-link{
+    grid-column:1/-1!important;
+    width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    font-size:12px!important;
+    line-height:15px!important;
+    text-align:left!important;
+    padding:0!important;
+    margin:0!important;
+ }
+
+ /* Badge positioning */
+
+ #currentGmpTableView #recentTable#recentTable
+ td.name-col
+ :is(.current-gmp-badges,.iv4611-labels){
+    display:contents!important;
+ }
+
+ #currentGmpTableView #recentTable#recentTable
+ td.name-col .current-gmp-badge{
+    grid-column:1!important;
+    margin:0!important;
+    padding:2px 3px!important;
+    font-size:8px!important;
+    letter-spacing:0!important;
+    white-space:nowrap!important;
+ }
+
+ /* Mainboard and SME on second line */
+
+ #currentGmpTableView #recentTable#recentTable
+ td.name-col .current-gmp-badge:first-child{
+    grid-column:1/-1!important;
+ }
+
+ /* Ask AI immediately after status */
+
+ #currentGmpTableView #recentTable#recentTable
+ td.name-col .iq280AskCompany{
+    grid-area:3/2!important;
+    font-size:10px!important;
+    min-height:24px!important;
+    padding:2px 4px!important;
+    margin:0!important;
+    white-space:nowrap!important;
+ }
+
+}
+
+@media(max-width:600px){
+
+ html body #currentGmpTableView#currentGmpTableView
+ table thead th[data-iv468]{
+    min-width:0!important;
+    max-width:none!important;
+    padding:3px!important;
+ }
+
+ html body #currentGmpTableView#currentGmpTableView
+ table th[data-iv468=company]{
+    width:39%!important;
+ }
+
+ html body #currentGmpTableView#currentGmpTableView
+ table th[data-iv468=gmp]{
+    width:17%!important;
+ }
+
+ html body #currentGmpTableView#currentGmpTableView
+ table th:is([data-iv468=rating],[data-iv468=price]){
+    width:13%!important;
+ }
+
+}
+
+@media(max-width:365px){
+
+ #currentGmpTableView #recentTable#recentTable
+ td.name-col .iq280AskCompany{
+    font-size:9px!important;
+    padding:1px 2px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+ }
+
+ #currentGmpTableView #recentTable#recentTable
+ td.name-col .current-gmp-badge{
+    padding:2px 1px!important;
+ }
+
+}
+
+</style>
+
+<style id="ipoquant-motion-v82">
+
+@keyframes iqRise {
+    from {
+        opacity:.25;
+        translate:0 6px;
+    }
+    to {
+        opacity:1;
+        translate:0 0;
+    }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+
+    /* Dashboard entrance */
+
+    #iq280Bar,
+    #iq808heading,
+    #resultBox.show .facts52,
+    #resultBox.show .detail-grid>.block,
+    #resultBox.show .financial-intelligence,
+    #resultBox.show details[open]>.block {
+        animation:iqRise 240ms
+        cubic-bezier(.22,.7,.25,1) backwards;
+    }
+
+    #iq808heading,
+    #resultBox.show .detail-grid>.block {
+        animation-delay:50ms;
+    }
+
+    /* Market status cards */
+
+    #iq808status .iq808item {
+        animation:iqRise 200ms ease-out backwards;
+    }
+
+    #iq808status .iq808item:nth-child(2) {
+        animation-delay:35ms;
+    }
+
+    #iq808status .iq808item:nth-child(3) {
+        animation-delay:70ms;
+    }
+
+    #iq808status .iq808item:nth-child(4) {
+        animation-delay:105ms;
+    }
+
+    /* Interactive controls */
+
+    :is(
+        #iq280Bar,
+        #resultBox,
+        .market-filter,
+        #iq808status
+    ) button,
+    [data-q68-ask],
+    .iv71-tile,
+    #iv4610FilterButton {
+        transition:
+            scale 130ms ease,
+            translate 160ms ease,
+            background-color 180ms ease,
+            border-color 180ms ease,
+            color 180ms ease;
+    }
+
+    /* Mobile tap feedback */
+
+    :is(
+        #iq280Bar,
+        #resultBox,
+        .market-filter,
+        #iq808status
+    ) button:active,
+    [data-q68-ask]:active,
+    .iv71-tile:active,
+    #iv4610FilterButton:active {
+        scale:.97;
+    }
+
+    /* IPO table */
+
+    #currentGmpTableView tbody td {
+        transition:background-color 160ms ease;
+    }
+
+    /* Quant AI focus */
+
+    #iq280Form {
+        transition:box-shadow 180ms ease;
+    }
+
+    #iq280Form:focus-within {
+        box-shadow:0 0 0 2px #efbe644d;
+    }
+
+    /* Desktop interactions */
+
+    @media (hover:hover) and (pointer:fine) {
+
+        #iq280Form button:hover,
+        .iv71-tile:hover,
+        [data-q68-ask]:hover {
+            translate:0 -2px;
+        }
+
+    }
+}
+
+</style>
+<script src="/static/ui/motion.js?v=851"></script>
+<script src="/static/ui/health.js?v=851"></script></body>
 </html>
 
 

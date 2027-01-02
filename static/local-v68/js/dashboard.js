@@ -83,19 +83,6 @@ async function loadDashboard(){
     const data =
       await response.json();
 
-    // Load cache freshness independently; never delay the first dashboard render.
-    fetch("/api/cache-status")
-      .then(async cacheResponse => {
-        if(cacheResponse.ok){
-          updateCacheFreshness(await cacheResponse.json());
-        }else{
-          updateCacheFreshness(null);
-        }
-      })
-      .catch(cacheError => {
-        console.warn("Cache freshness unavailable:", cacheError);
-        updateCacheFreshness(null);
-      });
     let items =
       Array.isArray(data.ipos)
         ? data.ipos
@@ -119,48 +106,6 @@ async function loadDashboard(){
     searchIPOs = [...trackedIPOs];
 
     // ---------------------------------------------------
-    // STATUS COUNTS
-    // ---------------------------------------------------
-
-    const statusCounts = {
-      open: 0,
-      upcoming: 0,
-      listed: 0,
-      closed: 0,
-      allotted: 0,
-      unknown: 0
-    };
-
-    items.forEach(item => {
-
-      const status = getCurrentIPOStatus(item);
-
-      // Closing Soon is a display/urgency state, not a separate
-      // lifecycle state. Count it under Open as well.
-      if(status === "closing_soon"){
-        statusCounts.open++;
-        return;
-      }
-
-      if(
-        Object.prototype.hasOwnProperty.call(
-          statusCounts,
-          status
-        )
-      ){
-
-        statusCounts[status]++;
-
-      }else{
-
-        statusCounts.unknown++;
-
-      }
-
-    });
-
-
-    // ---------------------------------------------------
     // GMP DATA
     // ---------------------------------------------------
 
@@ -173,79 +118,8 @@ async function loadDashboard(){
         )
       );
 
-    const avgGmp =
-      gmpItems.length
-        ? gmpItems.reduce(
-            (sum,item) =>
-              sum + Number(item.gmp_value),
-            0
-          ) / gmpItems.length
-        : null;
-
-
-    // ---------------------------------------------------
-    // TOP STATISTICS
-    // ---------------------------------------------------
-
-    // Keep this overview focused only on the four useful market states.
-    // Closing Soon is a subset of currently open IPOs, so it is counted
-    // separately for visibility while Open IPOs remain the broader count.
-    openCount.textContent =
-      statusCounts.open;
-
-    upcomingCount.textContent =
-      statusCounts.upcoming;
-
-    const closingSoonItems = items.filter(item =>
-      isClosingSoonStatus(getCurrentIPOStatus(item))
-    );
-
-    closingCount.textContent =
-      closingSoonItems.length;
-
-    closedCount.textContent =
-      statusCounts.closed;
-
-
-    // ---------------------------------------------------
-    // GMP LEADERS
-    // ---------------------------------------------------
-
-    // ---------------------------------------------------
-    // GMP LEADERS / LOWEST GMP
-    // CURRENT IPOs ONLY
-    // ---------------------------------------------------
-
-    // These cards must follow the same current-IPO visibility rule
-    // as the main Current IPO GMP table. Do not show old listed IPOs
-    // or IPOs that closed more than 2 calendar days ago.
     const currentGmpItems =
-      dedupeCurrentGmpItems(gmpItems)
-        .filter(item => {
-
-          if(getCurrentIPOStatus(item) === "listed") return false;
-
-          const closeDate = parseIPODate(
-            item.close_date,
-            false
-          );
-
-          if(closeDate){
-
-            const today = new Date();
-            today.setHours(0,0,0,0);
-            closeDate.setHours(0,0,0,0);
-
-            const daysSinceClose = Math.floor(
-              (today.getTime() - closeDate.getTime()) /
-              86400000
-            );
-
-            if(daysSinceClose > 2) return false;
-          }
-
-          return true;
-        });
+      dedupeCurrentGmpItems(gmpItems).filter(isCurrentOffer83);
 
     const leaders =
       [...currentGmpItems]
@@ -290,14 +164,7 @@ async function loadDashboard(){
     // while automatically removing IPOs once their listing date has arrived.
     // The IPO endpoint can contain newly announced issues that are not yet
     // present in the dashboard snapshot, so merge both sources here.
-    const currentGmpSource = [
-      ...items,
-      ...searchIPOs
-    ];
-
-    renderRecent(
-      currentGmpSource
-    );
+    renderRecent(searchIPOs);
 
     // Supplement the dashboard list in the background.
     (async () => {
@@ -314,7 +181,7 @@ async function loadDashboard(){
           }
 
           // Refresh the current IPO table with the additional records.
-          renderRecent([...items, ...searchIPOs]);
+          renderRecent(searchIPOs);
         }
       }catch(searchError){
         console.warn("Autocomplete source unavailable:", searchError);

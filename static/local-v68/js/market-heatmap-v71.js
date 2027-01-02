@@ -16,7 +16,7 @@
 
         root.innerHTML = `
             <div class="iv71-head">
-                <h2>IPO Market Heatmap</h2>
+                <h2>GMP snapshots (unofficial)</h2>
                 <select id="iv71Filter">
                     <option value="all">All IPOs</option>
                     <option value="positive">Positive GMP</option>
@@ -168,7 +168,13 @@
                 return true;
             });
 
-            visible.forEach(r=>{
+            
+    status.textContent=
+        visible.length+' IPOs | '+
+        visible.filter(r=>r.value!==null).length+
+        ' quotes';
+
+    visible.forEach(r=>{
 
                 const tile = document.createElement("div");
                 tile.className = "iv71-tile";
@@ -186,7 +192,7 @@
 
                 const value = document.createElement("strong");
 
-                value.textContent = v===null ? "N/A" :
+                value.textContent = v===null ? "\u2014" :
                     (v>0?"+":"")+v.toFixed(2)+"%";
 
                 value.style.color = v>0 ? "#83e5b4" :
@@ -234,8 +240,8 @@
 
                     const fields = [
                         ["Issue Price",fmt(raw.price)],
-                        ["GMP",fmt(raw.gmp_value)],
-                        ["GMP Percentage",fmt(r.value,"%")],
+                        ["Status",r.state],["GMP per share",r.amount],
+                        ["GMP (%)",fmt(r.value,"%")],
                         ["Overall Subscription",fmt(raw.sub_overall,"x")],
                         ["QIB Subscription",fmt(raw.sub_qib,"x")],
                         ["NII Subscription",fmt(raw.sub_nii,"x")],
@@ -285,7 +291,34 @@
                     }
                 };
 
-                tile.append(name,value);
+                
+    
+    tile.append(name,value);
+
+    if(r.raw.gmp_rating_flames){
+
+      const flames=document.createElement('small')
+
+      flames.textContent=
+        '\u{1F525}'.repeat(
+            r.raw.gmp_rating_flames
+        )
+
+      tile.append(flames)
+
+    }
+    
+
+    const tag=document.createElement('small');
+    
+    tag.textContent=r.state+
+        (r.value===null?'':' | '+
+        (r.raw.gmp_as_of ||
+         r.raw.fetched_at ||
+         'Undated'));
+    
+    tile.append(tag);
+    
 
                 grid.append(tile);
             });
@@ -295,75 +328,48 @@
             }
         }
 
-        async function load(){
+        
+    const body=document.getElementById("recentTable")
 
-            if(busy || document.hidden ||
-               root.classList.contains("iv8-workspace-hidden")) return;
+    if(!body)return
 
-            if(Date.now()-lastLoaded<60000) return;
+    function load(){
 
-            busy = true;
+      rows=Array.from(
+        body.querySelectorAll(
+          'tr:not(.iv7-market-filter-hidden) .company-link[data-company]'
+        )
+      )
+      .map(t=>window.rows75?.get(t.dataset.company))
+      .filter(Boolean)
+      .map(d=>{
 
-            const controller = new AbortController();
-            const timeout = setTimeout(()=>controller.abort(),20000);
+        const n=d.pctText
+          ? Number(d.pctText.replace(/[()%]/g,''))
+          : NaN
 
-            try{
-
-                const response = await fetch("/api/ipos",{
-                    signal:controller.signal
-                });
-
-                if(!response.ok) throw new Error("HTTP "+response.status);
-
-                const data = await response.json();
-                const list = Array.isArray(data) ? data : data.ipos;
-
-                if(!Array.isArray(list)) throw new Error("Invalid data");
-
-                rows = list.map(r=>{
-
-                    const raw = r.gmp_pct;
-
-                    const value = raw===null || raw===undefined ||
-                        raw==="" || !Number.isFinite(Number(raw))
-                        ? null : Number(raw);
-
-                    return {
-                        company:String(r.company || "Unknown")
-                            .replace(/\s+IPO(?:\s+[OCU])?$/i,""),
-                        value:value,
-                        raw:r
-                    };
-                });
-
-                render();
-
-                lastLoaded = Date.now();
-
-                status.textContent = rows.length+
-                    " tracked IPOs | Loaded "+
-                    new Date().toLocaleTimeString()+
-                    " | Unofficial GMP data";
-
-            }catch(e){
-                status.textContent = "Refresh failed. Displayed data may be stale.";
-            }finally{
-                clearTimeout(timeout);
-                busy = false;
-            }
+        return {
+          company:currentGmpDisplayName(d.item.company),
+          value:Number.isFinite(n)?n:null,
+          raw:d.item,
+          amount:d.gmpText,
+          state:d.statusLabel
         }
+      })
 
-        filter.onchange = render;
+      render()
+    }
 
-        new MutationObserver(load).observe(root,{
-            attributes:true,
-            attributeFilter:["class"]
-        });
+    filter.onchange=render
 
-        document.addEventListener("visibilitychange", load);
-        setInterval(load,60000);
+    new MutationObserver(load).observe(body,{
+      childList:true,
+      subtree:true,
+      attributes:true,
+      attributeFilter:['class']
+    })
 
-        window.IPOVerdictWorkspace?.refresh();
+    window.IPOVerdictWorkspace?.refresh();
         load();
     }
 

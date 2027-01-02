@@ -22,7 +22,7 @@
         if (/^(name|company|company name|ipo name)$/.test(name))
             return "company";
 
-        if (/^(gmp|gmp value)$/.test(name))
+        if (/^(est gain|gap|gmp|gmp value)$/.test(name))
             return "gmp";
 
         if (/rating/.test(name))

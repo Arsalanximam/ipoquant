@@ -1,0 +1,32 @@
+
+#feed85{
+ display:block;
+ font:11px/1.5 system-ui;
+ padding:4px 12px;
+ color:#9daec2;
+}
+
+.s85{
+ height:28px;
+ margin:8px;
+ border-radius:5px;
+ background:linear-gradient(
+  105deg,
+  #172537 35%,
+  #34465b 50%,
+  #172537 65%
+ );
+ background-size:250% 100%;
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .s85{
+  animation:load85 1.3s infinite linear;
+ }
+}
+
+@keyframes load85{
+ to{
+  background-position:-250% 0;
+ }
+}

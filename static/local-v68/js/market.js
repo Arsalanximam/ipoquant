@@ -202,30 +202,60 @@ function dedupeCurrentGmpItems(items){
 let currentGmpSourceItems = [];
 let currentGmpMarketFilter = "all";
 
+
+function isCurrentOffer83(item){
+
+  if(!item || getCurrentIPOStatus(item)==="listed")
+    return false;
+
+  const close=parseIPODate(
+    item.close_date,false
+  );
+
+  if(!close)return true;
+
+  close.setHours(0,0,0,0);
+  close.setDate(close.getDate()+2);
+
+  const today=new Date();
+  today.setHours(0,0,0,0);
+
+  return today<=close;
+}
+
 function renderRecent(items){
   currentGmpSourceItems = Array.isArray(items) ? items : [];
-  let validItems = dedupeCurrentGmpItems(items).filter(item => {
-    // Once the IPO is listed, it belongs in the analysis/history sections
-    // below and should automatically disappear from Current IPO GMP.
-    if(getCurrentIPOStatus(item) === "listed") return false;
+  
+  const fresh=new Map()
 
-    // Keep a closed IPO visible for only 2 calendar days after its
-    // closing date. This is a CURRENT-TABLE display rule only; historical
-    // snapshots and weekly analytics remain untouched.
-    const closeDate = parseIPODate(item.close_date, false);
+  for(const i of currentGmpSourceItems){
 
-    if(closeDate){
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      closeDate.setHours(0,0,0,0);
-
-      const daysSinceClose = Math.floor(
-        (today.getTime() - closeDate.getTime()) / 86400000
-      );
-
-      if(daysSinceClose > 2) return false;
+    if(!i || getCurrentIPOStatus(i)==="listed"){
+        continue;
     }
 
+
+
+    const company=String(i.company||'')
+      .trim()
+      .replace(/\s+(IPO|SME)\s+CT$/i,' $1')
+
+    if(!company)continue
+
+    const key=currentGmpCompanyKey(company)
+    const old=fresh.get(key)
+
+    if(
+      !old ||
+      (Date.parse(i.fetched_at)||0)>
+      (Date.parse(old.fetched_at)||0)
+    ){
+      fresh.set(key,{...i,company})
+    }
+  }
+
+  let validItems = [...fresh.values()].filter(item => {
+    if(!isCurrentOffer83(item))return false;
     const price = Number(item.price);
     const hasPrice = Number.isFinite(price) && price > 0;
     const hasDate = [item.open_date,item.close_date,item.allotment_date,item.listing_date]
@@ -233,7 +263,7 @@ function renderRecent(items){
     const hasSize = Boolean(String(item.ipo_size || '').trim());
     const hasLot = Boolean(String(item.lot_size || '').trim());
     // Include announced/upcoming IPOs even when the price is still TBD.
-    return Boolean(String(item.company || '').trim()) && hasDate && (hasSize || hasLot || hasPrice);
+    return Boolean(String(item.company || '').trim()) && (item.notice72===true || (hasDate && (hasSize || hasLot || hasPrice)));
   });
 
   // Upcoming IPOs have not opened yet, so subscription must never be shown
@@ -244,7 +274,7 @@ function renderRecent(items){
         ...item,
         sub_overall: null,
         sub_qib: null,
-        sub_nii: null,
+        sub_nii: null, sub_ind: null,
         sub_retail: null
       };
     }
@@ -257,7 +287,7 @@ function renderRecent(items){
 
   // Current IPO GMP is ordered by latest IPO opening date first.
   // Newer announced/opening issues appear at the top.
-  validItems.sort((a,b) => {
+  validItems.sort((a,b) => { if(!!a.notice72!==!!b.notice72)return a.notice72 ? -1 : 1;
     const ao=parseIPODate(a.open_date,false), bo=parseIPODate(b.open_date,false);
     if(ao&&bo){
       const diff = bo.getTime()-ao.getTime();
@@ -277,18 +307,111 @@ function renderRecent(items){
     return String(a.company||'').localeCompare(String(b.company||''));
   });
 
+  
+
+  const states823=validItems.map(
+    getCurrentIPOStatus
+  );
+
+  for(const [id,state] of Object.entries({
+    openCount:"open",
+    upcomingCount:"upcoming",
+    closingCount:"closing_soon",
+    closedCount:"closed"
+  })){
+
+    const el=document.getElementById(id);
+
+    const n=states823.filter(x=>
+      x===state ||
+      (
+        state==="open" &&
+        x==="closing_soon"
+      )
+    ).length;
+
+    if(el && el.textContent!==String(n)){
+        el.textContent=String(n);
+    }
+  }
+
   if(!validItems.length){
+
+    window.rows75=new Map();
+
+
     recentTable.innerHTML='<tr><td colspan="12" class="empty">No current IPO data available.</td></tr>';
     currentGmpGrid.innerHTML='<div class="empty">No current IPO data available.</div>';
     return;
   }
 
   const rowData = validItems.map(item => {
-    const gmpValue=Number(item.gmp_value);
-    const hasGmp=item.gmp_value!=null
-        && String(item.gmp_value).trim()!==''
-        && Number.isFinite(gmpValue);
-    const gmpClass=hasGmp&&gmpValue<0?'gmp-negative':'gmp-positive';
+    
+    
+    item={
+      ...item,
+      gmp_rating_flames:null,
+      star_rating:null,
+      gmp_as_of:null,
+      gmp_value:null,
+      gmp_pct:null
+    }
+
+    const key77=v=>currentGmpCompanyKey(v)
+      .replace(/ (limited|ltd)$/,'')
+
+    const hits=(window.feed77||[]).filter(r=>
+
+      key77(r[0])===key77(item.company)
+
+      &&(!r[1] ||
+         !item.open_date ||
+         r[1]===item.open_date)
+    )
+
+    let gmpText='\u2014'
+    let pctText=''
+    let why='No matching quote'
+
+    if(hits.length===1){
+
+      const [name,date,price,pct,fire,stamp]=hits[0]
+
+      item.gmp_rating_flames=fire
+      item.gmp_as_of=stamp
+
+      if(
+        +price>0 &&
+        +price===Number(item.price) &&
+        Number.isFinite(pct)
+      ){
+
+        item.gmp_pct=pct
+
+        item.gmp_value=
+            Math.round(price*pct)/100
+
+        gmpText=
+            (pct<0?'-':'')+
+            '\u2248\u20b9'+
+            Math.abs(item.gmp_value).toLocaleString(
+                'en-IN',
+                {maximumFractionDigits:2}
+            )
+
+        pctText='('+pct.toFixed(2)+'%)'
+
+        why='InvestorGain percentage, approximate rupees | '+
+            stamp.replace(/[^a-zA-Z0-9 :.-]/g,'')
+
+      }else{
+
+        why='Price or percentage unavailable'
+
+      }
+    }
+
+    const gmpClass='peer73',gmpValue=null,hasGmp=false;
     const flames=Number(item.gmp_rating_flames);
     const rating=Number.isFinite(flames)&&flames>0
       ? '🔥'.repeat(Math.min(flames,5))
@@ -305,8 +428,6 @@ function renderRecent(items){
     const businessLabel=currentGmpBusiness(item);
     const marketClass=categoryLabel === 'SME' ? 'market-sme' : 'market-mainboard';
     const statusClass=currentGmpStatusClass(getCurrentIPOStatus(item));
-    const gmpText=hasGmp ? `₹${gmpValue}` : '₹--';
-    const pctText=item.gmp_pct!==null&&item.gmp_pct!==undefined&&String(item.gmp_pct).trim()!=='' ? `(${escapeHTML(item.gmp_pct)}%)` : '';
     const openText=formatCurrentGMPDate(item.open_date);
     const closeText=formatCurrentGMPDate(item.close_date);
     
@@ -332,10 +453,15 @@ const period = (() => {
     const updated=currentGmpISTTimestamp(item.fetched_at);
     const anchor=item.anchor===true ? '<span class="anchor-yes" title="Anchor participation">✓</span>' : '—';
     const statusLabel=String(getCurrentIPOStatus(item)||'').replaceAll('_',' ');
-    return {item,gmpValue,hasGmp,gmpClass,rating,priceText,subscription,company,categoryLabel,businessLabel,marketClass,statusClass,gmpText,pctText,openText,closeText,period,boa,listing,updated,anchor,statusLabel};
+    return {why,item,gmpValue,hasGmp,gmpClass,rating,priceText,subscription,company,categoryLabel,businessLabel,marketClass,statusClass,gmpText,pctText,openText,closeText,period,boa,listing,updated,anchor,statusLabel};
   });
 
-  recentTable.innerHTML = rowData.map(d => `
+  
+    window.rows75=new Map(
+        rowData.map(d=>[d.item.company,d])
+    );
+
+    recentTable.innerHTML = rowData.map(d => `
       <tr>
         <td class="name-col">
           <button type="button" class="company-cell company-link" data-company="${escapeHTML(d.item.company||'')}" title="Open full IPO analysis">${d.company}</button>
@@ -345,7 +471,7 @@ const period = (() => {
           </div>
           <span class="current-gmp-business">${escapeHTML(d.businessLabel)}</span>
         </td>
-        <td class="gmp-cell ${d.gmpClass}">${d.gmpText} ${d.pctText ? `<span class="gmp-pct">${d.pctText}</span>` : ''}</td>
+        <td class="gmp-cell ${d.gmpClass}" title="${d.why}">${d.gmpText} ${d.pctText ? `<span class="gmp-pct">${d.pctText}</span>` : ''}</td>
         <td class="rating">${d.rating}</td>
         <td class="num-col">${d.subscription}</td>
         <td class="num-col">${d.priceText}</td>
@@ -372,7 +498,7 @@ const period = (() => {
         <div class="current-gmp-card-status">${escapeHTML(d.statusLabel || 'tracked')}</div>
       </div>
       <div class="current-gmp-main">
-        <div class="current-gmp-metric"><span class="current-gmp-label">GMP</span><div class="current-gmp-value ${d.gmpClass}">${d.gmpText} ${d.pctText ? `<span class="current-gmp-subtle">${d.pctText}</span>` : ''}</div></div>
+        <div class="current-gmp-metric"><span class="current-gmp-label">GMP</span><div class="current-gmp-value ${d.gmpClass}" title="${d.why}">${d.gmpText} ${d.pctText ? `<span class="current-gmp-subtle">${d.pctText}</span>` : ''}</div></div>
         <div class="current-gmp-metric"><span class="current-gmp-label">Rating</span><div class="current-gmp-value">${d.rating}</div></div>
         <div class="current-gmp-metric"><span class="current-gmp-label">Subscription</span><div class="current-gmp-value">${d.subscription}</div></div>
         <div class="current-gmp-metric"><span class="current-gmp-label">Price (₹)</span><div class="current-gmp-value">${d.priceText}</div></div>
@@ -1314,3 +1440,69 @@ function currentGmpISTTimestamp(value) {
     }
 
 })();
+
+function quote76(i){
+
+    const v=i.gmp_value
+    const p=i.price
+
+    const missing=[
+        '\u2014',
+        '',
+        'No recorded GMP'
+    ]
+
+    if(
+        !Number.isFinite(v) ||
+        !Number.isFinite(p) ||
+        p<=0
+    )return missing
+
+    const when=String(
+        i.gmp_as_of ||
+        i.fetched_at ||
+        'Undated'
+    ).replace(/[^a-zA-Z0-9 :.-]/g,'')
+
+    const amount=
+        (v<0?'-':'')+
+        '\u20b9'+
+        Math.abs(v).toLocaleString(
+            'en-IN',
+            {maximumFractionDigits:2}
+        )
+
+    return [
+        amount,
+        '('+(100*v/p).toFixed(2)+'%)',
+        'Unofficial GMP | '+when
+    ]
+}
+
+async function sync77(){
+
+    try{
+
+        const res=await fetch(
+            '/quotes77.json',
+            {cache:'no-store'}
+        )
+
+        if(!res.ok)throw Error(res.status)
+
+        window.feed77=await res.json()
+
+        if(currentGmpSourceItems.length){
+            renderRecent(currentGmpSourceItems)
+        }
+
+    }catch(e){
+
+        console.warn('Quote refresh failed',e)
+
+    }
+}
+
+sync77()
+
+setInterval(sync77,60000)

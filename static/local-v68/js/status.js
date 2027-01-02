@@ -203,6 +203,17 @@ function formatIPOStatus(status){
 
 function getCurrentIPOStatus(item){
 
+  // V83: Preserve confirmed historical listings.
+  if(
+    String(item?.status||"")
+    .trim()
+    .toLowerCase()==="listed"
+  ){
+    return "listed";
+  }
+
+
+
   if(!item){
     return "unknown";
   }
